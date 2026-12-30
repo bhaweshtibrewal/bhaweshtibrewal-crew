@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { cpSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CatalogError, defaultCatalogDir, loadCatalog, parseLearnings, parseManifest, sha256Hex, isSafeSkillPath } from "../dist/catalog.js";
+import { rank } from "../dist/search.js";
 import { tempDir } from "./helpers.mjs";
 
 test("bundled catalogue parses, matches its pin and lists the crew", () => {
@@ -36,6 +37,20 @@ test("bundled learnings are checked against the pin and reach only their own cre
   const c = loadCatalog(dir);
   assert.deepEqual(c.skills.filter((s) => s.learnings).map((s) => [s.name, s.learnings]), [["frontier-mode", "tip"]]);
   assert.throws(() => parseLearnings('{"schema":1,"learnings":[{"name":"../x","text":"t"}]}'), CatalogError);
+});
+
+test("skill_description is optional: read when it is text, ignored when it is not", () => {
+  const dir = tempDir("cat");
+  cpSync(defaultCatalogDir(), dir, { recursive: true });
+  const p = join(dir, "crew.json");
+  const crew = JSON.parse(readFileSync(p, "utf8"));
+  for (const s of crew.skills) delete s.skill_description;
+  crew.skills[0].skill_description = "Use when a zeppelin needs mooring.";
+  crew.skills[1].skill_description = 7;
+  writeFileSync(p, JSON.stringify(crew));
+  const c = loadCatalog(dir);
+  assert.deepEqual(c.skills.filter((s) => s.skill_description).map((s) => s.name), [crew.skills[0].name]);
+  assert.equal(rank(c.skills, "moor a zeppelin")[0].skill.name, crew.skills[0].name);
 });
 
 function oneSkillManifest(mut) {

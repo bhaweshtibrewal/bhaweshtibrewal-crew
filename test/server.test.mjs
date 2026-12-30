@@ -66,6 +66,19 @@ test("suggest_crew ranks without a model call", async () => {
   assert.match(textOf(await client.callTool({ name: "suggest_crew", arguments: { task: "a demo skill please" } })), /Demo Agent/);
 });
 
+test("suggest_crew and search_crew say when nothing fits and offer the list", async () => {
+  const { client } = await connect();
+  for (const [name, args] of [["suggest_crew", { task: "cook lasagne tonight" }], ["search_crew", { query: "lasagne" }]]) {
+    const t = textOf(await client.callTool({ name, arguments: args }));
+    assert.match(t, /^No crew member /);
+    assert.match(t, /list_crew/);
+    assert.ok(!t.includes("Demo Agent"));
+  }
+  const loose = textOf(await client.callTool({ name: "suggest_crew", arguments: { task: "demo lasagne chess" } }));
+  assert.match(loose, /^No clear fit\./);
+  assert.match(loose, /Demo Agent/);
+});
+
 test("install_skill is marked destructive and not idempotent; overwrite needs both flags", async () => {
   const { client } = await connect();
   const t = (await client.listTools()).tools.find((x) => x.name === "install_skill");

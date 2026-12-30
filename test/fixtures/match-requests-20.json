@@ -1,0 +1,31 @@
+{
+  "note": "Everyday requests written after the scorer was finished and committed (30 Dec 2026). The scorer was not changed after they were measured. expect: the one or two members that should win. none: requests no crew member fits.",
+  "requests": [
+    { "area": "operations", "ask": "give me a summary every morning of what the whole team is doing and what is stuck", "expect": ["chief-of-staff-agent", "operations-manager-agent"] },
+    { "area": "operations", "ask": "split this big job between several AI helpers and keep track of them", "expect": ["agent-fleet-dispatcher-agent", "frontier-mode"] },
+    { "area": "sales", "ask": "my salespeople keep getting asked how we compare with a rival, make them a cheat sheet", "expect": ["sales-enablement-manager-agent"] },
+    { "area": "sales", "ask": "the deal went quiet after we sent the proposal, what do I say next", "expect": ["account-executive-agent"] },
+    { "area": "marketing", "ask": "plan the day we announce our app on Product Hunt", "expect": ["launch-planner-agent"] },
+    { "area": "marketing", "ask": "people read our homepage and still don't understand what we sell", "expect": ["homepage-messaging-strategist-agent", "positioning-strategist-agent"] },
+    { "area": "marketing", "ask": "make a 30 second promo clip for our new feature", "expect": ["launch-video-agent"] },
+    { "area": "marketing", "ask": "our Discord is dead, how do we get members talking", "expect": ["community-manager-agent"] },
+    { "area": "engineering", "ask": "add a password reset endpoint to our server", "expect": ["backend-engineer-agent"] },
+    { "area": "engineering", "ask": "the button on the settings screen does nothing when I press it", "expect": ["app-frontend-engineer-agent", "ui-engineer-agent"] },
+    { "area": "engineering", "ask": "our database bill is too high, do we need such a big plan", "expect": ["database-cost-strategist-agent"] },
+    { "area": "engineering", "ask": "let other websites put our calculator on their page", "expect": ["embeddable-tool-engineer-agent"] },
+    { "area": "security", "ask": "think through how someone could attack this new feature before we build it", "expect": ["security-architect-agent"] },
+    { "area": "design", "ask": "compare the finished screen with the mockup and list what is off", "expect": ["design-qa-reviewer-agent"] },
+    { "area": "design", "ask": "sketch the steps a new user goes through to set up an account", "expect": ["product-designer-agent"] },
+    { "area": "finance", "ask": "chase unpaid invoices and close the books for November", "expect": ["finance-manager-agent"] },
+    { "area": "product", "ask": "which features should we build next quarter", "expect": ["core-product-manager-agent", "chief-product-officer-agent"] },
+    { "area": "legal", "ask": "are we allowed to store European customers' data", "expect": ["compliance-manager-agent", "head-of-legal-agent"] },
+    { "area": "customer-success", "ask": "one of our biggest accounts may cancel, how do we keep them", "expect": ["customer-success-manager-agent", "customer-success-lead-agent"] },
+    { "area": "people", "ask": "teach our new staff how to use the tool in their first week", "expect": ["training-onboarding-designer-agent"] }
+  ],
+  "none": [
+    "find me a plumber nearby",
+    "how tall is Mount Everest",
+    "suggest a name for my cat",
+    "what should I wear to a wedding"
+  ]
+}
