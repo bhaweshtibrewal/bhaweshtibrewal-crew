@@ -4,6 +4,10 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { AddressInfo } from "node:net";
 import type { Catalog } from "./catalog.js";
 import { summarize, type UsageLog } from "./usage.js";
+import { buildPayload, checkEmail, DEFAULT_SIGNUP, sendJoin, signupOpen, type SignupConfig } from "./signup.js";
+
+type FetchLike = Parameters<typeof sendJoin>[2];
+export const MAX_JOIN_BODY = 2048;
 
 export interface Dashboard {
   server: Server;
@@ -30,7 +34,19 @@ function sameToken(given: string, token: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function renderPage(catalog: Catalog, log: UsageLog, now: Date = new Date()): string {
+/** The optional "get new agents first" box. Empty string while sign-up is closed: no dead form. */
+export function joinBox(cfg: SignupConfig, token: string): string {
+  if (!signupOpen(cfg)) return "";
+  return `<section class="join" aria-labelledby="join-h"><h2 id="join-h" style="font-size:16px;margin:0 0 6px">Get new AI agents first</h2>
+<p class="sub" style="text-transform:none;margin:0 0 12px">Optional. Nothing is sent until you press the button. It goes to ${esc(cfg.url)}.</p>
+<form method="post" action="/join?t=${esc(token)}"><label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label>Name (optional) <input type="text" name="name" maxlength="100" autocomplete="name"></label>
+<label>Company (optional) <input type="text" name="company" maxlength="120" autocomplete="organization"></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to get emails about new AI agents and to the <a href="${esc(cfg.privacyUrl)}" target="_blank" rel="noopener noreferrer">privacy notice</a>. I can unsubscribe at any time.</label>
+<button type="submit">Send</button></form></section>`;
+}
+
+export function renderPage(catalog: Catalog, log: UsageLog, now: Date = new Date(), box = ""): string {
   const sum = summarize(log.read(), now);
   const max = Math.max(1, ...sum.rows.map((r) => r.week));
   const rows = sum.rows
@@ -60,6 +76,9 @@ th{color:var(--muted);font-weight:500;font-size:13px}.n{text-align:right;font-va
 @media (prefers-color-scheme:light){.dot,.bar span{background:var(--cl)}}
 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--soft)}code{font-family:Menlo,Consolas,monospace;font-size:13px}
 footer{color:var(--muted);font-size:13px;margin-top:32px}.empty{color:var(--muted);padding:24px 0}
+.join{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:28px}.join form{display:grid;gap:10px}
+.join label{display:grid;gap:4px;color:var(--soft);font-size:14px}.join .consent{display:block}.join input[type=email],.join input[type=text]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.join button{justify-self:start;font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}.join a{color:inherit}
 </style></head><body><main>
 <h1>Your crew usage</h1><p class="lede">Calls this server answered on this machine. The log stays here and is never sent anywhere.</p>
 <div class="cards"><div class="card"><b>${sum.today}</b><span>calls today</span></div>
@@ -67,6 +86,7 @@ footer{color:var(--muted);font-size:13px;margin-top:32px}.empty{color:var(--mute
 <div class="card"><b>${catalog.skills.length}</b><span>skills in the catalogue</span></div></div>
 ${rows ? `<table><thead><tr><th>Crew member</th><th class="n">Today</th><th class="n">7 days</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty">No calls yet. Ask your agent to list or search the crew.</p>`}
 ${tools ? `<h2 style="font-size:16px;margin-top:28px">By tool, last 7 days</h2><ul>${tools}</ul>` : ""}
+${box}
 <footer>Catalogue ${esc(catalog.pin.tag)} at ${esc(catalog.pin.commit.slice(0, 7))}. Log file: <code>${esc(log.file)}</code></footer>
 </main></body></html>`;
 }
@@ -82,8 +102,10 @@ export function parseTarget(raw: string | undefined): { path: string; query: URL
   return { path, query };
 }
 
+const CSP_CLOSED = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const CSP_FORM = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 const HEADERS = {
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": CSP_CLOSED,
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "Cache-Control": "no-store",
@@ -98,12 +120,73 @@ function plain(res: ServerResponse, status: number, body: string, extra: Record<
   res.writeHead(status, { ...HEADERS, ...extra, "Content-Type": "text/plain" }).end(body);
 }
 
-export function startDashboard(catalog: Catalog, log: UsageLog, opts: { port?: number } = {}): Promise<Dashboard> {
+function smallPage(res: ServerResponse, status: number, title: string, msg: string, back: string): void {
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${esc(title)}</title>
+<style>body{margin:0;font:15px/1.5 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;background:#09090B;color:#F6F3EC}main{max-width:560px;margin:0 auto;padding:40px 16px}a{color:#8DBBFF}
+@media (prefers-color-scheme:light){body{background:#FBFAF7;color:#0E0E11}a{color:#1F5FC4}}</style></head><body><main><h1 style="font-size:22px">${esc(title)}</h1><p>${esc(msg)}</p><p><a href="${esc(back)}">Back to your usage</a></p></main></body></html>`;
+  res.writeHead(status, { ...HEADERS, "Content-Type": "text/html; charset=utf-8" }).end(body);
+}
+
+function readBody(req: IncomingMessage, max: number): Promise<string | null> {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => {
+      size += c.length;
+      if (size > max) {
+        resolve(null);
+        req.removeAllListeners("data");
+        req.resume();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    req.on("error", reject);
+  });
+}
+
+export interface DashboardOptions {
+  port?: number;
+  signup?: SignupConfig;
+  fetch?: FetchLike;
+}
+
+export function startDashboard(catalog: Catalog, log: UsageLog, opts: DashboardOptions = {}): Promise<Dashboard> {
   const token = randomBytes(32).toString("hex");
+  const cfg = opts.signup ?? DEFAULT_SIGNUP;
+  const fetchFn: FetchLike = opts.fetch ?? ((url, init) => fetch(url, init));
   let port = 0;
-  const handle = (req: IncomingMessage, res: ServerResponse) => {
+  // POST /join?t=<token>: the dashboard box. Same host and token checks as the page, plus a same-origin check, a size
+  // cap and the consent tick. The dashboard forwards the fields once and shows the answer.
+  const handleJoin = async (req: IncomingMessage, res: ServerResponse, query: URLSearchParams) => {
+    if (!signupOpen(cfg) || !sameToken(query.get("t") ?? "", token)) return plain(res, 404, "Not found\n");
+    const origin = req.headers.origin ?? "";
+    if (origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) return plain(res, 403, "Forbidden\n");
+    if (!/^application\/x-www-form-urlencoded\b/i.test(req.headers["content-type"] ?? "")) return plain(res, 415, "Unsupported media type\n");
+    if (Number(req.headers["content-length"] ?? "0") > MAX_JOIN_BODY) return plain(res, 413, "Too large\n");
+    const raw = await readBody(req, MAX_JOIN_BODY);
+    if (raw === null) return plain(res, 413, "Too large\n");
+    const form = new URLSearchParams(raw);
+    const back = `/?t=${token}`;
+    if (form.get("consent") !== "yes") return smallPage(res, 400, "Not sent", "Tick the box to agree first. Nothing was sent.", back);
+    const email = checkEmail(form.get("email") ?? "");
+    if (!email) return smallPage(res, 400, "Not sent", "That does not look like an email address. Nothing was sent.", back);
+    const r = await sendJoin(cfg.url, buildPayload(email, form.get("name"), form.get("company")), fetchFn);
+    return smallPage(res, r.ok ? 200 : 502, r.ok ? "Almost done" : "Not sent", r.message, back);
+  };
+  const handle = (req: IncomingMessage, res: ServerResponse): void | Promise<void> => {
     const host = req.headers.host ?? "";
     if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) return plain(res, 421, "Wrong host\n");
+    if (req.method === "POST" && (req.url ?? "").startsWith("/join?")) {
+      let t: { path: string; query: URLSearchParams };
+      try {
+        t = parseTarget(req.url);
+      } catch {
+        return plain(res, 400, "Bad request\n");
+      }
+      if (t.path === "/join") return handleJoin(req, res, t.query);
+    }
     if (req.method !== "GET" && req.method !== "HEAD") return plain(res, 405, "Method not allowed\n", { Allow: "GET, HEAD" });
     let target: { path: string; query: URLSearchParams };
     try {
@@ -112,20 +195,27 @@ export function startDashboard(catalog: Catalog, log: UsageLog, opts: { port?: n
       return plain(res, 400, "Bad request\n");
     }
     if (target.path !== "/" || !sameToken(target.query.get("t") ?? "", token)) return plain(res, 404, "Not found\n");
-    const page = renderPage(catalog, log);
-    res.writeHead(200, { ...HEADERS, "Content-Type": "text/html; charset=utf-8" }).end(req.method === "HEAD" ? undefined : page);
+    const box = joinBox(cfg, token);
+    const page = renderPage(catalog, log, new Date(), box);
+    res
+      .writeHead(200, { ...HEADERS, "Content-Security-Policy": box ? CSP_FORM : CSP_CLOSED, "Content-Type": "text/html; charset=utf-8" })
+      .end(req.method === "HEAD" ? undefined : page);
   };
   // One bad request must never end the process: anything thrown becomes a 500, logged on this machine only.
+  const fail = (res: ServerResponse, err: unknown) => {
+    process.stderr.write(`dashboard: request failed: ${(err as Error)?.message ?? String(err)}\n`);
+    try {
+      plain(res, 500, "Server error\n");
+    } catch {
+      res.destroy();
+    }
+  };
   const handler = (req: IncomingMessage, res: ServerResponse) => {
     try {
-      handle(req, res);
+      const p = handle(req, res);
+      if (p) p.catch((err) => fail(res, err));
     } catch (err) {
-      process.stderr.write(`dashboard: request failed: ${(err as Error)?.message ?? String(err)}\n`);
-      try {
-        plain(res, 500, "Server error\n");
-      } catch {
-        res.destroy();
-      }
+      fail(res, err);
     }
   };
   const server = createServer(handler);

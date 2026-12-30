@@ -2,6 +2,7 @@
 // npx bhaweshtibrewal-crew                       start the MCP server on stdio
 // npx bhaweshtibrewal-crew --only a,b            the same, limited to those crew members
 // npx bhaweshtibrewal-crew dashboard [--open]    show the local usage dashboard (prints a 127.0.0.1 link)
+// npx bhaweshtibrewal-crew join                  opt in to news about new agents (asks first, sends only on "yes")
 // stdout belongs to the MCP protocol, so every message from this file goes to stderr.
 import { spawn } from "node:child_process";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -11,6 +12,7 @@ import { startDashboard } from "./dashboard.js";
 import { Fetcher } from "./fetcher.js";
 import { defaultDirs } from "./paths.js";
 import { createServer, VERSION } from "./server.js";
+import { runJoin } from "./signup.js";
 import { UsageLog } from "./usage.js";
 
 const HELP = `bhaweshtibrewal-crew ${VERSION}
@@ -20,6 +22,7 @@ Usage:
   bhaweshtibrewal-crew --only <a>[,<b>]   offer only those crew members (tools, prompts, resources)
   bhaweshtibrewal-crew dashboard          show your local usage at a 127.0.0.1 link
   bhaweshtibrewal-crew dashboard --open   the same, and open the link in your browser
+  bhaweshtibrewal-crew join               get new AI agents first: asks for your email, shows what it sends, sends only on "yes"
   bhaweshtibrewal-crew --version
   bhaweshtibrewal-crew --help
 
@@ -27,6 +30,7 @@ Environment:
   CREW_ONLY=<a>[,<b>]   same as --only (the flag wins when both are set)
   CREW_OFFLINE=1        never use the network, read the cache only
   CREW_HOME=<dir>       keep the cache and the usage log under <dir>
+  CREW_NO_TIPS=1        never show the one-time sign-up tip
 `;
 
 /** Opens a 127.0.0.1 link in the default browser. No shell: the URL is passed as one argument. */
@@ -53,9 +57,18 @@ async function main(argv: string[]): Promise<void> {
     process.stderr.write(`${VERSION}\n`);
     return;
   }
-  if (args.cmd && args.cmd !== "dashboard") {
+  if (args.cmd && args.cmd !== "dashboard" && args.cmd !== "join") {
     process.stderr.write(`Unknown command "${args.cmd.slice(0, 40)}".\n\n${HELP}`);
     process.exitCode = 2;
+    return;
+  }
+  if (args.cmd === "join") {
+    process.exitCode = await runJoin({
+      input: process.stdin,
+      output: process.stderr,
+      isTTY: Boolean(process.stdin.isTTY),
+      fetch: (url, init) => fetch(url, init),
+    });
     return;
   }
   const dirs = defaultDirs();
@@ -70,7 +83,7 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
   const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: process.env.CREW_OFFLINE === "1" });
-  const server = createServer({ catalog, fetcher, usage });
+  const server = createServer({ catalog, fetcher, usage, tipDir: dirs.data });
   await server.connect(new StdioServerTransport());
 }
 

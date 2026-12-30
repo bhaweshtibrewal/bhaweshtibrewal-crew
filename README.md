@@ -105,6 +105,17 @@ It prints a link like `http://127.0.0.1:53817/?t=...` (add `--open` to open it i
 The page is served on 127.0.0.1 only, on a random port, with a random token in the link. Press Ctrl+C to stop it.
 The log behind it is a JSONL file in your user data folder (time, tool and skill name). It is never sent anywhere.
 
+## Get new agents first (optional)
+
+```bash
+npx -y bhaweshtibrewal-crew join
+```
+
+Sign-up is not open yet; until it is, this command says so and sends nothing. Once it opens, `join` asks for your email
+(name and company are optional), prints exactly what it will send and where, and sends only after you type `yes`. The
+dashboard can show the same box. Nothing leaves your machine unless you submit it. The server shows a one-line tip about
+`join` once per machine; `CREW_NO_TIPS=1` turns it off.
+
 ## How files are checked
 
 - The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v1`, pinned to

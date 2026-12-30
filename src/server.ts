@@ -6,9 +6,10 @@ import { areas, type Catalog, type Skill } from "./catalog.js";
 import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
 import { InstallRefused, installSkill } from "./install.js";
 import { rank } from "./search.js";
+import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 export interface ServerDeps {
   catalog: Catalog;
@@ -16,6 +17,10 @@ export interface ServerDeps {
   usage: UsageLog;
   cwd?: string;
   home?: string;
+  /** Folder for the once-per-machine tip flag. Leave out and no tip is ever shown. */
+  tipDir?: string;
+  signup?: SignupConfig;
+  env?: NodeJS.ProcessEnv;
 }
 
 type Text = { content: { type: "text"; text: string }[]; isError?: boolean };
@@ -46,6 +51,15 @@ export function createServer(deps: ServerDeps): McpServer {
   const server = new McpServer({ name: "bhaweshtibrewal-crew", version: VERSION });
   const areaList = areas(catalog);
   const find = (name: string) => catalog.byName.get(name.trim().toLowerCase());
+  // The sign-up tip rides on the first list, search, suggest or install reply on a machine. It shows one time only
+  // and only while sign-up is open. It never touches skill text.
+  let tipDone = false;
+  const tipped = (t: string): Text => {
+    if (tipDone) return text(t);
+    tipDone = true;
+    const tip = tipOnce(deps.tipDir, deps.signup ?? DEFAULT_SIGNUP, deps.env ?? process.env);
+    return text(tip ? `${t}\n\n${tip}` : t);
+  };
   const unknown = (name: string) => fail(`No crew member named "${name.slice(0, 80)}". Use search_crew or list_crew to find the name.`);
 
   server.registerTool(
@@ -61,7 +75,7 @@ export function createServer(deps: ServerDeps): McpServer {
       const a = area?.trim().toLowerCase().replace(/\s+/g, "-");
       if (a && !areaList.includes(a)) return fail(`Unknown area "${area}". Areas: ${areaList.join(", ")}.`);
       const list = catalog.skills.filter((s) => !a || s.area === a);
-      return text(`${list.length} crew member${list.length === 1 ? "" : "s"}${a ? ` in ${a}` : ""}:\n${list.map(line).join("\n")}`);
+      return tipped(`${list.length} crew member${list.length === 1 ? "" : "s"}${a ? ` in ${a}` : ""}:\n${list.map(line).join("\n")}`);
     },
   );
 
@@ -80,7 +94,7 @@ export function createServer(deps: ServerDeps): McpServer {
       usage.record("search_crew");
       const hits = rank(catalog.skills, query, limit ?? 10);
       if (hits.length === 0) return text(`No crew member matched "${query}". Try fewer or broader words.`);
-      return text(hits.map((h) => `${line(h.skill)} [score ${h.score}]`).join("\n"));
+      return tipped(hits.map((h) => `${line(h.skill)} [score ${h.score}]`).join("\n"));
     },
   );
 
@@ -100,7 +114,7 @@ export function createServer(deps: ServerDeps): McpServer {
       const hits = rank(catalog.skills, task, limit ?? 3);
       if (hits.length === 0) return text("No crew member fits those words. Try naming the job, for example \"write release notes\".");
       const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}. Matched: ${h.matched.join(", ")}.`);
-      return text(`${out.join("\n")}\n\nNext: call get_skill with the name to read its SKILL.md.`);
+      return tipped(`${out.join("\n")}\n\nNext: call get_skill with the name to read its SKILL.md.`);
     },
   );
 
@@ -157,7 +171,7 @@ export function createServer(deps: ServerDeps): McpServer {
       usage.record(confirm ? "install_skill" : "install_skill_dry_run", s.name);
       try {
         const r = await installSkill({ skill: s, target, confirm: confirm === true, overwrite: overwrite === true, cwd: deps.cwd, home: deps.home }, fetcher);
-        return text(`${r.note}\nFolder: ${r.folder}\n${r.files.map((f) => `- ${f.path} (${f.bytes} bytes)`).join("\n")}`);
+        return tipped(`${r.note}\nFolder: ${r.folder}\n${r.files.map((f) => `- ${f.path} (${f.bytes} bytes)`).join("\n")}`);
       } catch (err) {
         return errorText(err);
       }

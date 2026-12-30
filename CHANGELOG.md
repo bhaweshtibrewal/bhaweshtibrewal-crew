@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- `bhaweshtibrewal-crew join`: opt in to news about new crew members. It asks for your email (name and company are
+  optional), prints exactly what it will send and where, and sends only after you type `yes`. Needs an interactive
+  terminal.
+- The local dashboard can show an optional "Get new AI agents first" box. It posts to the dashboard itself (same
+  token, host and origin checks), which forwards the fields once.
+- A one-line tip about `join` on the first list, search, suggest or install reply on a machine, shown once (a flag file
+  in the data folder). `CREW_NO_TIPS=1` turns it off.
+- Sign-up is not open yet: the endpoint URL is empty, so `join` says so and sends nothing, the dashboard shows no box
+  and no tip is shown. Nothing leaves your machine unless you submit it.
+
 ## 0.1.0 (unreleased)
 
 - Package name `bhaweshtibrewal-crew`; registry name `io.github.bhaweshtibrewal/bhaweshtibrewal-crew`.
