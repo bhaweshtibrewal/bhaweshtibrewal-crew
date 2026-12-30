@@ -201,4 +201,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: v${{ needs.plan.outputs.version }}
           COMMIT: ${{ needs.bundle.outputs.commit }}
-        run: gh release create "$TAG" out/bhaweshtibrewal-crew.mcpb --target "$COMMIT" --title "$TAG" --notes-file out/notes.md
+        # GitHub refuses a target whose workflow files differ from main (403). If that happens, push the tag by hand and run this again.
+        run: |
+          target=(--target "$COMMIT")
+          if at=$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha 2> /dev/null); then
+            [ "$at" = "$COMMIT" ] || { echo "$TAG is on $at, npm built it from $COMMIT"; exit 1; }
+            target=()
+          fi
+          gh release create "$TAG" out/bhaweshtibrewal-crew.mcpb "${target[@]}" --title "$TAG" --notes-file out/notes.md

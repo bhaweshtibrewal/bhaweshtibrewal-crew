@@ -13,7 +13,7 @@ get a suggestion for a task, read any `SKILL.md` and install a skill folder when
 against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
-[![Version 0.3.7](https://img.shields.io/badge/version-0.3.7-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Version 0.3.8](https://img.shields.io/badge/version-0.3.8-8B5CF6?style=flat-square)](CHANGELOG.md)
 [![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
 [![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
 
