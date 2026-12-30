@@ -9,7 +9,7 @@ import { rank } from "./search.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.2.0";
+export const VERSION = "0.2.1";
 
 export interface ServerDeps {
   catalog: Catalog;

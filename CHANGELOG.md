@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.1 (unreleased)
+
+- Wording: the crew is 115 AI agents, each one the lead for its own job. Frontier Mode is the operating mode any agent
+  can run in (package description, server.json and README).
+
+## 0.2.0
 
 - `bhaweshtibrewal-crew join`: opt in to news about new crew members. It asks for your email (name and company are
   optional), prints exactly what it will send and where, and sends only after you type `yes`. Needs an interactive
