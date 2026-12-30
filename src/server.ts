@@ -11,7 +11,7 @@ import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.6";
+export const VERSION = "0.3.7";
 /** How long a suggest_improvement approval token is valid. */
 export const APPROVAL_MS = 5 * 60 * 1000;
 
@@ -65,6 +65,18 @@ function errorText(err: unknown): Text {
   return fail(`Unexpected error: ${(err as Error).message}`);
 }
 
+/** The search reads English words only. Say so when the request may be in, or mixed with, another language. */
+function inEnglish(query: string): string {
+  return /[^\p{Script=Latin}\P{L}]/u.test(query)
+    ? " This search reads English only and skipped the words in another script: put the task in English and ask again. The member itself can work in your language."
+    : " This search reads English only: if the task is in another language or mixed, put it in English and ask again.";
+}
+
+/** The scripts a SKILL.md tells its reader to run. They ship with the repo, never with this server's answer. */
+export function scriptsNamed(skillText: string): string[] {
+  return [...new Set([...skillText.matchAll(/\bscripts\/([\w.-]+\.(?:py|sh|mjs|js|ts))\b/g)].map((m) => m[1]))].sort();
+}
+
 export function createServer(deps: ServerDeps): McpServer {
   const { catalog, fetcher, usage } = deps;
   const server = new McpServer(
@@ -107,7 +119,7 @@ export function createServer(deps: ServerDeps): McpServer {
     "list_crew",
     {
       title: "List the crew",
-      description: `List Xtarvrse crew members (open Agent Skills). Optional area filter: ${areaList.join(", ")}.`,
+      description: `List the members of Bhawesh Tibrewal's AI Crew (open Agent Skills). Optional area filter: ${areaList.join(", ")}.`,
       inputSchema: { area: z.string().max(40).optional().describe("Only this area, for example marketing") },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -153,7 +165,7 @@ export function createServer(deps: ServerDeps): McpServer {
     async ({ task, limit }) => {
       usage.record("suggest_crew");
       const hits = rank(catalog.skills, task, limit ?? 3);
-      if (hits.length === 0) return text(`No crew member clearly fits that task. Try naming the job, for example "write release notes". ${offerList}`);
+      if (hits.length === 0) return text(`No crew member clearly fits that task. Try naming the job, for example "write release notes".${inEnglish(task)} ${offerList}`);
       const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}. Matched: ${h.matched.join(", ")}.`);
       const loose = hits[0].share < LOOSE_SHARE;
       const head = loose ? "No clear fit. These match only a small part of the request, so check before using one:\n" : "";
@@ -187,8 +199,13 @@ export function createServer(deps: ServerDeps): McpServer {
         }
         const body = await fetcher.getText(s, `skills/${s.name}/SKILL.md`);
         const refs = refNames(s);
+        const scripts = scriptsNamed(body);
+        const note = scripts.length
+          ? `\n\n---\nScripts are NOT in this answer: ${scripts.join(", ")}. To run them, get the whole member first: npx skills add ${s.repo}. ` +
+            `Without them, do those checks by hand and tell the user they were not run by script. Never report a script result you did not produce.`
+          : "";
         const tail = refs.length ? `\n\n---\nReference files (pass one as \`reference\`): ${refs.join(", ")}` : "";
-        return text(body + learningsOf(s) + tail);
+        return text(body + learningsOf(s) + note + tail);
       } catch (err) {
         return errorText(err);
       }

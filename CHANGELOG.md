@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.7
+
+- Name a job title and that member comes first: "fact checker" no longer answers with the market research analyst.
+- `get_skill` says when a member's scripts are not part of the answer, how to get them and to report a check done by hand as such.
+- A task in another language or a mix now gets "put it in English and ask again" instead of a bare "no fit".
+- The first version published by GitHub itself, with npm provenance.
+
 ## 0.3.6
 
 - Run by hand, `npx bhaweshtibrewal-crew` used to start and print nothing. It now says whose crew this is, how to connect it to

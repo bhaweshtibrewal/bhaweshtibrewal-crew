@@ -112,11 +112,15 @@ interface Entry {
   places: { weight: number; words: Set<string> }[];
   against: Set<string>;
   pairs: Set<string>;
+  /** The job title as plain words, without the closing "agent": "fact checker". */
+  title: string;
 }
 interface Index {
   entries: Entry[];
   rarity(word: string): number;
 }
+
+const titleWords = (text: string): string => tokens(text).join(" ").replace(/ agents?$/, "");
 
 const cache = new WeakMap<Skill[], Index>();
 
@@ -139,7 +143,7 @@ function buildIndex(skills: Skill[]): Index {
       for (const w of all) for (let k = 1; k < w.length; k++) pairs.add(`${w[k - 1]} ${w[k]}`);
       return { weight, words: new Set(all.flat()) };
     });
-    return { skill, places, pairs, against: new Set(split[i].not.flatMap((n) => words(n.text))) };
+    return { skill, places, pairs, title: titleWords(skill.title), against: new Set(split[i].not.flatMap((n) => words(n.text))) };
   });
   const uses = new Map<string, number>();
   for (const e of entries) for (const w of new Set(e.places.flatMap((p) => [...p.words]))) uses.set(w, (uses.get(w) ?? 0) + 1);
@@ -161,6 +165,11 @@ export function rank(skills: Skill[], query: string, limit = 10): Ranked[] {
   if (!index) cache.set(skills, (index = buildIndex(skills)));
   const q = [...plain.keys()].map((w) => ({ w, rarity: index.rarity(w) }));
   const total = q.reduce((sum, t) => sum + t.rarity, 0);
+  // Someone who names the job gets that member first, whatever else shares its words. The longest title named wins.
+  const said = ` ${seq.join(" ")} `;
+  // A one-word title counts only when it is the whole request: inside a sentence it may be any word.
+  const names = (e: Entry): boolean => e.title !== "" && said.includes(` ${e.title} `) && (e.title.includes(" ") || titleWords(query) === e.title);
+  const named = Math.max(0, ...index.entries.filter(names).map((e) => e.title.length));
   const pairs = seq.slice(1).map((t, i) => [stem(seq[i]), stem(t)]);
   const out: Ranked[] = [];
   for (const e of index.entries) {
@@ -178,9 +187,11 @@ export function rank(skills: Skill[], query: string, limit = 10): Ranked[] {
       if (e.against.has(w)) score -= rarity * AGAINST;
     }
     for (const [a, b] of pairs) if (e.pairs.has(`${a} ${b}`)) score += PAIR * Math.min(index.rarity(a), index.rarity(b));
-    const share = found / total;
+    const isNamed = named > 0 && e.title.length === named && names(e);
+    if (isNamed) score += 1000;
+    const share = isNamed ? 1 : found / total;
     if (score > 0 && share >= MIN_SHARE) out.push({ skill: e.skill, score, matched, share });
   }
   out.sort((a, b) => b.score - a.score || a.skill.name.localeCompare(b.skill.name));
-  return out.slice(0, Math.max(1, Math.min(limit, 50))).map((r) => ({ ...r, score: Math.round(r.score * 10) / 10 }));
+  return out.slice(0, Math.max(1, Math.min(limit, 50))).map((r) => ({ ...r, score: Math.round((r.score % 1000) * 10) / 10 }));
 }

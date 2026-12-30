@@ -84,3 +84,13 @@ test("everyday requests keep finding the right member", () => {
     assert.ok(right >= (full ? rich : thin), `${file}: ${right} right`);
   }
 });
+
+test("a job title names its own member, with or without the word agent", async () => {
+  const { loadCatalog } = await import("../dist/catalog.js");
+  const { rank } = await import("../dist/search.js");
+  const { skills } = loadCatalog();
+  for (const s of skills) {
+    const title = s.title.replace(/ Agent$/, "");
+    for (const q of [title, `${title} agent`, `ask the ${title.toLowerCase()} to help me`]) assert.equal(rank(skills, q)[0]?.skill.name, s.name, q);
+  }
+});
