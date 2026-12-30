@@ -29,6 +29,8 @@ export interface Skill {
   area: string;
   tagline: string;
   description: string;
+  /** The SKILL.md description ("Use when ... Not for ..."), when the catalogue carries it. Used for ranking only. */
+  skill_description?: string;
   keywords: string[];
   type: string;
   version: string;
@@ -79,7 +81,7 @@ export function isSafeSkillPath(name: string, path: string): boolean {
   return rest.length > 0 && rest.every((s) => SEGMENT_RE.test(s) && s !== "." && s !== "..");
 }
 
-export function parseManifest(text: string): Map<string, Omit<Skill, "title" | "area" | "tagline" | "description" | "keywords" | "type">> {
+export function parseManifest(text: string): Map<string, Omit<Skill, "title" | "area" | "tagline" | "description" | "skill_description" | "keywords" | "type">> {
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -158,6 +160,7 @@ export function loadCatalog(dir: string = defaultCatalogDir()): Catalog {
       area: String(c.area ?? ""),
       tagline: String(c.tagline ?? ""),
       description: String(c.description ?? ""),
+      skill_description: typeof c.skill_description === "string" && c.skill_description.trim() ? c.skill_description.slice(0, 4000) : undefined,
       keywords: Array.isArray(c.keywords) ? c.keywords.map(String) : [],
       type: String(c.type ?? ""),
       learnings: learnings.get(m.name),

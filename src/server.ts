@@ -6,7 +6,7 @@ import { z } from "zod";
 import { areas, type Catalog, type Skill } from "./catalog.js";
 import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
 import { InstallRefused, installSkill } from "./install.js";
-import { rank } from "./search.js";
+import { LOOSE_SHARE, rank } from "./search.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
@@ -98,6 +98,8 @@ export function createServer(deps: ServerDeps): McpServer {
   };
   const unknown = (name: string) => fail(`No crew member named "${name.slice(0, 80)}". Use search_crew or list_crew to find the name.`);
 
+  const offerList = `Call list_crew to see everyone, or list_crew with one area: ${areaList.join(", ")}.`;
+
   server.registerTool(
     "list_crew",
     {
@@ -119,7 +121,7 @@ export function createServer(deps: ServerDeps): McpServer {
     "search_crew",
     {
       title: "Search the crew",
-      description: "Search crew members by keywords across name, title, tagline, keywords and description.",
+      description: "Search crew members by keywords across name, title, tagline, keywords and description. Rare words count more than common ones.",
       inputSchema: {
         query: z.string().min(1).max(500),
         limit: z.number().int().min(1).max(50).optional(),
@@ -129,7 +131,7 @@ export function createServer(deps: ServerDeps): McpServer {
     async ({ query, limit }) => {
       usage.record("search_crew");
       const hits = rank(catalog.skills, query, limit ?? 10);
-      if (hits.length === 0) return text(`No crew member matched "${query}". Try fewer or broader words.`);
+      if (hits.length === 0) return text(`No crew member matches "${query}" well. Try other words. ${offerList}`);
       return tipped(hits.map((h) => `${line(h.skill)} [score ${h.score}]`).join("\n"));
     },
   );
@@ -138,7 +140,7 @@ export function createServer(deps: ServerDeps): McpServer {
     "suggest_crew",
     {
       title: "Suggest crew for a task",
-      description: "Describe a task in plain words and get the crew members that fit it best, ranked by keyword match. No model call.",
+      description: "Describe a task in plain words and get the crew members that fit it best, ranked by word match. Says so when none fits well. No model call.",
       inputSchema: {
         task: z.string().min(3).max(4000),
         limit: z.number().int().min(1).max(10).optional(),
@@ -148,9 +150,12 @@ export function createServer(deps: ServerDeps): McpServer {
     async ({ task, limit }) => {
       usage.record("suggest_crew");
       const hits = rank(catalog.skills, task, limit ?? 3);
-      if (hits.length === 0) return text("No crew member fits those words. Try naming the job, for example \"write release notes\".");
+      if (hits.length === 0) return text(`No crew member clearly fits that task. Try naming the job, for example "write release notes". ${offerList}`);
       const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}. Matched: ${h.matched.join(", ")}.`);
-      return tipped(`${out.join("\n")}\n\nNext: call get_skill with the name to read its SKILL.md.`);
+      const loose = hits[0].share < LOOSE_SHARE;
+      const head = loose ? "No clear fit. These match only a small part of the request, so check before using one:\n" : "";
+      const next = `Next: call get_skill with the name to read its SKILL.md.${loose ? ` ${offerList}` : ""}`;
+      return tipped(`${head}${out.join("\n")}\n\n${next}`);
     },
   );
 
