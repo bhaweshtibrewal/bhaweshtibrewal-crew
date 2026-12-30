@@ -78,7 +78,7 @@ test("a request no member fits returns nothing, and ranking a long one stays fas
 // Today's bundled text is thin; the higher floor applies once the catalogue carries skill_description.
 test("everyday requests keep finding the right member", () => {
   const full = catalog.skills.filter((s) => s.skill_description).length > catalog.skills.length / 2;
-  for (const [file, thin, rich] of [["40", 10, 19], ["20", 4, 10]]) {
+  for (const [file, thin, rich] of [["40", 10, 19], ["20", 4, 10], ["work-36", 10, 12]]) {
     const { requests } = JSON.parse(readFileSync(new URL(`fixtures/match-requests-${file}.json`, import.meta.url), "utf8"));
     const right = requests.filter((r) => r.expect.includes(rank(catalog.skills, r.ask, 1)[0]?.skill.name)).length;
     assert.ok(right >= (full ? rich : thin), `${file}: ${right} right`);
