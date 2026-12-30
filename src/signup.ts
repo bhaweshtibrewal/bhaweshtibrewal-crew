@@ -5,10 +5,10 @@ import { createInterface } from "node:readline";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** The sign-up endpoint. Empty until the owner opens sign-up. */
-export const SIGNUP_URL = "";
-/** The privacy notice the consent text points at. Empty until it is published. */
-export const PRIVACY_URL = "";
+/** The sign-up endpoint (opened 30 Dec 2026). Empty would close sign-up again. */
+export const SIGNUP_URL = "https://signup.xtarvrse.com";
+/** The privacy notice the consent text points at. */
+export const PRIVACY_URL = "https://bhaweshtibrewal.com/ai-agents/privacy/";
 
 export const CONSENT_TEXT = "I agree to get emails about new AI agents and to the privacy notice. I can unsubscribe at any time.";
 export const TIP = "Want new agents first? Run `npx bhaweshtibrewal-crew join`";

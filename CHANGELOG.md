@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.2.1 (unreleased)
+## 0.3.0
+
+- Sign-up is open: `join`, the dashboard box and the one-time tip post to https://signup.xtarvrse.com (double opt-in,
+  unsubscribe link in every email). Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/.
+- Bundled catalogue moved to hub tag `catalog-v2`: every crew member's SKILL.md now has "Bring in another crew member".
+- Includes the unreleased 0.2.1 wording below (0.2.1 was never published; it is folded into 0.3.0).
+
+## 0.2.1 (unreleased, folded into 0.3.0)
 
 - Wording: the crew is 115 AI agents, each one the lead for its own job. Frontier Mode is the operating mode any agent
   can run in (package description, server.json and README).

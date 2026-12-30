@@ -44,9 +44,9 @@ async function join(lines, { cfg = OPEN, isTTY = true, rec = recorder() } = {}) 
 }
 
 test("shipped constants keep sign-up closed", () => {
-  assert.equal(SIGNUP_URL, "");
-  assert.equal(PRIVACY_URL, "");
-  assert.equal(signupOpen({ url: SIGNUP_URL, privacyUrl: PRIVACY_URL }), false);
+  assert.equal(SIGNUP_URL, "https://signup.xtarvrse.com");
+  assert.match(PRIVACY_URL, /^https:\/\/[a-z.]+\/ai-agents\/privacy\/$/);
+  assert.equal(signupOpen({ url: SIGNUP_URL, privacyUrl: PRIVACY_URL }), true, "sign-up is open");
   assert.equal(signupOpen({ url: "http://signup.example.com", privacyUrl: OPEN.privacyUrl }), false, "https only");
   assert.equal(signupOpen({ url: OPEN.url, privacyUrl: "" }), false, "needs the privacy notice too");
   assert.equal(signupOpen(OPEN), true);
@@ -133,8 +133,10 @@ test("server: the tip rides on the first reply only, and only when sign-up is op
   assert.ok(!textOf(await c.callTool({ name: "search_crew", arguments: { query: "demo" } })).includes(TIP));
   const again = await client({ tipDir: dir, signup: OPEN, env: {} });
   assert.ok(!textOf(await again.callTool({ name: "list_crew", arguments: {} })).includes(TIP), "once per machine");
-  const closed = await client({ tipDir: tempDir("tipdir2"), env: {} });
-  assert.ok(!textOf(await closed.callTool({ name: "list_crew", arguments: {} })).includes(TIP), "default config is closed");
+  const closed = await client({ tipDir: tempDir("tipdir2"), signup: CLOSED, env: {} });
+  assert.ok(!textOf(await closed.callTool({ name: "list_crew", arguments: {} })).includes(TIP), "a closed config shows no tip");
+  const dflt = await client({ tipDir: tempDir("tipdir4"), env: {} });
+  assert.ok(textOf(await dflt.callTool({ name: "list_crew", arguments: {} })).endsWith(TIP), "the default config is open");
   const quiet = await client({ tipDir: tempDir("tipdir3"), signup: OPEN, env: { CREW_NO_TIPS: "1" } });
   assert.ok(!textOf(await quiet.callTool({ name: "list_crew", arguments: {} })).includes(TIP));
 });

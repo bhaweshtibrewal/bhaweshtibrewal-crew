@@ -111,14 +111,15 @@ The log behind it is a JSONL file in your user data folder (time, tool and skill
 npx -y bhaweshtibrewal-crew join
 ```
 
-Sign-up is not open yet; until it is, this command says so and sends nothing. Once it opens, `join` asks for your email
-(name and company are optional), prints exactly what it will send and where, and sends only after you type `yes`. The
+`join` asks for your email (name and company are optional), prints exactly what it will send and where
+(https://signup.xtarvrse.com), and sends only after you type `yes`. You confirm by the link in one email; every email
+has an unsubscribe link. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/. The
 dashboard can show the same box. Nothing leaves your machine unless you submit it. The server shows a one-line tip about
 `join` once per machine; `CREW_NO_TIPS=1` turns it off.
 
 ## How files are checked
 
-- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v1`, pinned to
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v2`, pinned to
   its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by
