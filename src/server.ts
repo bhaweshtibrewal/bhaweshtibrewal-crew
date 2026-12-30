@@ -1,5 +1,6 @@
 // The MCP server: tools, one prompt per crew member and a resource per skill. Fetched skill text is returned to
 // the client as data. The server never runs it, never evals it and never runs a shell.
+import { createHash } from "node:crypto";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { areas, type Catalog, type Skill } from "./catalog.js";
@@ -65,6 +66,8 @@ export function createServer(deps: ServerDeps): McpServer {
     const tip = tipOnce(deps.tipDir, deps.signup ?? DEFAULT_SIGNUP, deps.env ?? process.env);
     return text(tip ? `${t}\n\n${tip}` : t);
   };
+  // suggest_improvement sends only text that was shown first in this session (preview, then confirm).
+  const previewed = new Set<string>();
   const unknown = (name: string) => fail(`No crew member named "${name.slice(0, 80)}". Use search_crew or list_crew to find the name.`);
 
   server.registerTool(
@@ -205,10 +208,17 @@ export function createServer(deps: ServerDeps): McpServer {
       const payload = { agent: s.name, text: body };
       const url = deps.suggestUrl ?? SUGGEST_URL;
       const route = githubRoute(s.name, body);
+      const key = createHash("sha256").update(`${s.name}\n${body}`).digest("hex");
       if (confirm !== true) {
         usage.record("suggest_improvement_preview", s.name);
+        previewed.add(key);
         return text(`${previewText(payload, url)}\n\n${route}`);
       }
+      if (!previewed.has(key)) {
+        previewed.add(key);
+        return fail(`Not sent: show the user this exact text first.\n\n${previewText(payload, url)}\n\n${route}`);
+      }
+      previewed.delete(key);
       usage.record("suggest_improvement", s.name);
       const post = deps.postFetch ?? ((u, init) => fetch(u, init));
       const r = await sendSuggestion(payload, post, url);

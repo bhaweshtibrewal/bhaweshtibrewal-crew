@@ -55,6 +55,7 @@ test("without confirm it only shows the exact text and the GitHub route; nothing
 
 test("confirm: true posts only agent and text as JSON to /suggest", async () => {
   const { client, calls } = await connect({ status: 200, body: { message: "Thanks, sent for review." } });
+  await call(client, { agent: "demo-agent", text: GOOD });
   const r = await call(client, { agent: "Demo-Agent", text: `  ${GOOD}\u0007 ` , confirm: true });
   assert.equal(textOf(r), "Thanks, sent for review.");
   assert.equal(calls.length, 1);
@@ -69,6 +70,7 @@ test("confirm: true posts only agent and text as JSON to /suggest", async () => 
 test("404 and 503 say suggestions are not open yet and show the GitHub route", async () => {
   for (const status of [404, 503]) {
     const { client } = await connect({ status });
+    await call(client, { agent: "demo-agent", text: GOOD });
     const r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
     const out = textOf(r);
     assert.ok(out.startsWith(NOT_OPEN), out);
@@ -79,10 +81,12 @@ test("404 and 503 say suggestions are not open yet and show the GitHub route", a
 
 test("other errors and network failures are errors with the GitHub route", async () => {
   let { client } = await connect({ status: 429, body: { error: "Too many suggestions" } });
+  await call(client, { agent: "demo-agent", text: GOOD });
   let r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
   assert.equal(r.isError, true);
   assert.match(textOf(r), /answered 429: Too many suggestions/);
   ({ client } = await connect(new Error("offline")));
+  await call(client, { agent: "demo-agent", text: GOOD });
   r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
   assert.equal(r.isError, true);
   assert.match(textOf(r), /Could not reach/);
@@ -124,4 +128,20 @@ test("sendSuggestion keeps the server message short", async () => {
   const r = await sendSuggestion({ agent: "a", text: GOOD }, async () => ({ status: 201, json: async () => ({ message: "m".repeat(500) }) }), "https://x.test/suggest");
   assert.equal(r.ok, true);
   assert.equal(r.message.length, 300);
+});
+
+test("confirm without a prior preview of that exact text posts nothing", async () => {
+  const { client, calls } = await connect({ status: 200 });
+  const r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
+  assert.equal(r.isError, true);
+  assert.match(textOf(r), /^Not sent: show the user this exact text first/);
+  assert.equal(calls.length, 0);
+  await call(client, { agent: "demo-agent", text: "A different improvement that was previewed instead of the sent one." });
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD + " changed", confirm: true })).isError, true);
+  assert.equal(calls.length, 0);
+  const ok = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
+  assert.equal(ok.isError, undefined);
+  assert.equal(calls.length, 1);
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true })).isError, true);
+  assert.equal(calls.length, 1);
 });

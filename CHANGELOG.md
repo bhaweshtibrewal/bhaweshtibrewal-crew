@@ -6,6 +6,8 @@
   Without `confirm: true` it only shows the exact text; with it, it posts `{agent, text}` to
   https://signup.xtarvrse.com/suggest. Emails, links and keys are refused on your machine first. While suggestions are
   not open yet it says so and shows GitHub CLI commands to open a pull request yourself (the server never runs them).
+- `confirm: true` sends only text that the same session showed first; otherwise it shows the text again and sends
+  nothing.
 - Bundled catalogue moved to hub tag `catalog-v3`: every crew member's SKILL.md now has "Improve the crew".
 
 ## 0.3.0
