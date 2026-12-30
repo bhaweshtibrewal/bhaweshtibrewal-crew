@@ -54,7 +54,7 @@ function inside(child: string, parent: string): boolean {
   return child === parent || child.startsWith(parent.endsWith(sep) ? parent : parent + sep);
 }
 
-async function lstatOrNull(p: string) {
+export async function lstatOrNull(p: string) {
   try {
     return await lstat(p);
   } catch (err) {
@@ -108,11 +108,11 @@ async function makeDirs(root: string, dir: string): Promise<void> {
   }
 }
 
-async function writeSafely(root: string, dest: string, data: Uint8Array): Promise<void> {
+export async function writeSafely(root: string, dest: string, data: Uint8Array, mode = 0o644): Promise<void> {
   await makeDirs(root, dirname(dest));
   await checkPath(root, dest);
   const tmp = join(dirname(dest), `.${basename(dest)}.${randomBytes(6).toString("hex")}.tmp`);
-  const fh = await open(tmp, WRITE_FLAGS, 0o644);
+  const fh = await open(tmp, WRITE_FLAGS, mode);
   try {
     await fh.writeFile(data);
   } catch (err) {
@@ -129,7 +129,7 @@ async function writeSafely(root: string, dest: string, data: Uint8Array): Promis
   }
 }
 
-function stamp(d: Date): string {
+export function stamp(d: Date): string {
   return d.toISOString().replace(/\.\d+Z$/, "Z").replace(/[-:]/g, "");
 }
 

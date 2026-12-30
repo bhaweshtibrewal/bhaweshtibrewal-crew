@@ -58,12 +58,28 @@ export function stem(word: string): string {
   const m = /^(.{3,}?)(ations?|ing|ion|ed|er|or|ment|ly)$/.exec(t);
   if (m && /[aeiouy]/.test(m[1])) {
     t = m[2] === "ation" ? m[1] + "at" : m[1];
-    if (/(ing|ed)$/.test(m[2]) && /([bdfgmnprt])\1$/.test(t)) t = t.slice(0, -1);
+    if (/(ing|ed|er)$/.test(m[2]) && /([bdfgmnprt])\1$/.test(t)) t = t.slice(0, -1);
   }
   return t.length > 3 && t.endsWith("e") ? t.slice(0, -1) : t;
 }
 
 const words = (text: string): string[] => tokens(text).map(stem);
+
+// "in two weeks", "with no budget", "by Friday": limits on the task, not the task. They would otherwise pull in whoever
+// plans by the week or owns a budget. A budget that is the task itself ("plan the budget") has no such words before it.
+const NUMBER = "(?:\\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|a few|a couple of)";
+const LIMITS = new RegExp(
+  `\\b(?:(?:in|within) ${NUMBER} (?:hour|day|week|month)s?` +
+    "|(?:by|before|until) (?:today|tonight|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:the )?end of (?:the )?(?:day|week|month))" +
+    "|(?:with|on|for) (?:no|zero|a small|a tiny|a tight|a low|almost no|very little|little) (?:budget|money)|without (?:a |any )?(?:budget|money))\\b",
+  "g",
+);
+
+/** The request without its limits, or as it was when nothing else is left. */
+function withoutLimits(query: string): string {
+  const rest = query.toLowerCase().replace(/\s+/g, " ").replace(LIMITS, " ");
+  return tokens(rest).length ? rest : query;
+}
 
 export interface SplitDescription {
   use: string;
@@ -104,6 +120,8 @@ const UNKNOWN_SHARE = 0.7;
 /** Rarity means little in a tiny crew (`--only` can leave one member), so it is never worked out over fewer than this. */
 const MIN_CREW = 50;
 const PAIR = 0.5;
+/** Every word of the job title is in the request, in any order and form: "plan a launch" for the Launch Planner. */
+const WHOLE_TITLE = 0.5;
 /** A member that covers less of the query's weight than this matched by coincidence and is not reported. */
 const MIN_SHARE = 0.25;
 /** Below this the best match rests on a small part of the request: callers must say so. */
@@ -116,6 +134,7 @@ interface Entry {
   pairs: Set<string>;
   /** The job title as plain words, without the closing "agent": "fact checker". */
   title: string;
+  titleStems: string[];
 }
 interface Index {
   entries: Entry[];
@@ -145,7 +164,7 @@ function buildIndex(skills: Skill[]): Index {
       for (const w of all) for (let k = 1; k < w.length; k++) pairs.add(`${w[k - 1]} ${w[k]}`);
       return { weight, words: new Set(all.flat()) };
     });
-    return { skill, places, pairs, title: titleWords(skill.title), against: new Set(split[i].not.flatMap((n) => words(n.text))) };
+    return { skill, places, pairs, title: titleWords(skill.title), titleStems: titleWords(skill.title).split(" ").map(stem), against: new Set(split[i].not.flatMap((n) => words(n.text))) };
   });
   const uses = new Map<string, number>();
   for (const e of entries) for (const w of new Set(e.places.flatMap((p) => [...p.words]))) uses.set(w, (uses.get(w) ?? 0) + 1);
@@ -159,7 +178,7 @@ function buildIndex(skills: Skill[]): Index {
 
 /** The members that fit the query, best first. Empty when none fits well, so callers can say so. */
 export function rank(skills: Skill[], query: string, limit = 10): Ranked[] {
-  const seq = tokens(query);
+  const seq = tokens(withoutLimits(query));
   const plain = new Map<string, string>();
   for (const t of seq) if (!plain.has(stem(t))) plain.set(stem(t), t);
   if (plain.size === 0) return [];
@@ -168,7 +187,7 @@ export function rank(skills: Skill[], query: string, limit = 10): Ranked[] {
   const q = [...plain.keys()].map((w) => ({ w, rarity: index.rarity(w) }));
   const total = q.reduce((sum, t) => sum + t.rarity, 0);
   // Someone who names the job gets that member first, whatever else shares its words. The longest title named wins.
-  const said = ` ${seq.join(" ")} `;
+  const said = ` ${tokens(query).join(" ")} `;
   // A one-word title counts only when it is the whole request: inside a sentence it may be any word.
   const names = (e: Entry): boolean => e.title !== "" && said.includes(` ${e.title} `) && (e.title.includes(" ") || titleWords(query) === e.title);
   const named = Math.max(0, ...index.entries.filter(names).map((e) => e.title.length));
@@ -189,6 +208,7 @@ export function rank(skills: Skill[], query: string, limit = 10): Ranked[] {
       if (e.against.has(w)) score -= rarity * AGAINST;
     }
     for (const [a, b] of pairs) if (e.pairs.has(`${a} ${b}`)) score += PAIR * Math.min(index.rarity(a), index.rarity(b));
+    if (e.titleStems.length > 1 && e.titleStems.every((w) => plain.has(w))) score += WHOLE_TITLE * e.titleStems.reduce((sum, w) => sum + index.rarity(w), 0);
     const isNamed = named > 0 && e.title.length === named && names(e);
     if (isNamed) score += 1000;
     const share = isNamed ? 1 : found / total;

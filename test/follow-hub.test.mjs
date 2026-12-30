@@ -89,6 +89,7 @@ test("a new member: catalogue, pin, size and version move together, and a second
   assert.ok(!read("catalog/crew.json").includes("not bundled"));
   assert.match(read("README.md"), /AI Crew MCP: 3 free AI agents/);
   assert.match(read("README.md"), /at tag `catalog-v6`/);
+  assert.ok(read("README.md").includes(`npx -y bhaweshtibrewal-crew@${NEXT}\``));
   assert.match(read("package.json"), /AI Crew: 3 AI agents/);
   assert.match(read("server.json"), /"3 AI agents: list/);
   assert.match(read("src/server.ts"), new RegExp(`VERSION = "${NEXT}"`));

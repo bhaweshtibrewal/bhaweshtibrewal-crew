@@ -2,6 +2,8 @@
 export interface Args {
   cmd?: string;
   only?: string;
+  /** A starter pack by name. */
+  pack?: string;
   open: boolean;
   /** The user's own yes to sending suggestions where the AI tool cannot ask them. */
   allowSuggest?: boolean;
@@ -24,10 +26,20 @@ export function parseArgs(argv: string[], env: NodeJS.ProcessEnv = process.env):
       if (v === undefined || v.startsWith("--")) throw new ArgsError("--only needs a value, for example --only technical-writer-agent");
       out.only = v;
     } else if (a.startsWith("--only=")) out.only = a.slice("--only=".length);
+    else if (a === "--pack") {
+      const v = argv[++i];
+      if (v === undefined || v.startsWith("--")) throw new ArgsError("--pack needs a name, for example --pack founder");
+      out.pack = v;
+    } else if (a.startsWith("--pack=")) out.pack = a.slice("--pack=".length);
     else if (a.startsWith("-")) throw new ArgsError(`Unknown option "${a.slice(0, 40)}".`);
     else if (out.cmd === undefined) out.cmd = a;
     else throw new ArgsError(`Unexpected argument "${a.slice(0, 40)}".`);
   }
-  if (out.only === undefined && env.CREW_ONLY !== undefined && env.CREW_ONLY.trim() !== "") out.only = env.CREW_ONLY;
+  // A flag beats both environment variables. Two choices of the same kind would leave it unclear what is loaded, so that is refused.
+  if (out.only === undefined && out.pack === undefined) {
+    if (env.CREW_ONLY?.trim()) out.only = env.CREW_ONLY;
+    if (env.CREW_PACK?.trim()) out.pack = env.CREW_PACK;
+    if (out.only !== undefined && out.pack !== undefined) throw new ArgsError("Set CREW_ONLY or CREW_PACK, not both.");
+  } else if (out.only !== undefined && out.pack !== undefined) throw new ArgsError("Use --only or --pack, not both.");
   return out;
 }

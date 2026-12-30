@@ -21,6 +21,7 @@
     { "name": "suggest_crew", "description": "Name the crew members that fit a task." },
     { "name": "get_skill", "description": "Load a crew member's instructions or one of its reference files." },
     { "name": "install_skill", "description": "Write a skill folder to your machine. Lists the files first and writes only when you confirm." },
+    { "name": "company_card", "description": "Show or write COMPANY.md, one page about your company that every crew member reads. Writes only when you confirm." },
     { "name": "suggest_improvement", "description": "Send one improvement to the maker. Shows the exact text first and sends only when you confirm." }
   ],
   "prompts_generated": true,

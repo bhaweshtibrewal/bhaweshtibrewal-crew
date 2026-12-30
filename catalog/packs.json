@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "name": "founder",
+      "title": "Founder starter pack",
+      "about": "one person building and selling a product: position it, write the homepage, launch, sell, support, plan and watch the money",
+      "members": [
+        "positioning-strategist-agent",
+        "homepage-messaging-strategist-agent",
+        "launch-planner-agent",
+        "sales-development-representative-agent",
+        "customer-support-agent",
+        "core-product-manager-agent",
+        "finance-manager-agent"
+      ]
+    }
+  ]
+}

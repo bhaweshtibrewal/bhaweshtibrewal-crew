@@ -262,7 +262,8 @@ export async function plan(root, hub, net = network) {
     [/(# Bhawesh Tibrewal's AI Crew MCP: )\d+(?= free AI agents)/, size],
     [/(at tag `)catalog-v\d+(?=`)/, hub.tag],
     [/(\[!\[Version )\d+\.\d+\.\d+(?=\])/, version],
-    [/(badge\/version-)\d+\.\d+\.\d+(?=-)/, version]));
+    [/(badge\/version-)\d+\.\d+\.\d+(?=-)/, version],
+    [/(npx -y bhaweshtibrewal-crew@)\d+\.\d+\.\d+(?=`)/, version]));
 
   const titles = new Map([...oldCrew.skills, ...crew.skills].map((s) => [s.name, s.title]));
   const upgraded = moved.filter((n) => old.get(n).version !== next.get(n).version), same = moved.filter((n) => old.get(n).version === next.get(n).version);

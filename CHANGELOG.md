@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0
+
+- `--pack founder` (or `CREW_PACK=founder`) loads seven crew members for one person with a product: positioning, homepage, launch,
+  sales, support, product and finance. `list_crew` shows the pack first.
+- New tool `company_card`: one `COMPANY.md` in your project with what you sell, for whom, what they use instead, price, proof, voice
+  and what you never say. It writes only when you confirm, keeps a backup before it replaces a card and sends nothing anywhere.
+- `get_skill` tells your AI tool to read `COMPANY.md` before it asks you questions, or to offer to make it.
+- Resource addresses are now `crew://skill/<name>`. The old `xtarvrse://skill/<name>` ones still answer in 0.4 and go away in 0.5.0.
+- "Plan a launch in two weeks with no budget" now finds the launch planner: limits such as "in two weeks" and "with no budget" no
+  longer count as the job, and a request that holds every word of a job title counts for that member.
+- README: free for commercial use in plain words, a command with a fixed version and how to check where the package was built.
+
 ## 0.3.9
 
 - New crew catalogue (`catalog-v7`): 116 agents.

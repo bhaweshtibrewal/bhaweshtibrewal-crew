@@ -13,6 +13,8 @@ if (!/^\d+\.\d+\.\d+$/.test(v)) stop(`odd version ${v}`);
 const places = [server.version, ...server.packages.map((p) => p.version), lock.version, lock.packages[""].version];
 if (places.some((x) => x !== v)) stop(`the version is not the same everywhere: ${[v, ...places].join(", ")}`);
 if (!readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8").includes(`## ${v}\n`)) stop(`CHANGELOG.md has no entry for ${v}`);
+const pinned = [...readFileSync(new URL("../README.md", import.meta.url), "utf8").matchAll(/bhaweshtibrewal-crew@(\d+\.\d+\.\d+)/g)].map((m) => m[1]);
+if (!pinned.length || pinned.some((x) => x !== v)) stop(`README.md names version ${pinned.join(", ") || "nothing"} in its fixed-version command, not ${v}`);
 const onInstall = ["preinstall", "install", "postinstall", "prepare", "prepublish", "prepublishOnly", "prepack", "postpack"].filter((s) => pkg.scripts?.[s]);
 if (onInstall.length) stop(`scripts that run on install or publish are not allowed: ${onInstall.join(", ")}`);
 
@@ -24,7 +26,7 @@ if (Object.keys(pkg.dependencies).sort().join() !== "@modelcontextprotocol/sdk,z
 if (process.argv.includes("--files")) {
   const { execFileSync } = await import("node:child_process");
   const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0].files.map((f) => f.path);
-  const agreed = /^(package\.json|README\.md|LICENSE|NOTICE|SECURITY\.md|CHANGELOG\.md|catalog\/(crew|learnings|manifest|pin)\.json|dist\/[a-z]+\.js)$/;
+  const agreed = /^(package\.json|README\.md|LICENSE|NOTICE|SECURITY\.md|CHANGELOG\.md|catalog\/(crew|learnings|manifest|packs|pin)\.json|dist\/[a-z]+\.js)$/;
   const odd = packed.filter((f) => !agreed.test(f));
   if (odd.length) stop(`files that do not belong in the package: ${odd.join(", ")}`);
   console.log(`${packed.length} files, all expected`);

@@ -17,6 +17,11 @@ test("registry file, package and server agree on name and version", () => {
   assert.equal(VERSION, pkg.version);
 });
 
+test("the fixed-version command in the README is this version", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  assert.deepEqual([...readme.matchAll(/bhaweshtibrewal-crew@([\d.]+\d)/g)].map((m) => m[1]), [pkg.version]);
+});
+
 test("package is named bhaweshtibrewal-crew with a matching bin and registry name", () => {
   assert.equal(pkg.name, "bhaweshtibrewal-crew");
   assert.deepEqual(Object.keys(pkg.bin), ["bhaweshtibrewal-crew"]);

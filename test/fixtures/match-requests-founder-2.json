@@ -1,0 +1,20 @@
+{
+  "note": "Two requests from an outside founder's review of 31 Dec 2026. The first one failed and the scorer was changed for it, so this file is a check that they stay right, not a measure of how good the search is. expect: the member that must come first.",
+  "requests": [
+    {
+      "area": "launch",
+      "ask": "plan a launch in two weeks with no budget",
+      "expect": [
+        "launch-planner-agent"
+      ]
+    },
+    {
+      "area": "support",
+      "ask": "an angry customer wants their money back",
+      "expect": [
+        "customer-support-agent"
+      ]
+    }
+  ],
+  "none": []
+}

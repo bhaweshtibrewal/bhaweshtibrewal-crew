@@ -30,9 +30,9 @@ const textOf = (r) => r.content.map((c) => c.text).join("");
 test("tools, prompts and resources are listed", async () => {
   const { client } = await connect();
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["get_skill", "install_skill", "list_crew", "search_crew", "suggest_crew", "suggest_improvement"]);
+  assert.deepEqual(tools, ["company_card", "get_skill", "install_skill", "list_crew", "search_crew", "suggest_crew", "suggest_improvement"]);
   assert.ok((await client.listPrompts()).prompts.some((p) => p.name === "demo-agent"));
-  assert.ok((await client.listResources()).resources.some((r) => r.uri === "xtarvrse://skill/demo-agent"));
+  assert.ok((await client.listResources()).resources.some((r) => r.uri === "crew://skill/demo-agent"));
 });
 
 test("list, get, reference and resource calls work and are logged locally", async () => {
@@ -45,8 +45,12 @@ test("list, get, reference and resource calls work and are logged locally", asyn
   assert.equal(textOf(await client.callTool({ name: "get_skill", arguments: { name: "demo-agent", reference: "references/checklist.md" } })), bodies["skills/demo-agent/references/checklist.md"]);
   assert.equal((await client.callTool({ name: "get_skill", arguments: { name: "demo-agent", reference: "../../etc/passwd" } })).isError, true);
   assert.equal((await client.callTool({ name: "get_skill", arguments: { name: "nobody" } })).isError, true);
-  const res = await client.readResource({ uri: "xtarvrse://skill/demo-agent" });
-  assert.equal(res.contents[0].text, bodies["skills/demo-agent/SKILL.md"]);
+  for (const uri of ["crew://skill/demo-agent", "xtarvrse://skill/demo-agent"]) {
+    const res = await client.readResource({ uri });
+    assert.equal(res.contents[0].uri, uri);
+    assert.equal(res.contents[0].text, bodies["skills/demo-agent/SKILL.md"]);
+  }
+  assert.ok((await client.listResources()).resources.every((r) => r.uri.startsWith("crew://")), "the old addresses answer but are not listed");
   const tools = usage.read().map((e) => e.tool);
   assert.ok(tools.includes("list_crew") && tools.includes("get_skill") && tools.includes("resource"));
 });
@@ -105,7 +109,7 @@ test("install_skill is marked destructive and not idempotent; overwrite needs bo
 test("--only limits tools, prompts and resources to the named members", async () => {
   const { client } = await connect(["demo-agent"]);
   assert.deepEqual((await client.listPrompts()).prompts.map((p) => p.name), ["demo-agent"]);
-  assert.deepEqual((await client.listResources()).resources.map((r) => r.uri), ["xtarvrse://skill/demo-agent"]);
+  assert.deepEqual((await client.listResources()).resources.map((r) => r.uri), ["crew://skill/demo-agent"]);
   assert.match(textOf(await client.callTool({ name: "list_crew", arguments: {} })), /^1 crew member:/);
   assert.equal((await client.callTool({ name: "get_skill", arguments: { name: "hooked-mode" } })).isError, true);
   assert.equal((await client.callTool({ name: "install_skill", arguments: { name: "hooked-mode", target: "user" } })).isError, true);

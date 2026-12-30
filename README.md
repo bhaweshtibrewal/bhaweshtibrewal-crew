@@ -12,8 +12,20 @@ whole [AI crew](https://github.com/bhaweshtibrewal/ai-agents) of open Agent Skil
 get a suggestion for a task, read any `SKILL.md` and install a skill folder when you say so. Every file is checked
 against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
 
+**Free for commercial use (Apache-2.0).**
+
+A founder? Start with seven agents: positioning, homepage, launch, sales, support, product and finance. In Claude Code:
+
+```bash
+claude mcp add crew -- npx -y bhaweshtibrewal-crew --pack founder
+```
+
+Want the whole crew? Leave out `--pack founder`. Want a fixed version? Use `npx -y bhaweshtibrewal-crew@0.4.0`.
+
+Published from GitHub Actions with npm provenance. Check it: `npm install bhaweshtibrewal-crew && npm audit signatures`.
+
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
-[![Version 0.3.9](https://img.shields.io/badge/version-0.3.9-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-8B5CF6?style=flat-square)](CHANGELOG.md)
 [![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
 [![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
 
@@ -73,17 +85,31 @@ In a container `install_skill` writes inside the container, so use `get_skill` t
 
 | Tool | What it does |
 |---|---|
-| `list_crew` | Lists crew members, optionally for one area (marketing, engineering, sales and the rest). |
+| `list_crew` | Lists crew members, the founder starter pack first, optionally for one area (marketing, engineering, sales and the rest). |
 | `search_crew` | Ranks crew members by your keywords across name, title, tagline, keywords and description. Rare words count more than common ones. |
 | `suggest_crew` | Takes a task in plain words and names the crew members that fit best, or says that none clearly fits. Plain word matching, no model call. |
 | `get_skill` | Returns a crew member's `SKILL.md`, or one of its reference files when you pass `reference`. Improvements from users that the maker merged appear under "Crew learnings". |
 | `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). Dry run by default: it lists the files. It writes only with `confirm: true`, and replaces an existing folder only with `overwrite: true`. |
+| `company_card` | Shows or writes `COMPANY.md` in your project: what you sell, for whom, what they use instead, price, proof with its source, voice and what you never say. Every crew member is told to read it before asking you. It writes only with `confirm: true`. To replace a card it also needs `overwrite: true` and keeps a backup. This server sends it nowhere. |
 | `suggest_improvement` | Sends one general improvement for a crew member back to its maker for review. Without `confirm: true` it only shows the exact text it would send (agent name and text, nothing else), a single-use approval token valid for 5 minutes, plus GitHub CLI commands to open a pull request yourself. It sends only with `confirm: true` and the token from the preview of that exact text; AI tools that support MCP elicitation also ask you directly. In a tool that cannot ask you, it sends nothing and shows only the GitHub commands, unless you start the server with `--allow-suggest` or set `CREW_SUGGEST=on`. Emails, links, keys and anything that looks like a password are refused before anything is sent. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/ |
 
 It also offers one MCP prompt per crew member (named after the skill, with an optional `task`) and a resource per
-skill at `xtarvrse://skill/<name>`.
+skill at `crew://skill/<name>`. The old `xtarvrse://skill/<name>` addresses still answer in 0.4 and go away in 0.5.0.
 
 Try asking your agent: "Which crew member fits writing release notes?", then "Read that skill and follow it".
+
+## Start with a pack
+
+`--pack founder` (or `CREW_PACK=founder`) loads seven crew members and nothing else: the positioning strategist, homepage
+messaging strategist, launch planner, sales development representative, customer support agent, core product manager and
+finance manager. Take it out again when you want the whole crew.
+
+## Tell the crew about your company once
+
+Ask your AI tool: "Make our company card". It asks you seven things, shows you the text and writes `COMPANY.md` in your
+project after your yes. From then on `get_skill` tells the agent to read that file before it asks you anything. The file is
+yours: edit it by hand, commit it or delete it. This server reads and writes it on your machine only. Your AI tool reads it
+like any other file in the project. In Claude Desktop there is no project folder, so it hands you the text to save yourself.
 
 ## Use one crew member only
 

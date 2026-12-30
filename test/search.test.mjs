@@ -85,6 +85,18 @@ test("everyday requests keep finding the right member", () => {
   }
 });
 
+test("a founder's launch goes to the launch planner, an angry customer to support", () => {
+  const { requests } = JSON.parse(readFileSync(new URL("fixtures/match-requests-founder-2.json", import.meta.url), "utf8"));
+  for (const { ask, expect } of requests) assert.deepEqual([rank(catalog.skills, ask, 1)[0]?.skill.name], expect, ask);
+});
+
+test("limits on a task do not count, unless they are the task", () => {
+  const first = (q) => rank(catalog.skills, q, 1)[0];
+  for (const q of ["plan a launch within 3 days", "plan a launch by Friday without any budget", "plan a launch on a tight budget"]) assert.equal(first(q).skill.name, "launch-planner-agent", q);
+  assert.ok(first("plan the budget for next year").matched.includes("budget"));
+  assert.ok(rank(catalog.skills, "with no budget").length > 0, "nothing else is left, so the words count");
+});
+
 test("a job title names its own member, with or without the word agent", async () => {
   const { loadCatalog } = await import("../dist/catalog.js");
   const { rank } = await import("../dist/search.js");

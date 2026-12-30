@@ -19,6 +19,19 @@ test("parseArgs reads --only, --only=, --open and the CREW_ONLY fallback", () =>
   assert.throws(() => parseArgs(["--nope"], {}), ArgsError);
 });
 
+test("--pack and CREW_PACK: a flag beats the environment, two choices at once are refused", () => {
+  assert.equal(parseArgs(["--pack", "founder"], {}).pack, "founder");
+  assert.equal(parseArgs(["--pack=founder"], {}).pack, "founder");
+  assert.equal(parseArgs([], { CREW_PACK: "founder" }).pack, "founder");
+  assert.equal(parseArgs([], { CREW_PACK: " " }).pack, undefined);
+  const flag = parseArgs(["--pack", "founder"], { CREW_ONLY: "x" });
+  assert.deepEqual([flag.pack, flag.only], ["founder", undefined]);
+  assert.equal(parseArgs(["--only", "a"], { CREW_PACK: "founder" }).pack, undefined);
+  assert.throws(() => parseArgs(["--pack"], {}), ArgsError);
+  assert.throws(() => parseArgs(["--pack", "founder", "--only", "a"], {}), ArgsError);
+  assert.throws(() => parseArgs([], { CREW_PACK: "founder", CREW_ONLY: "a" }), ArgsError);
+});
+
 test("parseOnly cleans names and refuses an empty list", () => {
   assert.deepEqual(parseOnly(" Demo-Agent , other-agent,demo-agent,"), ["demo-agent", "other-agent"]);
   assert.equal(parseOnly(undefined), undefined);
