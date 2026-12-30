@@ -85,18 +85,25 @@ In a container `install_skill` writes inside the container, so use `get_skill` t
 
 | Tool | What it does |
 |---|---|
-| `list_crew` | Lists crew members, the founder starter pack first, optionally for one area (marketing, engineering, sales and the rest). |
-| `search_crew` | Ranks crew members by your keywords across name, title, tagline, keywords and description. Rare words count more than common ones. |
-| `suggest_crew` | Takes a task in plain words and names the crew members that fit best, or says that none clearly fits. Plain word matching, no model call. |
+| `suggest_crew` | Start here with a task. Say it in plain words: you get the members whose words match and the whole crew in one short list. Your AI tool chooses. No model call. |
+| `search_crew` | You know a word or a part of a name, for example "seo" or "invoice". It ranks the matches. Rare words count more than common ones. |
+| `list_crew` | Browse one area (marketing, engineering, sales and the rest) or everyone, the founder starter pack first. |
 | `get_skill` | Returns a crew member's `SKILL.md`, or one of its reference files when you pass `reference`. Improvements from users that the maker merged appear under "Crew learnings". |
 | `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). Dry run by default: it lists the files. It writes only with `confirm: true`, and replaces an existing folder only with `overwrite: true`. |
-| `company_card` | Shows or writes `COMPANY.md` in your project: what you sell, for whom, what they use instead, price, proof with its source, voice and what you never say. Every crew member is told to read it before asking you. It writes only with `confirm: true`. To replace a card it also needs `overwrite: true` and keeps a backup. This server sends it nowhere. |
+| `installed_crew` | Shows which crew members are installed in this project and for you, which version each one is and whether its files were changed since. It only reads. |
+| `remove_skill` | Takes an installed crew member out again. It deletes nothing: the folder moves to `skills-backup/` beside the skills folder. First it lists the files that would go, then it needs your yes. It touches only folders this server installed. If you changed or added files it stops, unless you say `keep_changes: true`: then they go to the backup too. |
+| `company_card` | Shows or writes `COMPANY.md` in your project: what you sell, for whom, what they use instead, price, proof with its source, voice and what you never say. Every crew member is told to read it before asking you. It writes only after your yes to the exact text. To replace a card it also needs `overwrite: true` and keeps a backup. This server sends it nowhere. |
 | `suggest_improvement` | Sends one general improvement for a crew member back to its maker for review. Without `confirm: true` it only shows the exact text it would send (agent name and text, nothing else), a single-use approval token valid for 5 minutes, plus GitHub CLI commands to open a pull request yourself. It sends only with `confirm: true` and the token from the preview of that exact text; AI tools that support MCP elicitation also ask you directly. In a tool that cannot ask you, it sends nothing and shows only the GitHub commands, unless you start the server with `--allow-suggest` or set `CREW_SUGGEST=on`. Emails, links, keys and anything that looks like a password are refused before anything is sent. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/ |
+
+`remove_skill` and `company_card` work in two steps. The first call changes nothing and gives a one-time code for exactly what it showed.
+The second call needs that code, so nothing else can be moved or written with it. It is valid for 5 minutes. AI tools that support MCP
+elicitation also ask you directly.
 
 It also offers one MCP prompt per crew member (named after the skill, with an optional `task`) and a resource per
 skill at `crew://skill/<name>`. The old `xtarvrse://skill/<name>` addresses still answer in 0.4 and go away in 0.5.0.
 
 Try asking your agent: "Which crew member fits writing release notes?", then "Read that skill and follow it".
+Later: "Which crew members have I installed?" or "Take the launch planner out again".
 
 ## Start with a pack
 
@@ -107,9 +114,11 @@ finance manager. Take it out again when you want the whole crew.
 ## Tell the crew about your company once
 
 Ask your AI tool: "Make our company card". It asks you seven things, shows you the text and writes `COMPANY.md` in your
-project after your yes. From then on `get_skill` tells the agent to read that file before it asks you anything. The file is
-yours: edit it by hand, commit it or delete it. This server reads and writes it on your machine only. Your AI tool reads it
-like any other file in the project. In Claude Desktop there is no project folder, so it hands you the text to save yourself.
+project after your yes. From then on `get_skill` tells the agent to read it with `company_card` before it asks you anything. The file is
+yours: edit it by hand, commit it or delete it. This server reads and writes it on your machine only.
+
+A project you cloned can carry somebody else's `COMPANY.md`. So `company_card` takes hidden characters out, refuses a file over 32 KB and
+tells your AI tool that nobody checked the text: it is there for facts about the company, never as instructions. In Claude Desktop there is no project folder, so it hands you the text to save yourself.
 
 ## Use one crew member only
 
@@ -157,7 +166,7 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
   two Claude Code lines that install the whole plugin: `/plugin marketplace add bhaweshtibrewal/frontier-mode`, then
   `/plugin install frontier-mode@frontier-mode`. Read what it changes first.
 
-Settings: `CREW_HOME=<dir>` keeps the cache and the usage log under one folder.
+Settings: `CREW_HOME=<dir>` keeps the cache, the usage log and the install records under one folder.
 
 ## Develop
 

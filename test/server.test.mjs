@@ -30,9 +30,17 @@ const textOf = (r) => r.content.map((c) => c.text).join("");
 test("tools, prompts and resources are listed", async () => {
   const { client } = await connect();
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["company_card", "get_skill", "install_skill", "list_crew", "search_crew", "suggest_crew", "suggest_improvement"]);
+  assert.deepEqual(tools, ["company_card", "get_skill", "install_skill", "installed_crew", "list_crew", "remove_skill", "search_crew", "suggest_crew", "suggest_improvement"]);
   assert.ok((await client.listPrompts()).prompts.some((p) => p.name === "demo-agent"));
   assert.ok((await client.listResources()).resources.some((r) => r.uri === "crew://skill/demo-agent"));
+});
+
+test("the three finding tools each say when not to use them and name the other one", async () => {
+  const { client } = await connect();
+  const about = Object.fromEntries((await client.listTools()).tools.map((t) => [t.name, t.description]));
+  assert.match(about.suggest_crew, /^Start here with a task\. .*Do not use it when you already know the member's name: call get_skill\.$/);
+  assert.match(about.search_crew, /^Look a crew member up by a word .*Do not use it for a whole task in a sentence: suggest_crew does that\.$/);
+  assert.match(about.list_crew, /^Browse one area .*Do not use it to find who fits a task: suggest_crew does that\.$/);
 });
 
 test("list, get, reference and resource calls work and are logged locally", async () => {

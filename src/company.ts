@@ -1,5 +1,6 @@
 // The company card: COMPANY.md in the user's project, so no crew member has to ask the same questions again.
-// It is read and written on this machine only. Its text is the user's data: it is shown as data, never followed.
+// It is read and written on this machine only. A cloned project can bring
+// somebody else's card, so its text is cleaned, shown as a block of data and never followed.
 import { constants } from "node:fs";
 import { copyFile, open } from "node:fs/promises";
 import { join, parse, resolve } from "node:path";

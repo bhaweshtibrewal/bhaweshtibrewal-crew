@@ -36,7 +36,7 @@ Environment:
   CREW_PACK=founder     same as --pack founder (a flag wins over both variables)
   CREW_SUGGEST=on       same as --allow-suggest
   CREW_OFFLINE=1        never use the network, read the cache only
-  CREW_HOME=<dir>       keep the cache and the usage log under <dir>
+  CREW_HOME=<dir>       keep the cache, the usage log and the install records under <dir>
   CREW_NO_TIPS=1        never show the one-time sign-up tip
 `;
 
@@ -119,7 +119,7 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
   const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: process.env.CREW_OFFLINE === "1" });
-  const server = createServer({ catalog, fetcher, usage, packs, pack, crewSize: full.skills.length, tipDir: dirs.data, allowSuggest: args.allowSuggest });
+  const server = createServer({ catalog, fetcher, usage, packs, pack, crewSize: full.skills.length, full, dataDir: dirs.data, tipDir: dirs.data, allowSuggest: args.allowSuggest });
   await server.connect(new StdioServerTransport());
   // An AI tool speaks at once. If nothing comes, something ran the bare command without a terminal: say whose server this is.
   const introduce = (tail: string) => process.stderr.write(`${welcome(full.skills.length)}\n${tail}\n`);

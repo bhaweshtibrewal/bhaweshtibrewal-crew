@@ -21,6 +21,11 @@ const REF_RE = /^[0-9a-f]{40}$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
 const SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
 
+/** A crew member's name: small letters, digits and hyphens, so never a path. */
+export function isName(name: string): boolean {
+  return NAME_RE.test(name);
+}
+
 export interface ManifestFile {
   path: string;
   sha256: string;

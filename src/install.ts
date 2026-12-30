@@ -14,6 +14,7 @@ import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { Skill } from "./catalog.js";
 import type { Fetcher } from "./fetcher.js";
+import { writeRecord } from "./records.js";
 
 export type Target = "project" | "user";
 
@@ -24,6 +25,8 @@ export interface InstallRequest {
   overwrite?: boolean;
   cwd?: string;
   home?: string;
+  /** Where to note the install, so installed_crew and remove_skill know the folder later. */
+  dataDir?: string;
   now?: Date;
 }
 
@@ -133,6 +136,19 @@ export function stamp(d: Date): string {
   return d.toISOString().replace(/\.\d+Z$/, "Z").replace(/[-:]/g, "");
 }
 
+/** A free name in skills-backup/ beside the skills folder. Never inside it, or the agent would load the old copy as a second skill. */
+export async function backupPlace(root: string, folder: string, now: Date): Promise<string> {
+  const base = join(dirname(dirname(folder)), "skills-backup");
+  await checkPath(root, base);
+  await mkdir(base, { recursive: true });
+  await checkPath(root, base);
+  const first = join(base, `${basename(folder)}.bak-${stamp(now)}`);
+  let place = first;
+  for (let n = 2; (await lstatOrNull(place)) !== null; n++) place = `${first}-${n}`;
+  await checkPath(root, place);
+  return place;
+}
+
 export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promise<InstallResult> {
   const { skill } = req;
   if (skill.kind !== "instructions") {
@@ -178,18 +194,12 @@ export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promi
 
   let backup: string | undefined;
   if (present) {
-    // Backups go beside skills/, never inside it, so the agent does not load the old copy as a second skill.
-    const base = join(dirname(dirname(folder)), "skills-backup");
-    await checkPath(root, base);
-    await mkdir(base, { recursive: true });
-    await checkPath(root, base);
-    let candidate = join(base, `${skill.name}.bak-${stamp(req.now ?? new Date())}`);
-    for (let n = 2; (await lstatOrNull(candidate)) !== null; n++) candidate = join(base, `${skill.name}.bak-${stamp(req.now ?? new Date())}-${n}`);
-    await checkPath(root, candidate);
-    await rename(folder, candidate);
-    backup = candidate;
+    backup = await backupPlace(root, folder, req.now ?? new Date());
+    await rename(folder, backup);
   }
   for (const [i, f] of skill.files.entries()) await writeSafely(root, dests[i], data.get(f.path)!);
+  // Without the note the folder is still known by the sha256 of its files, so a failed note never fails the install.
+  if (req.dataDir) await writeRecord(req.dataDir, realFolder, skill).catch(() => {});
   return {
     written: true,
     dryRun: false,

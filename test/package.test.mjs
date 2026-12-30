@@ -27,3 +27,16 @@ test("package is named bhaweshtibrewal-crew with a matching bin and registry nam
   assert.deepEqual(Object.keys(pkg.bin), ["bhaweshtibrewal-crew"]);
   assert.equal(reg.name, "io.github.bhaweshtibrewal/bhaweshtibrewal-crew");
 });
+
+test("the tool table in the README holds exactly the tools in the code", () => {
+  const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+  const table = read("README.md").split(/^## Tools$/m)[1].split(/^## /m)[0];
+  const listed = [...table.matchAll(/^\| `(\w+)` \|/gm)].map((m) => m[1]);
+  const registered = [...read("src/server.ts").matchAll(/registerTool\(\s*"(\w+)"/g)].map((m) => m[1]);
+  assert.ok(registered.length > 0);
+  assert.deepEqual(listed.sort(), registered.sort());
+});
+
+test("glama.json names the maintainer", () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL("../glama.json", import.meta.url), "utf8")), { $schema: "https://glama.ai/mcp/schemas/server.json", maintainers: ["bhaweshtibrewal"] });
+});

@@ -1,5 +1,5 @@
 {
-  "note": "Two requests from an outside founder's review of 31 Dec 2026. The first one failed and the scorer was changed for it, so this file is a check that they stay right, not a measure of how good the search is. expect: the member that must come first.",
+  "note": "Requests the search once got wrong or must not lose: two from an outside founder's review and four about refunds and complaints, all of 31 Dec 2026. The scorer was changed for them, so this file is a check that they stay right, not a measure of how good the search is. expect: the member that must come first.",
   "requests": [
     {
       "area": "launch",
@@ -11,6 +11,34 @@
     {
       "area": "support",
       "ask": "an angry customer wants their money back",
+      "expect": [
+        "customer-support-agent"
+      ]
+    },
+    {
+      "area": "support",
+      "ask": "customer wants a refund",
+      "expect": [
+        "customer-support-agent"
+      ]
+    },
+    {
+      "area": "support",
+      "ask": "how do I answer a refund request",
+      "expect": [
+        "customer-support-agent"
+      ]
+    },
+    {
+      "area": "support",
+      "ask": "a customer is complaining about a late order",
+      "expect": [
+        "customer-support-agent"
+      ]
+    },
+    {
+      "area": "support",
+      "ask": "customer was charged twice and wants a refund",
       "expect": [
         "customer-support-agent"
       ]

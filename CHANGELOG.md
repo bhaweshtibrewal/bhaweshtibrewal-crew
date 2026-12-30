@@ -5,8 +5,16 @@
 - `--pack founder` (or `CREW_PACK=founder`) loads seven crew members for one person with a product: positioning, homepage, launch,
   sales, support, product and finance. `list_crew` shows the pack first.
 - New tool `company_card`: one `COMPANY.md` in your project with what you sell, for whom, what they use instead, price, proof, voice
-  and what you never say. It writes only when you confirm, keeps a backup before it replaces a card and sends nothing anywhere.
-- `get_skill` tells your AI tool to read `COMPANY.md` before it asks you questions, or to offer to make it.
+  and what you never say. It writes only after your yes to the exact text, keeps a backup before it replaces a card and sends nothing anywhere.
+- `get_skill` tells your AI tool to read the card with `company_card` before it asks you questions, or to offer to make it. A cloned project
+  can carry somebody else's card, so the text is cleaned and marked as not checked by anyone.
+- New tool `installed_crew`: which crew members are installed, which version each one is and whether its files were changed.
+- New tool `remove_skill`: takes an installed crew member out again. It shows the files first, needs your yes and moves the folder to a backup.
+  Nothing is deleted. It leaves alone every folder this server did not install and stops when you changed files, unless you want those in the backup too.
+- `remove_skill` and `company_card` need a one-time code that stands for exactly what was shown, so nothing else can be moved or written.
+- `suggest_crew`, `search_crew` and `list_crew` now say when to use which: a task, a word you know or a look around.
+- "A customer wants a refund" and other refund or complaint requests now find the customer support agent. Questions about what refunds cost
+  still go to the chief financial officer agent.
 - Resource addresses are now `crew://skill/<name>`. The old `xtarvrse://skill/<name>` ones still answer in 0.4 and go away in 0.5.0.
 - "Plan a launch in two weeks with no budget" now finds the launch planner: limits such as "in two weeks" and "with no budget" no
   longer count as the job, and a request that holds every word of a job title counts for that member.

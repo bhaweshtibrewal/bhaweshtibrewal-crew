@@ -65,6 +65,12 @@ export function stem(word: string): string {
 
 const words = (text: string): string[] => tokens(text).map(stem);
 
+// Everyday words for a member's job that its own text in the catalogue does not carry yet. Kept to what is really
+// missing: once the member's description says it, the line here can go. A name that is not in the crew does nothing.
+const ALSO_SAID: Record<string, string> = {
+  "customer-support-agent": "customer wants a refund, refund request, money back, customer charged twice, customer complaint, customer complains, answer a complaint, reply to a complaint",
+};
+
 // "in two weeks", "with no budget", "by Friday": limits on the task, not the task. They would otherwise pull in whoever
 // plans by the week or owns a budget. A budget that is the task itself ("plan the budget") has no such words before it.
 const NUMBER = "(?:\\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|a few|a couple of)";
@@ -152,7 +158,7 @@ function buildIndex(skills: Skill[]): Index {
   const entries = skills.map((skill, i): Entry => {
     const texts: [number, string[]][] = [
       [WEIGHT.name, [skill.name.replace(/-/g, " "), skill.title]],
-      [WEIGHT.keywords, [skill.tagline, ...skill.keywords]],
+      [WEIGHT.keywords, [skill.tagline, ...skill.keywords, ...(ALSO_SAID[skill.name]?.split(", ") ?? [])]],
       [WEIGHT.use, [split[i].use]],
       [WEIGHT.description, [skill.description]],
       [WEIGHT.referred, referred.get(skill.name) ?? []],

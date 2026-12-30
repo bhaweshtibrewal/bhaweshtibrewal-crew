@@ -85,9 +85,15 @@ test("everyday requests keep finding the right member", () => {
   }
 });
 
-test("a founder's launch goes to the launch planner, an angry customer to support", () => {
+test("a founder's launch goes to the launch planner, refunds and complaints to support", () => {
   const { requests } = JSON.parse(readFileSync(new URL("fixtures/match-requests-founder-2.json", import.meta.url), "utf8"));
   for (const { ask, expect } of requests) assert.deepEqual([rank(catalog.skills, ask, 1)[0]?.skill.name], expect, ask);
+});
+
+test("refunds as money the company loses stay a finance question", () => {
+  for (const q of ["how many refunds did we give last month", "what do refunds cost us per month", "are we ready for refunds and chargebacks before we take the first payment"]) {
+    assert.equal(rank(catalog.skills, q, 1)[0].skill.name, "chief-financial-officer-agent", q);
+  }
 });
 
 test("limits on a task do not count, unless they are the task", () => {
