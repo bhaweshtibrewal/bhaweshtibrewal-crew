@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-export const HUB = "bhaweshtibrewal/xtarvrse-skills";
+export const HUB = "bhaweshtibrewal/ai-agents";
 export const OWNER = HUB.split("/")[0];
 export const MAX_FILE_BYTES = 128 * 1024;
 export const MAX_SKILL_BYTES = 512 * 1024;

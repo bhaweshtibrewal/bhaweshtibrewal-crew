@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4
+
+- New crew catalogue (`catalog-v4`): every agent's description now starts with the tasks it is for, and says what it does not do.
+- The crew hub is now `bhaweshtibrewal/ai-agents`. The old address forwards.
+
 ## 0.3.3
 
 - `suggest_improvement` sends only when someone can say yes: the AI tool asks you directly (MCP elicitation) or you

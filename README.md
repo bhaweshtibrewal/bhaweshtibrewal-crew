@@ -8,7 +8,7 @@
 # Bhawesh Tibrewal's AI Crew MCP: 115 free AI agents as a local MCP server
 
 **The AI Crew MCP** is a free, open-source MCP server that runs on your own machine. It gives your AI agent the
-whole [AI crew](https://github.com/bhaweshtibrewal/xtarvrse-skills) of open Agent Skills: list them, search them,
+whole [AI crew](https://github.com/bhaweshtibrewal/ai-agents) of open Agent Skills: list them, search them,
 get a suggestion for a task, read any `SKILL.md` and install a skill folder when you say so. Every file is checked
 against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
 
@@ -120,7 +120,7 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
 
 ## How files are checked
 
-- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v3`, pinned to
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v4`, pinned to
   its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by

@@ -7,7 +7,7 @@ import { tempDir } from "./helpers.mjs";
 
 test("bundled catalogue parses, matches its pin and lists the crew", () => {
   const c = loadCatalog();
-  assert.equal(c.pin.tag, "catalog-v3");
+  assert.equal(c.pin.tag, "catalog-v4");
   assert.match(c.pin.commit, /^[0-9a-f]{40}$/);
   assert.ok(c.skills.length >= 100, `expected the whole crew, got ${c.skills.length}`);
   for (const s of c.skills) {

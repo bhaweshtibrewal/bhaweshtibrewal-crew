@@ -1,8 +1,8 @@
 {
-  "hub": "bhaweshtibrewal/xtarvrse-skills",
-  "tag": "catalog-v3",
-  "commit": "0b38f47908e540232cc1bc92b0a309143ff78241",
-  "manifest_sha256": "23374e4c56e279e6d842a6db220c76726f24f7c3717d36a307dba08ff4f95e46",
-  "skills_json_sha256": "bc31625053f665fc3ec3ca4cae662f30ebd6b8174a3b01090c8647cd4ef98831",
+  "hub": "bhaweshtibrewal/ai-agents",
+  "tag": "catalog-v4",
+  "commit": "42f7cbadba4b759ed9af62fcb701b123978629ee",
+  "manifest_sha256": "ec5c95be381ba90ebb08f414a5127a2bad46f1474efd87778c382cc01ab320ac",
+  "skills_json_sha256": "9cb4905f63856cada8d72fd7d7ae03545f3150780a7430bfd6c76a602b89712d",
   "learnings_sha256": "3bf4c53f62b4873eeceb896f5cb4a3aa763be138cc9756a8c58bd98c914c2d89"
 }

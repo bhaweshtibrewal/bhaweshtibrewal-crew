@@ -54,7 +54,7 @@ test("without confirm it only shows the exact text and the GitHub route; nothing
   assert.equal(calls.length, 0);
   assert.match(out, /^Nothing was sent yet/);
   assert.ok(out.includes(JSON.stringify({ agent: "demo-agent", text: GOOD }, null, 2)));
-  assert.match(out, /gh repo fork bhaweshtibrewal\/xtarvrse-skills --clone/);
+  assert.match(out, /gh repo fork bhaweshtibrewal\/ai-agents --clone/);
   assert.match(out, />> learnings\/demo-agent\.md/);
   assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: false })).isError, undefined);
   assert.equal(calls.length, 0);
