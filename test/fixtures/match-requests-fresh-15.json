@@ -1,0 +1,20 @@
+{
+  "note": "Fifteen fresh everyday requests from the same invented tea company, written after the descriptions were changed (30 Dec 2026) and committed before they were measured. Nothing was changed after measuring them. expect: the one or two members that should win.",
+  "requests": [
+    { "area": "events", "ask": "we are hosting a breakfast for forty shop owners, get the invites and the name badges sorted", "expect": ["event-marketing-manager-agent"] },
+    { "area": "events", "ask": "tell everyone who registered that the venue has changed", "expect": ["event-marketing-manager-agent", "lifecycle-messaging-manager-agent"] },
+    { "area": "messages", "ask": "people fill half the order form and leave, nudge them on WhatsApp the next day", "expect": ["lifecycle-messaging-manager-agent"] },
+    { "area": "messages", "ask": "our Marathi text messages read like a government notice, fix them", "expect": ["localization-engineer-agent"] },
+    { "area": "dealers", "ask": "make a list of wholesalers in Kerala worth calling", "expect": ["sales-development-representative-agent"] },
+    { "area": "dealers", "ask": "one of our oldest resellers is unhappy and may switch to a competitor", "expect": ["customer-success-manager-agent", "customer-success-lead-agent"] },
+    { "area": "dealers", "ask": "our distributor wants 60 days credit written into the contract, is that fine", "expect": ["contracts-manager-agent"] },
+    { "area": "campaigns", "ask": "pick the 500 customers who should hear about the winter sale first", "expect": ["demand-generation-manager-agent"] },
+    { "area": "ads", "ask": "Facebook ads cost more every week and bring nobody, what is going on", "expect": ["paid-media-manager-agent"] },
+    { "area": "checks", "ask": "the old phone number is still printed in some of our leaflets and pages, find all of them", "expect": ["content-consistency-manager-agent"] },
+    { "area": "reports", "ask": "how many repeat orders did we get this month compared with last month", "expect": ["data-analyst-agent"] },
+    { "area": "brochures", "ask": "we need a poster and a leaflet for the shop window", "expect": ["brand-designer-agent"] },
+    { "area": "support", "ask": "someone sent an angry voice note about a late parcel, write the answer", "expect": ["customer-support-agent"] },
+    { "area": "social", "ask": "write a short caption for the photo of our new shop", "expect": ["social-content-creator-agent"] },
+    { "area": "people", "ask": "plan the first week for two new salespeople", "expect": ["training-onboarding-designer-agent"] }
+  ]
+}
