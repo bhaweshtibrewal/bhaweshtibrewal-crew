@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="The AI Crew MCP: 115 AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+    <img src="assets/banner-light.png" alt="The AI Crew MCP: 116 AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
   </picture>
 </p>
 
-# Bhawesh Tibrewal's AI Crew MCP: 115 free AI agents as a local MCP server
+# Bhawesh Tibrewal's AI Crew MCP: 116 free AI agents as a local MCP server
 
 **The AI Crew MCP** is a free, open-source MCP server that runs on your own machine. It gives your AI agent the
 whole [AI crew](https://github.com/bhaweshtibrewal/ai-agents) of open Agent Skills: list them, search them,
@@ -120,7 +120,7 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
 
 ## How files are checked
 
-- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v4`, pinned to
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v5`, pinned to
   its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by

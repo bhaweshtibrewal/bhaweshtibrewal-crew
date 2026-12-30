@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bhaweshtibrewal/bhaweshtibrewal-crew",
   "title": "Bhawesh Tibrewal's AI Crew",
-  "description": "115 AI agents: list, search, load and install, checked by sha256.",
+  "description": "116 AI agents: list, search, load and install, checked by sha256.",
   "version": "0.3.5",
   "repository": {
     "url": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew",

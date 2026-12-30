@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="The AI Crew MCP: All 115 AI agents in your AI tool, on your own machine">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="The AI Crew MCP: All 116 AI agents in your AI tool, on your own machine">
 <defs>
 <radialGradient id="glow" cx="78%" cy="45%" r="55%"><stop offset="0" stop-color="#9A6A14" stop-opacity="0.14"/><stop offset="1" stop-color="#9A6A14" stop-opacity="0"/></radialGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#9A6A14" stop-opacity=".55"/><stop offset="1" stop-color="#9A6A14" stop-opacity="0"/></radialGradient>
@@ -224,9 +224,9 @@
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
 <rect x="56" y="52" width="350" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#9A6A14"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  115 AI AGENTS</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  116 AI AGENTS</text>
 <text x="53" y="189" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#0E0E11">The AI Crew MCP</text>
-<text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">All 115 AI agents in your AI tool, on your own machine</text>
+<text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">All 116 AI agents in your AI tool, on your own machine</text>
 <rect x="56.5" y="303.5" width="292" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>
 <text x="75" y="329" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#0E0E11"><tspan fill="#9A6A14">$ </tspan>npx bhaweshtibrewal-crew</text>
 <text x="370" y="328" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#7A766E">Free and open source · Apache-2.0</text>

@@ -5,7 +5,7 @@
 - `suggest_crew` and `search_crew` pick better. Rare words count more than common ones such as "page" or "message", an
   agent's "Use when" text counts for it and its "Not for" text against it. When nothing fits they say so and offer the
   list instead of naming a weak match. Still plain word matching: no model call, no network.
-- The catalogue may carry each agent's full `SKILL.md` description (`skill_description`). It is used for ranking only.
+- New crew catalogue (`catalog-v5`): 116 agents with the new Supply Chain Security Analyst, eight upgraded members and each agent's own `SKILL.md` description, used for ranking only.
 
 ## 0.3.4
 
