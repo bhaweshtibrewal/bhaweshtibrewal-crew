@@ -185,6 +185,8 @@ test("dashboard while open: box shown, same-origin consented posts forwarded onc
     assert.match(page.body, /<form method="post" action="\/join\?t=[0-9a-f]{64}">/);
     assert.match(page.body, /href="https:\/\/example\.com\/privacy"/);
     assert.match(page.headers["content-security-policy"], /form-action 'self'/);
+    assert.equal(page.headers["referrer-policy"], "same-origin", "no-referrer would make the browser send Origin: null");
+    assert.match(page.body, /<meta name="referrer" content="same-origin">/);
     assert.equal((await send(d.port, `/?t=${d.token}`, { method: "POST" })).status, 405, "the page itself still takes no POST");
     assert.equal((await post("email=a%40example.com&consent=yes", {}, "0".repeat(64))).status, 404);
     assert.equal((await post("email=a%40example.com&consent=yes", { Origin: "https://evil.example" })).status, 403);
