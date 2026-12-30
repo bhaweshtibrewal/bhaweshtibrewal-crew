@@ -1,5 +1,5 @@
 # GitHub is the one place to update. When main carries a version npm does not have yet, this tests it, publishes it to npm and
-# lists it on the MCP Registry. No token is stored anywhere: npm and the registry trust this workflow by its GitHub identity.
+# lists it on the MCP Registry, then attaches the Claude Desktop extension to a GitHub release. No token is stored anywhere: npm and the registry trust this workflow by its GitHub identity.
 # Off switch: repo variable AUTO_PUBLISH. Anything but "on" means it only reports what it would do.
 name: release
 on:
@@ -19,12 +19,15 @@ jobs:
       version: ${{ steps.v.outputs.version }}
       npm: ${{ steps.v.outputs.npm }}
       registry: ${{ steps.v.outputs.registry }}
+      release: ${{ steps.v.outputs.release }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/release-plan.mjs >> "$GITHUB_OUTPUT"
       - run: |
-          echo "version ${{ steps.v.outputs.version }}, publish to npm: ${{ steps.v.outputs.npm }}, list on the registry: ${{ steps.v.outputs.registry }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "version ${{ steps.v.outputs.version }}, publish to npm: ${{ steps.v.outputs.npm }}, list on the registry: ${{ steps.v.outputs.registry }}, make the GitHub release: ${{ steps.v.outputs.release }}" >> "$GITHUB_STEP_SUMMARY"
           echo "AUTO_PUBLISH is '${{ vars.AUTO_PUBLISH }}'" >> "$GITHUB_STEP_SUMMARY"
   # Tests run other people's code (the dev dependencies), so they get no publishing identity and hand nothing on.
   test:
@@ -112,3 +115,90 @@ jobs:
           tar xzf p.tgz mcp-publisher
       - run: ./mcp-publisher login github-oidc
       - run: ./mcp-publisher publish
+  # The Claude Desktop extension: the package as npm serves it, its libraries from the lock file and a manifest. Nothing that is
+  # downloaded runs here. The file it hands on is the file that goes on the release. zip -D: the official tool cannot read folder entries.
+  bundle:
+    needs: [plan, npm]
+    if: >-
+      always() && github.ref == 'refs/heads/main' && vars.AUTO_PUBLISH == 'on' && needs.plan.outputs.release == 'yes' &&
+      (needs.npm.result == 'success' || (needs.npm.result == 'skipped' && needs.plan.outputs.npm == 'no'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+      - name: Get the package from npm (it can take more than ten minutes to show)
+        run: |
+          for i in $(seq 1 70); do
+            npm pack "bhaweshtibrewal-crew@$VERSION" --ignore-scripts --prefer-online > /dev/null 2>&1 && break
+            sleep 30
+          done
+          tar xzf "bhaweshtibrewal-crew-$VERSION.tgz"
+      - id: commit
+        name: The commit npm says this version was built from
+        run: |
+          sha=$(curl -fsS --retry 5 --retry-all-errors "https://registry.npmjs.org/-/npm/v1/attestations/bhaweshtibrewal-crew@$VERSION" |
+            jq -r '.attestations[] | select(.predicateType == "https://slsa.dev/provenance/v1") | .bundle.dsseEnvelope.payload | @base64d | fromjson | .predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "npm names no commit for $VERSION"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - run: node scripts/build-mcpb.mjs package "$VERSION"
+      - run: npm ci --omit=dev --ignore-scripts --prefix package
+      - run: |
+          mkdir out
+          (cd package && zip -q -X -D -r ../out/bhaweshtibrewal-crew.mcpb . -x "node_modules/.bin/*" "node_modules/.package-lock.json")
+          sum=$(sha256sum out/bhaweshtibrewal-crew.mcpb | cut -d" " -f1)
+          printf '%s\n' "For Claude Desktop: download \`bhaweshtibrewal-crew.mcpb\` and open it with Claude Desktop." "" \
+            "For every other AI tool: \`npx -y bhaweshtibrewal-crew\`. The extension carries the same files as [npm $VERSION](https://www.npmjs.com/package/bhaweshtibrewal-crew/v/$VERSION)." "" \
+            "What changed: [CHANGELOG.md](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/blob/main/CHANGELOG.md)." "" \
+            "sha256 \`$sum\`" > out/notes.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: extension
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+  # Runs the official validator and the server itself, so it gets no rights and hands nothing on.
+  bundle-check:
+    needs: [plan, bundle]
+    if: "!cancelled() && needs.bundle.result == 'success'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extension
+          path: out
+      - run: npm ci --ignore-scripts
+      - run: npx --yes @anthropic-ai/mcpb@2.1.2 unpack out/bhaweshtibrewal-crew.mcpb unpacked
+      - run: npx --yes @anthropic-ai/mcpb@2.1.2 validate unpacked/manifest.json
+      - run: node scripts/check-mcpb.mjs unpacked
+  # The only job that may write to this repo. It checks nothing out and runs none of the project's code: it makes the release and
+  # attaches the file.
+  release:
+    needs: [plan, bundle, bundle-check]
+    if: "!cancelled() && needs.bundle-check.result == 'success'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extension
+          path: out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.plan.outputs.version }}
+          COMMIT: ${{ needs.bundle.outputs.commit }}
+        run: gh release create "$TAG" out/bhaweshtibrewal-crew.mcpb --target "$COMMIT" --title "$TAG" --notes-file out/notes.md

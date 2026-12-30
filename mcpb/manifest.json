@@ -1,0 +1,31 @@
+{
+  "manifest_version": "0.3",
+  "name": "bhaweshtibrewal-crew",
+  "display_name": "Bhawesh Tibrewal's AI Crew",
+  "version": "from package.json",
+  "description": "from package.json",
+  "long_description": "A crew of open-source AI agents, each one the lead for its own job. List them, search them, get a suggestion for a task and load any of them into the chat. Every file is checked against a pinned sha256 before use. The server runs on your machine and has no sign-in. Skill files are read from GitHub the first time you use them, then from a local cache.",
+  "author": { "name": "Bhawesh Tibrewal", "url": "https://github.com/bhaweshtibrewal" },
+  "repository": { "type": "git", "url": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew.git" },
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/",
+  "documentation": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme",
+  "support": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/cli.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/dist/cli.js"] }
+  },
+  "tools": [
+    { "name": "list_crew", "description": "List the crew members, optionally for one area." },
+    { "name": "search_crew", "description": "Search crew members by keywords." },
+    { "name": "suggest_crew", "description": "Name the crew members that fit a task." },
+    { "name": "get_skill", "description": "Load a crew member's instructions or one of its reference files." },
+    { "name": "install_skill", "description": "Write a skill folder to your machine. Lists the files first and writes only when you confirm." },
+    { "name": "suggest_improvement", "description": "Send one improvement to the maker. Shows the exact text first and sends only when you confirm." }
+  ],
+  "prompts_generated": true,
+  "keywords": ["ai-agents", "agent-skills", "mcp", "open-source"],
+  "license": "Apache-2.0",
+  "privacy_policies": ["https://bhaweshtibrewal.com/ai-agents/privacy/"],
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=20.0.0" } }
+}

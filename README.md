@@ -13,26 +13,18 @@ get a suggestion for a task, read any `SKILL.md` and install a skill folder when
 against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
-[![Version 0.3.6](https://img.shields.io/badge/version-0.3.6-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Version 0.3.7](https://img.shields.io/badge/version-0.3.7-8B5CF6?style=flat-square)](CHANGELOG.md)
 [![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
 [![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=crew&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJoYXdlc2h0aWJyZXdhbC1jcmV3Il19)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_the_crew-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522crew%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522bhaweshtibrewal-crew%2522%255D%257D)
+[![Download for Claude Desktop](https://img.shields.io/badge/Claude_Desktop-Download_the_extension-D97757?style=for-the-badge)](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/releases/latest/download/bhaweshtibrewal-crew.mcpb)
 
 **Works with** any client that starts a local stdio MCP server, for example
 Claude Code, Claude Desktop, Cursor (now Grok Build), VS Code with GitHub Copilot, Codex and Gemini CLI.
 
 [Install](#install) · [Tools](#tools) · [Dashboard](#your-usage-dashboard) · [How files are checked](#how-files-are-checked) · [Security](SECURITY.md)
-
-## Status
-
-Version 0.1.0 is not on npm yet. Until it is, build it from a clone and use the local path in place of `npx`:
-
-```bash
-git clone https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew
-cd bhaweshtibrewal-crew && npm ci && npm run build
-node dist/cli.js --help
-```
-
-In the snippets below, replace `npx -y bhaweshtibrewal-crew` with `node <clone>/dist/cli.js` until then.
 
 ## Install
 
@@ -41,7 +33,7 @@ You need Node.js 20 or later. The server name `crew` below is your choice.
 | Client | How to add it | Docs |
 |---|---|---|
 | Claude Code | `claude mcp add crew -- npx -y bhaweshtibrewal-crew` (for every project, put `--scope user` before the `--`) | [MCP in Claude Code](https://code.claude.com/docs/en/mcp) |
-| Claude Desktop | Settings, Developer, Edit Config, then add the JSON block below to `claude_desktop_config.json` and restart | [Connect local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) |
+| Claude Desktop | Download [bhaweshtibrewal-crew.mcpb](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/releases/latest/download/bhaweshtibrewal-crew.mcpb) and open it with Claude Desktop. Or: Settings, Developer, Edit Config, then add the JSON block below to `claude_desktop_config.json` and restart | [Connect local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) |
 | Cursor (now Grok Build) | The JSON block below in `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) | [MCP in Grok Build](https://docs.grok.com/build/agents-window/mcp) |
 | VS Code (GitHub Copilot) | The JSON block below in `.mcp.json` at the workspace root | [MCP configuration](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration) |
 | Codex | `codex mcp add crew -- npx -y bhaweshtibrewal-crew` | [MCP in Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) |
@@ -67,6 +59,15 @@ Codex keeps the same server in `~/.codex/config.toml`:
 command = "npx"
 args = ["-y", "bhaweshtibrewal-crew"]
 ```
+
+Docker, built from this repo (the volume keeps the checked files between runs):
+
+```bash
+docker build -t bhaweshtibrewal-crew https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew.git
+docker run -i --rm -v bhaweshtibrewal-crew:/data bhaweshtibrewal-crew
+```
+
+In a container `install_skill` writes inside the container, so use `get_skill` there.
 
 ## Tools
 
@@ -141,8 +142,15 @@ npm test          # unit tests, no network
 npm run smoke     # starts the built server over stdio and reads two skills from the live hub
 ```
 
-`server.json` describes the server for the official MCP registry under the name `io.github.bhaweshtibrewal/bhaweshtibrewal-crew`.
-It has not been submitted. A name under `io.github.<user>` needs only a GitHub sign-in to publish, no DNS proof.
+`server.json` describes the server for the official MCP registry, where it is listed as `io.github.bhaweshtibrewal/bhaweshtibrewal-crew`.
+Each version is published by `.github/workflows/release.yml`: npm, the registry and a GitHub release with the Claude Desktop extension.
+
+## On Glama
+
+[![bhaweshtibrewal/bhaweshtibrewal-crew MCP server](https://glama.ai/mcp/servers/bhaweshtibrewal/bhaweshtibrewal-crew/badges/score.svg)](https://glama.ai/mcp/servers/bhaweshtibrewal/bhaweshtibrewal-crew)
+
+On the [Glama listing](https://glama.ai/mcp/servers/bhaweshtibrewal/bhaweshtibrewal-crew) you can browse the server's tools, check its quality
+score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install it.
 
 ## About the maker
 

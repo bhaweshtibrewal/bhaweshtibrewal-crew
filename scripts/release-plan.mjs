@@ -1,4 +1,4 @@
-// What does main carry that the world does not have yet? Prints GitHub Actions outputs: version, npm=yes|no, registry=yes|no.
+// What does main carry that the world does not have yet? Prints GitHub Actions outputs: version, npm=yes|no, registry=yes|no, release=yes|no.
 // Refuses (exit 1) when the version fields disagree or package.json gained a script that would run on a user's machine.
 import { readFileSync } from "node:fs";
 
@@ -31,8 +31,8 @@ if (process.argv.includes("--files")) {
   process.exit(0);
 }
 
-const get = async (url) => {
-  const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+const get = async (url, headers) => {
+  const r = await fetch(url, { headers: headers || {}, signal: AbortSignal.timeout(20000) });
   if (r.status === 404) return null;
   if (!r.ok) stop(`${url} answered ${r.status}`);
   return r.json();
@@ -40,4 +40,8 @@ const get = async (url) => {
 const npm = await get(`https://registry.npmjs.org/${pkg.name}/${v}`);
 const listed = await get(`https://registry.modelcontextprotocol.io/v0/servers?search=${encodeURIComponent(server.name)}`);
 const onRegistry = (listed?.servers ?? []).some((s) => (s.server ?? s).name === server.name && (s.server ?? s).version === v);
-console.log(`version=${v}\nnpm=${npm ? "no" : "yes"}\nregistry=${onRegistry ? "no" : "yes"}`);
+// The Claude Desktop extension hangs on a GitHub release per version. GH_TOKEN only lifts the rate limit, reading needs no rights.
+const release = await get(`https://api.github.com/repos/${server.repository.url.replace("https://github.com/", "")}/releases/tags/v${v}`,
+  process.env.GH_TOKEN && { authorization: `Bearer ${process.env.GH_TOKEN}` });
+const hasBundle = (release?.assets ?? []).some((a) => a.name === `${pkg.name}.mcpb`);
+console.log(`version=${v}\nnpm=${npm ? "no" : "yes"}\nregistry=${onRegistry ? "no" : "yes"}\nrelease=${hasBundle ? "no" : "yes"}`);
