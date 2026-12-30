@@ -136,9 +136,13 @@ function stamp(d: Date): string {
 export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promise<InstallResult> {
   const { skill } = req;
   if (skill.kind !== "instructions") {
+    // A plugin with hooks: hand back the two Claude Code lines that install it whole (skill + hooks), never a bare folder.
+    const market = skill.repo.split("/")[1];
     throw new InstallRefused(
       `${skill.name} also changes how your agent behaves (kind: ${skill.kind}), so it is never written by this tool. ` +
-        `Read its README and install it as a plugin from https://github.com/${skill.repo}`,
+        `Its hooks come with the plugin. Install it in Claude Code with these two lines:\n` +
+        `/plugin marketplace add ${skill.repo}\n/plugin install ${skill.name}@${market}\n` +
+        `Read "What this plugin changes" in its README first: https://github.com/${skill.repo}`,
     );
   }
   const root = trustedRoot(req.target, req.cwd, req.home);

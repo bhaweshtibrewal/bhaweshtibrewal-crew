@@ -104,3 +104,13 @@ test("a skill with hooks is never written", async () => {
   const f = new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) });
   await assert.rejects(installSkill({ skill, target: "project", confirm: true, cwd: tempDir("cwd") }, f), InstallRefused);
 });
+
+test("a skill with hooks hands back the two exact plugin lines", async () => {
+  const { skill, bodies } = fakeSkill("hooked-mode", "plugin-with-hooks");
+  const f = new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) });
+  const err = await installSkill({ skill, target: "user", confirm: false, cwd: tempDir("cwd") }, f).catch((e) => e);
+  assert.ok(err instanceof InstallRefused);
+  const [owner, repo] = skill.repo.split("/");
+  assert.ok(err.message.includes(`\n/plugin marketplace add ${owner}/${repo}\n`), err.message);
+  assert.ok(err.message.includes(`\n/plugin install hooked-mode@${repo}\n`), err.message);
+});

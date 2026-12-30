@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="The AI Crew MCP: 114 AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+    <img src="assets/banner-light.png" alt="The AI Crew MCP: 115 AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
   </picture>
 </p>
 
-# Bhawesh Tibrewal's AI Crew MCP: 114 free AI agents as a local MCP server
+# Bhawesh Tibrewal's AI Crew MCP: 115 free AI agents as a local MCP server
 
 **The AI Crew MCP** is a free, open-source MCP server that runs on your own machine. It gives your AI agent the
 whole [AI crew](https://github.com/bhaweshtibrewal/xtarvrse-skills) of open Agent Skills: list them, search them,
@@ -124,8 +124,9 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by
   hash in your cache folder and checked again on every read.
 - After the first read a skill works offline. Set `CREW_OFFLINE=1` to never use the network.
-- A skill that also adds hooks (Frontier Mode) is never written by `install_skill`. Install it from its own repo after
-  reading what it changes.
+- A skill that also adds hooks (Frontier Mode, the crew lead) is never written by `install_skill`. It answers with the
+  two Claude Code lines that install the whole plugin: `/plugin marketplace add bhaweshtibrewal/frontier-mode`, then
+  `/plugin install frontier-mode@frontier-mode`. Read what it changes first.
 
 Settings: `CREW_HOME=<dir>` keeps the cache and the usage log under one folder.
 
