@@ -36,6 +36,26 @@ Environment:
   CREW_NO_TIPS=1        never show the one-time sign-up tip
 `;
 
+/** What a person sees who runs the bare command. The server itself is for an AI tool, so say whose it is and how to connect it. */
+function welcome(count: number): string {
+  return `Bhawesh Tibrewal's AI Crew: ${count} free, open-source AI agents, each one the lead for its own job.
+Made by Bhawesh Tibrewal. MCP server ${VERSION}.
+
+This command is started by your AI tool, not by hand. Connect it once:
+
+  Claude Code      claude mcp add crew -- npx -y bhaweshtibrewal-crew
+  Codex            codex mcp add crew -- npx -y bhaweshtibrewal-crew
+  Other MCP apps   command: npx   arguments: -y bhaweshtibrewal-crew
+
+Then ask your AI tool: "Which crew member should do this?"
+
+ChatGPT, Gemini or Claude in a browser cannot run it. Paste this into the chat instead:
+  Read https://bhaweshtibrewal.com/ai-agents/ and pick the right agent for my task.
+
+All commands: npx bhaweshtibrewal-crew --help
+`;
+}
+
 /** Opens a 127.0.0.1 link in the default browser. No shell: the URL is passed as one argument. */
 function openBrowser(url: string): void {
   if (!/^http:\/\/127\.0\.0\.1:\d+\/\?t=[0-9a-f]+$/.test(url)) return;
@@ -85,9 +105,26 @@ async function main(argv: string[]): Promise<void> {
     if (args.open) openBrowser(d.url);
     return;
   }
+  if (process.stdin.isTTY) {
+    // a person typed it: there is no AI tool on the other end, so explain and leave instead of waiting in silence
+    process.stderr.write(welcome(full.skills.length));
+    return;
+  }
   const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: process.env.CREW_OFFLINE === "1" });
   const server = createServer({ catalog, fetcher, usage, tipDir: dirs.data, allowSuggest: args.allowSuggest });
   await server.connect(new StdioServerTransport());
+  // An AI tool speaks at once. If nothing comes, something ran the bare command without a terminal: say whose server this is.
+  const introduce = (tail: string) => process.stderr.write(`${welcome(full.skills.length)}\n${tail}\n`);
+  const quiet = setTimeout(() => introduce("Waiting for an AI tool to connect."), 2500);
+  const alone = () => {
+    clearTimeout(quiet);
+    introduce("Nothing connected, so it stopped.");
+  };
+  process.stdin.once("data", () => {
+    clearTimeout(quiet);
+    process.stdin.off("end", alone);
+  });
+  process.stdin.once("end", alone);
 }
 
 main(process.argv.slice(2)).catch((err) => {

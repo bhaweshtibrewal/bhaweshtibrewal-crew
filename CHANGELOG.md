@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6
+
+- Run by hand, `npx bhaweshtibrewal-crew` used to start and print nothing. It now says whose crew this is, how to connect it to
+  Claude Code, Codex and other MCP apps and what to paste into a chat in the browser, then leaves.
+- AI tools now receive the maker's name and website with the server details.
+
 ## 0.3.5
 
 - `suggest_crew` and `search_crew` pick better. Rare words count more than common ones such as "page" or "message", an

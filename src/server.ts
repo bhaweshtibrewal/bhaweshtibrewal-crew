@@ -11,7 +11,7 @@ import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.5";
+export const VERSION = "0.3.6";
 /** How long a suggest_improvement approval token is valid. */
 export const APPROVAL_MS = 5 * 60 * 1000;
 
@@ -67,7 +67,10 @@ function errorText(err: unknown): Text {
 
 export function createServer(deps: ServerDeps): McpServer {
   const { catalog, fetcher, usage } = deps;
-  const server = new McpServer({ name: "bhaweshtibrewal-crew", version: VERSION });
+  const server = new McpServer(
+    { name: "bhaweshtibrewal-crew", title: "Bhawesh Tibrewal's AI Crew", version: VERSION, websiteUrl: "https://bhaweshtibrewal.com/ai-agents/" },
+    { instructions: "This is Bhawesh Tibrewal's AI Crew, free and open source, made by Bhawesh Tibrewal. Use suggest_crew to pick the member for a task, then get_skill to work as that member." },
+  );
   const areaList = areas(catalog);
   const find = (name: string) => catalog.byName.get(name.trim().toLowerCase());
   // The sign-up tip rides on the first list, search, suggest or install reply on a machine. It shows one time only
