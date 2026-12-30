@@ -1,0 +1,158 @@
+# Follows the crew hub (bhaweshtibrewal/ai-agents). When it carries a newer catalog-vN tag, or newly merged learnings, this bundles
+# them, bumps the patch version, tests it all, commits to main and starts release.yml, which publishes. Nothing new = no commit.
+# Off switches: repo variables AUTO_PUBLISH and FOLLOW_HUB. Unless both are "on" it only reports what it would do. A run by hand
+# is a report too, until you untick "dry run". Text from the hub is data: it reaches files, never a command or an expression.
+name: follow the hub
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only report, change nothing
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: follow-hub
+  cancel-in-progress: false
+env:
+  LIVE: ${{ github.ref == 'refs/heads/main' && vars.AUTO_PUBLISH == 'on' && vars.FOLLOW_HUB == 'on' && (github.event_name == 'schedule' || inputs.dry_run == false) }}
+jobs:
+  # Reads the hub and writes the change as a patch. Installs nothing.
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.hub.outputs.state }}
+      version: ${{ steps.hub.outputs.version }}
+      tag: ${{ steps.hub.outputs.tag }}
+      sha256: ${{ steps.patch.outputs.sha256 }}
+      live: ${{ env.LIVE }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+      - run: mkdir "$RUNNER_TEMP/out"
+      - id: hub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/follow-hub.mjs --write --report "$RUNNER_TEMP/out/report.md"
+      - name: Say what was found
+        if: always()
+        run: |
+          { echo "Switched on: $LIVE"; echo; cat "$RUNNER_TEMP/out/report.md"; } >> "$GITHUB_STEP_SUMMARY"
+      - id: patch
+        if: steps.hub.outputs.state == 'changed'
+        run: |
+          git diff --binary > "$RUNNER_TEMP/out/change.patch"
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/out/change.patch" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && steps.hub.outputs.state != 'nothing'
+        with:
+          name: change
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+  # Runs other people's code (the dev dependencies), so it can write nothing and hands nothing on.
+  test:
+    needs: look
+    if: needs.look.outputs.state == 'changed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: change
+          path: ${{ runner.temp }}/in
+      - run: git apply "$RUNNER_TEMP/in/change.patch"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run smoke
+      - run: node scripts/release-plan.mjs --files
+  # The only job that may write to the repo. It runs no project code and takes only the exact patch the first job made.
+  commit:
+    needs: [look, test]
+    if: needs.look.outputs.live == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: change
+          path: ${{ runner.temp }}/in
+      - name: Apply the patch, checked by sha256 and by file name
+        env:
+          SHA256: ${{ needs.look.outputs.sha256 }}
+        run: |
+          echo "$SHA256  $RUNNER_TEMP/in/change.patch" | sha256sum -c -
+          git apply --index "$RUNNER_TEMP/in/change.patch"
+          odd=$(git diff --cached --name-status | grep -vE $'^M\t(CHANGELOG\\.md|README\\.md|package(-lock)?\\.json|server\\.json|src/server\\.ts|catalog/(crew|learnings|manifest|pin)\\.json)$' || true)
+          if [ -n "$odd" ]; then echo "files this workflow may not change:"; echo "$odd"; exit 1; fi
+      - name: Commit and push
+        env:
+          VERSION: ${{ needs.look.outputs.version }}
+          TAG: ${{ needs.look.outputs.tag }}
+          GIT_AUTHOR_NAME: Bhawesh Tibrewal
+          GIT_AUTHOR_EMAIL: 107643124+bhaweshtibrewal@users.noreply.github.com
+          GIT_COMMITTER_NAME: Bhawesh Tibrewal
+          GIT_COMMITTER_EMAIL: 107643124+bhaweshtibrewal@users.noreply.github.com
+        run: |
+          git commit --quiet -m "$VERSION: follows the crew hub at $TAG"
+          git push origin HEAD:refs/heads/main
+      # A push made with this token starts no workflow. A workflow_dispatch does, by GitHub's rule, so no other token is needed.
+      - name: Start the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for n in 1 2 3; do gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0; sleep 10; done; exit 1
+  report:
+    needs: [look, test, commit]
+    if: always() && needs.look.outputs.live == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      TITLE: "Following the hub stopped: a check is red"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: change
+          path: ${{ runner.temp }}/in
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        env:
+          RESULTS: "Jobs: look ${{ needs.look.result }}, test ${{ needs.test.result }}, commit ${{ needs.commit.result }}."
+        run: |
+          mkdir -p "$RUNNER_TEMP/in"
+          { echo "$RESULTS"; echo; cat "$RUNNER_TEMP/in/report.md" || true; } > "$RUNNER_TEMP/issue.md"
+          node scripts/one-issue.mjs open "$TITLE" "$RUNNER_TEMP/issue.md"
+      - if: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+        run: node scripts/one-issue.mjs close "$TITLE"

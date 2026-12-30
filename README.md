@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="The AI Crew MCP: 116 AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+    <img src="assets/banner-light.png" alt="The AI Crew MCP: a crew of AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@ get a suggestion for a task, read any `SKILL.md` and install a skill folder when
 against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Version 0.3.6](https://img.shields.io/badge/version-0.3.6-8B5CF6?style=flat-square)](CHANGELOG.md)
 [![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
 [![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
 
