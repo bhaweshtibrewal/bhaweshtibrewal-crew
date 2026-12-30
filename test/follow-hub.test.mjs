@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HUB, bundleSha256, loadCatalog, sha256Hex } from "../dist/catalog.js";
-import { bundleLearnings, openHub, plan } from "../scripts/follow-hub.mjs";
+import { bundleLearnings, crewFrom, openHub, plan } from "../scripts/follow-hub.mjs";
+import { cleanSuggestion } from "../dist/suggest.js";
 import { tempDir } from "./helpers.mjs";
 
 const REPO = new URL("..", import.meta.url).pathname;
@@ -133,6 +134,23 @@ test("skills.json has to agree with the manifest and carry plain text only", asy
     w.release("catalog-v6", w.members, { skills: JSON.stringify(doc) });
     await assert.rejects(w.look(), why);
   }
+});
+
+test("hidden characters: learnings and crew text use the same list as suggestions", async (t) => {
+  for (const c of ["\u{E0100}", "\u3164", "\u034F", "\uFFA0", "\u200B", "\uFE0F", "\u{E0041}", "\uE000", "\u0007", "\u0085"]) {
+    const what = c.codePointAt(0).toString(16);
+    assert.equal(cleanSuggestion(`a${c}b`), "ab", what);
+    assert.throws(() => bundleLearnings([["alpha-agent", Buffer.from(`Ask${c} first.\n`)]]), /invisible/, what);
+    for (const [k, v] of [["title", `Hi${c}dden`], ["skill_description", `Use when${c}`], ["keywords", ["k", `a${c}b`]]]) {
+      const m = member("alpha-agent");
+      m.card[k] = v;
+      assert.throws(() => crewFrom(Buffer.from(docs([m]).skills), new Map([["alpha-agent", m.row]])), /invisible/, `${k} ${what}`);
+    }
+  }
+  assert.match(bundleLearnings([["alpha-agent", Buffer.from("Ask first.\r\n\tहिन्दी, café ✓\n")]]), /हिन्दी/);
+  const w = world(t);
+  w.learn("alpha-agent", "Ask\u3164 first\n");
+  await assert.rejects(w.look(), /invisible/);
 });
 
 test("a moved tag, a tag outside main and an older hub are refused", async (t) => {

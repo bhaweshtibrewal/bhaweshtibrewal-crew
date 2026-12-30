@@ -14,13 +14,14 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The package's own parser is the judge of what the package will accept. Node that reads TypeScript needs no build for it.
-const { HUB, parseLearnings, parseManifest, sha256Hex } = await import(process.features.typescript ? "../src/catalog.ts" : "../dist/catalog.js");
+const { HUB, INVISIBLE, parseLearnings, parseManifest, sha256Hex } = await import(process.features.typescript ? "../src/catalog.ts" : "../dist/catalog.js");
 
 export const CREW_KEYS = ["name", "title", "repo", "area", "tagline", "description", "keywords", "type", "skill_description"];
 const HUB_CHECKS = ["lint", "validate"]; // the hub's check.yml jobs: both must be green on a commit before it is used
 const MAX_LEARNING_BYTES = 64 * 1024; // the hub's own limit
 const DAY = 24 * 3600;
-const HIDDEN = /[\p{Cf}\p{Co}\p{Cs}︀-️]|[^\P{Cc}\n\t\r]/u;
+/** Hub text with a character nobody can see. A Windows line end is fine. */
+const hidden = (text) => text.replaceAll("\r\n", "\n").search(INVISIBLE) >= 0;
 
 export class Stop extends Error {}
 const stop = (why) => {
@@ -120,7 +121,7 @@ export function crewFrom(skillsJson, manifest) {
     for (const k of CREW_KEYS) {
       const good = k === "keywords" ? Array.isArray(s[k]) && s[k].every((w) => typeof w === "string") : typeof s[k] === "string" && s[k].trim();
       if (!good) stop(`${s.name}: ${k} is missing or not text`);
-      if (HIDDEN.test([s[k]].flat().join(" "))) stop(`${s.name}: ${k} has an invisible or control character`);
+      if (hidden([s[k]].flat().join(" "))) stop(`${s.name}: ${k} has an invisible or control character`);
     }
     return out;
   });
@@ -138,7 +139,7 @@ export function bundleLearnings(files) {
     } catch {
       stop(`learnings/${name}.md is not UTF-8`);
     }
-    if (HIDDEN.test(text)) stop(`learnings/${name}.md has an invisible or control character`);
+    if (hidden(text)) stop(`learnings/${name}.md has an invisible or control character`);
     return { name, text };
   });
   return JSON.stringify({ schema: 1, learnings: rows }, null, 2) + "\n";

@@ -2,7 +2,7 @@
 // Nothing leaves this machine until the tool is called again with confirm: true, after the person said yes to the
 // exact text. The server never runs a shell: the GitHub route is printed for the person to run themselves.
 import { randomBytes } from "node:crypto";
-import { HUB } from "./catalog.js";
+import { HUB, INVISIBLE } from "./catalog.js";
 import { PRIVACY_URL, SIGNUP_URL } from "./signup.js";
 
 /** Where suggestions go. A 404 or 503 means suggestions are not open yet. */
@@ -14,10 +14,6 @@ export interface SuggestPayload {
   agent: string;
   text: string;
 }
-
-// Never shown on a screen, so never sent: default-ignorable (zero-width, variation selectors, fillers), format,
-// private-use and surrogate code points, C0 controls other than line break and tab, DEL and C1.
-const INVISIBLE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Co}\p{Cs}\u0000-\u0008\u000B-\u001F\u007F-\u009F]/gu;
 
 const normaliseOnce = (v: string): string => v.normalize("NFKC").replace(/\r\n?/g, "\n");
 

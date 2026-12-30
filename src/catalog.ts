@@ -11,6 +11,11 @@ export const MAX_FILE_BYTES = 128 * 1024;
 export const MAX_SKILL_BYTES = 512 * 1024;
 export const MAX_SKILL_FILES = 200;
 
+/** Never shown on a screen: default-ignorable (zero-width, variation selectors, fillers), format, private-use and surrogate
+ * code points, C0 controls other than line break and tab, DEL and C1. The one definition: suggest.ts takes these out of a
+ * suggestion, scripts/follow-hub.mjs refuses hub text that has one. Global, so use replace, match or search, never test. */
+export const INVISIBLE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Co}\p{Cs}\u0000-\u0008\u000B-\u001F\u007F-\u009F]/gu;
+
 const NAME_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
 const REF_RE = /^[0-9a-f]{40}$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
