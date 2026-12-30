@@ -1,12 +1,13 @@
 // What is installed, and taking one crew member out again. Removing never deletes: the whole folder moves to
-// skills-backup/ beside the skills folder. Only a folder this server knows is touched: it has a record of the install,
-// or its files carry a sha256 from the catalogue. A link anywhere on the way or inside the folder is refused.
+// skills-backup/ beside the skills folder. Only a folder this server knows is touched: at least one file in it still has the
+// sha256 of the install record or of the catalogue. A link anywhere on the way or inside the folder is refused.
 import { constants } from "node:fs";
 import { open, readdir, rename } from "node:fs/promises";
 import { join } from "node:path";
-import { type Catalog, INVISIBLE, isName, type ManifestFile, sha256Hex } from "./catalog.js";
+import { type Catalog, isName, type ManifestFile, sha256Hex } from "./catalog.js";
 import { backupPlace, checkPath, InstallRefused, lstatOrNull, type Target, targetBase, trustedRoot } from "./install.js";
 import { dropRecord, filesInFolder, readRecord } from "./records.js";
+import { quoted } from "./show.js";
 
 /** More than any crew member has. A folder over this is somebody's own work, not a skill to tidy away. */
 const MAX_ENTRIES = 2000;
@@ -58,8 +59,8 @@ async function walk(top: string, rel = "", out: Entry[] = []): Promise<Entry[]> 
     if (!st) continue;
     if (st.isDirectory()) await walk(top, path, out);
     else if (st.isFile()) out.push({ path, bytes: st.size, mtime: st.mtimeMs });
-    else throw new InstallRefused(`Refused: ${quoted(path)} in ${top} is a link or not a plain file. Nothing was moved.`);
-    if (out.length > MAX_ENTRIES) throw new InstallRefused(`Refused: ${top} holds more than ${MAX_ENTRIES} files, so it is not only a skill. Nothing was moved.`);
+    else throw new InstallRefused(`Refused: ${quoted(path)} in ${quoted(top)} is a link or not a plain file. Nothing was moved.`);
+    if (out.length > MAX_ENTRIES) throw new InstallRefused(`Refused: ${quoted(top)} holds more than ${MAX_ENTRIES} files, so it is not only a skill. Nothing was moved.`);
   }
   return out;
 }
@@ -94,17 +95,19 @@ export async function inspectSkill(at: Place, name: string): Promise<Found | nul
   const folder = await checkPath(root, path);
   const st = await lstatOrNull(path);
   if (!st) return null;
-  if (!st.isDirectory()) throw new InstallRefused(`Refused: ${path} is not a folder. Nothing was moved.`);
+  if (!st.isDirectory()) throw new InstallRefused(`Refused: ${quoted(path)} is not a folder. Nothing was moved.`);
   const entries = await walk(folder);
   const skill = at.catalog.byName.get(name);
   const record = at.dataDir ? await readRecord(at.dataDir, folder, name) : undefined;
   let seen = await compare(folder, entries, record?.files ?? []);
-  let from: { version: string; bundle_sha256: string } | undefined = record;
-  let known: Found["known"] = record && "record";
-  if (skill && (!record || seen.touched)) {
+  // A record alone is not enough: the folder may have been swapped for somebody's own since. One file has to be ours still.
+  const ours = (c: Pick<Found, "files">): boolean => c.files.some((f) => f.state === "same" && f.bytes > 0);
+  let known: Found["known"] = record && ours(seen) ? "record" : undefined;
+  let from: { version: string; bundle_sha256: string } | undefined = known && record;
+  if (skill && (!known || seen.touched)) {
     const c = await compare(folder, entries, filesInFolder(skill, skill.files), filesInFolder(skill, skill.helpers ?? [])); // helpers are there only when asked for
-    // With a record, the catalogue has to match in full to win. Without one, a single file of the skill shows where the folder is from.
-    if (record ? !c.touched : c.files.some((f) => f.state === "same" && f.bytes > 0)) [seen, from, known] = [c, skill, "catalogue"];
+    // Known by its record, the catalogue has to match in full to win. Otherwise a single file of the skill shows where the folder is from.
+    if (known ? !c.touched : ours(c)) [seen, from, known] = [c, skill, "catalogue"];
   }
   const print = sha256Hex(JSON.stringify([folder, known, entries, seen.files.map((f) => f.state), seen.missing]));
   const newer = skill && from && from.bundle_sha256 !== skill.bundle_sha256 ? skill.version : undefined;
@@ -129,7 +132,7 @@ export async function listInstalled(at: Place): Promise<Listing> {
     if (!(await lstatOrNull(base))) return out;
   } catch (err) {
     if (!(err instanceof InstallRefused)) throw err;
-    out.refused.push(`${base} is a link or not reached by plain folders, so this server does not read or write there.`);
+    out.refused.push(`${quoted(base)} is a link or not reached by plain folders, so this server does not read or write there.`);
     return out;
   }
   for (const e of (await readdir(base, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -161,9 +164,4 @@ export async function removeSkill(at: Place, name: string, print: string, now: D
   await rename(path, backup);
   if (at.dataDir) await dropRecord(at.dataDir, f.folder);
   return backup;
-}
-
-/** A file name from the user's disk, safe to print: a plain one as it is, any other in quotes and on one line. */
-export function quoted(path: string): string {
-  return /^[\w./-]+$/.test(path) ? path : JSON.stringify(path.replace(INVISIBLE, "?"));
 }

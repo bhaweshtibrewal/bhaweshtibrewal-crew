@@ -26,7 +26,9 @@ Usage:
   bhaweshtibrewal-crew --only <a>[,<b>]   offer only those crew members (tools, prompts, resources)
   bhaweshtibrewal-crew --pack founder     offer only the founder starter pack: seven members for one person with a product
   bhaweshtibrewal-crew --read-only        only read: no installing, no removing, no writing of the company card,
-                                          no suggestions and no tips (it beats --allow-suggest)
+                                          no suggestions, no join and no tips (it beats both --allow options)
+  bhaweshtibrewal-crew --allow-writes     let install_skill, remove_skill and company_card write in an AI tool that cannot
+                                          ask you directly (off by default). Keep that tool's own permission prompt on
   bhaweshtibrewal-crew --allow-suggest    let suggest_improvement send after you approve the text in chat, for AI tools
                                           that cannot ask you directly (off by default)
   bhaweshtibrewal-crew dashboard          show your local usage at a 127.0.0.1 link
@@ -39,6 +41,7 @@ Environment:
   CREW_ONLY=<a>[,<b>]   same as --only (the flag wins when both are set)
   CREW_PACK=founder     same as --pack founder (a flag wins over both variables)
   CREW_SUGGEST=on       same as --allow-suggest
+  CREW_ALLOW_WRITES=1   same as --allow-writes
   CREW_READ_ONLY=1      same as --read-only
   CREW_OFFLINE=1        never use the network: agents come from the cache, join and suggestions send nothing
   CREW_HOME=<dir>       keep the cache, the usage log and the install records under <dir>
@@ -105,6 +108,7 @@ async function main(argv: string[]): Promise<void> {
       isTTY: Boolean(process.stdin.isTTY),
       fetch: netFetch(),
       offline: isOffline(),
+      readOnly: args.readOnly,
     });
     return;
   }
@@ -127,7 +131,7 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
   const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: isOffline() });
-  const server = createServer({ catalog, fetcher, usage, packs, pack, crewSize: full.skills.length, full, dataDir: dirs.data, tipDir: dirs.data, allowSuggest: args.allowSuggest, readOnly: args.readOnly });
+  const server = createServer({ catalog, fetcher, usage, packs, pack, crewSize: full.skills.length, full, dataDir: dirs.data, tipDir: dirs.data, allowSuggest: args.allowSuggest, allowWrites: args.allowWrites, readOnly: args.readOnly });
   await server.connect(new StdioServerTransport());
   // An AI tool speaks at once. If nothing comes, something ran the bare command without a terminal: say whose server this is.
   const introduce = (tail: string) => process.stderr.write(`${welcome(full.skills.length)}\n${tail}\n`);

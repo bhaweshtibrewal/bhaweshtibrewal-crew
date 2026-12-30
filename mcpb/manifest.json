@@ -13,7 +13,7 @@
   "server": {
     "type": "node",
     "entry_point": "dist/cli.js",
-    "mcp_config": { "command": "node", "args": ["${__dirname}/dist/cli.js"] }
+    "mcp_config": { "command": "node", "args": ["${__dirname}/dist/cli.js"], "env": { "CREW_ALLOW_WRITES": "${user_config.allow_writes}" } }
   },
   "tools": [
     { "name": "list_crew", "description": "Browse one area of the crew, or everyone." },
@@ -26,6 +26,15 @@
     { "name": "company_card", "description": "Show or write COMPANY.md, one page about your company that every crew member reads. Writes only when you confirm." },
     { "name": "suggest_improvement", "description": "Send one improvement to the maker. Shows the exact text first and sends only when you confirm." }
   ],
+  "user_config": {
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Let the crew install, remove and write",
+      "description": "Off: the crew only reads and tells you how to copy files by hand. On: Claude may install or remove an agent and write your company card after it showed you the files. This server cannot check that you said yes when Claude Desktop does not let it ask you, so keep Claude's own permission prompt on.",
+      "default": false,
+      "required": false
+    }
+  },
   "prompts_generated": true,
   "keywords": ["ai-agents", "agent-skills", "mcp", "open-source"],
   "license": "Apache-2.0",

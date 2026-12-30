@@ -22,7 +22,7 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew@0.4.0 --read-only --pack foun
 ```
 
 `--read-only` leaves out every tool that installs, removes, writes or sends. Happy with it? Take out `--read-only` to install agents
-too, `--pack founder` for the whole crew and the version number to follow new versions.
+too (see [who says yes](#who-says-yes)), `--pack founder` for the whole crew and the version number to follow new versions.
 
 Published from GitHub Actions with npm provenance. Check it: `npm install bhaweshtibrewal-crew && npm audit signatures`.
 
@@ -91,18 +91,14 @@ In a container `install_skill` writes inside the container, so use `get_skill` t
 | `search_crew` | You know a word or a part of a name, for example "seo" or "invoice". It ranks the matches. Rare words count more than common ones. |
 | `list_crew` | Browse one area (marketing, engineering, sales and the rest) or everyone, the founder starter pack first. |
 | `get_skill` | Returns a crew member's `SKILL.md`, or one of its reference files when you pass `reference`. Improvements from users that the maker merged appear under "Crew learnings". |
-| `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). The first call writes nothing: it lists the files and the folder. Then it needs your yes. Helper scripts and tables are listed apart with their sha256 and never run. They are written only with `include_scripts: true`. It replaces an existing folder only with `overwrite: true` and keeps a backup. |
+| `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). The first call writes nothing: it lists the files and the folder. Then it needs your yes ([how](#who-says-yes)). Some agents have helper scripts and tables: when this version's catalogue lists them, they are shown apart with their sha256. They are never run and are written only with `include_scripts: true`. It replaces an existing folder only with `overwrite: true` and keeps a backup. |
 | `installed_crew` | Shows which crew members are installed in this project and for you, which version each one is and whether its files were changed since. It only reads. |
-| `remove_skill` | Takes an installed crew member out again. It deletes nothing: the folder moves to `skills-backup/` beside the skills folder. First it lists the files that would go, then it needs your yes. It touches only folders this server installed. If you changed or added files it stops, unless you say `keep_changes: true`: then they go to the backup too. |
-| `company_card` | Shows or writes `COMPANY.md` in your project: what you sell, for whom, what they use instead, price, proof with its source, voice and what you never say. Every crew member is told to read it before asking you. It writes only after your yes to the exact text. To replace a card it also needs `overwrite: true` and keeps a backup. This server sends it nowhere. |
+| `remove_skill` | Takes an installed crew member out again. It deletes nothing: the folder moves to `skills-backup/` beside the skills folder. First it lists the files that would go, then it needs your yes ([how](#who-says-yes)). It touches only a folder it knows. At least one file in it must still match the sha256 in this server's install record or in the catalogue, so a copy you made by hand from the same files counts too. If you changed or added files it stops, unless you say `keep_changes: true`: then they go to the backup too. |
+| `company_card` | Shows or writes `COMPANY.md` in your project: what you sell, for whom, what they use instead, price, proof with its source, voice and what you never say. Every crew member is told to read it before asking you. It shows the exact text first, then it needs your yes ([how](#who-says-yes)). To replace a card it also needs `overwrite: true` and keeps a backup. This server sends it nowhere. |
 | `suggest_improvement` | Sends one general improvement for a crew member back to its maker for review. Without `confirm: true` it only shows the exact text it would send (agent name and text, nothing else), a single-use approval token valid for 5 minutes, plus GitHub CLI commands to open a pull request yourself. It sends only with `confirm: true` and the token from the preview of that exact text; AI tools that support MCP elicitation also ask you directly. In a tool that cannot ask you, it sends nothing and shows only the GitHub commands, unless you start the server with `--allow-suggest` or set `CREW_SUGGEST=on`. Emails, links, keys and anything that looks like a password are refused before anything is sent. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/ |
 
-`install_skill`, `remove_skill` and `company_card` work in two steps. The first call changes nothing and gives a one-time code for exactly what it showed.
-The second call needs that code, so nothing can be installed, moved or written on a first call and nothing else than what was shown. It is valid for 5 minutes. AI tools that support MCP
-elicitation also ask you directly.
-
 Some agents come with helper scripts or tables. `get_skill`, the prompts and the resources say so and that nothing was run: this
-server never runs one. When the catalogue in your version lists them with a sha256, `install_skill` can write them too.
+server never runs one. `install_skill` can write them too, but only when this version's catalogue lists them with a sha256.
 
 It also offers one MCP prompt per crew member (named after the skill, with an optional `task`) and a resource per
 skill at `crew://skill/<name>`. The old `xtarvrse://skill/<name>` addresses still answer in 0.4 and go away in 0.5.0.
@@ -110,10 +106,34 @@ skill at `crew://skill/<name>`. The old `xtarvrse://skill/<name>` addresses stil
 Try asking your agent: "Which crew member fits writing release notes?", then "Read that skill and follow it".
 Later: "Which crew members have I installed?" or "Take the launch planner out again".
 
+## Who says yes
+
+`install_skill`, `remove_skill` and `company_card` work in two steps. The first call changes nothing and gives a one-time code for
+exactly what it showed and for what is on your disk at that moment. The second call needs that code within 5 minutes. If the folder or
+the card changed since, nothing is written and you get a new preview.
+
+Then your AI tool asks you directly, with a question from this server (MCP elicitation). Which tools can do that:
+
+| AI tool | Can it ask you? | What you do |
+|---|---|---|
+| Claude Code | Yes, says [its documentation](https://code.claude.com/docs/en/mcp#respond-to-mcp-elicitation-requests). Version 2.1.331 also tells this server so | Nothing |
+| Cursor (now Grok Build) | Yes, says [its documentation](https://docs.grok.com/build/agents-window/mcp). Not tried by us | Nothing |
+| VS Code (GitHub Copilot) | Yes while it works on your message, says [its documentation](https://code.visualstudio.com/docs/copilot/guides/mcp-developer-guide). In Autopilot the answer is always no. Not tried by us | Nothing |
+| Codex | It has [a setting for these questions](https://learn.chatgpt.com/docs/config-file/config-reference). Not tried by us | Nothing, or see below |
+| Claude Desktop | Not confirmed. [Its documentation](https://claude.com/docs/connectors/building/elicitation) names remote servers only and this one runs on your machine | See below |
+| Gemini CLI | Not confirmed. Its documentation does not mention it | See below |
+
+In a tool that cannot ask you, everything that reads works as always: find an agent, load it and work with it. The three tools above then
+write nothing. They show the files or the text and how to copy them by hand. To let them write, add `--allow-writes` after
+`bhaweshtibrewal-crew` in the settings of your tool or set `CREW_ALLOW_WRITES=1`. The Claude Desktop extension has a switch for it in its settings.
+
+If your AI tool cannot ask you directly, the code proves only that a preview came first, not that you said yes. Keep your tool's
+permission prompt on. A tool can also be set up to answer such questions by itself. This server cannot see that.
+
 ## Read-only: try it first
 
 Add `--read-only` (or set `CREW_READ_ONLY=1`). Your AI tool is then not offered `install_skill`, `remove_skill` or `suggest_improvement`,
-`company_card` only shows the card and no tip appears. You can still list, search and read every agent and see what is installed. The
+`company_card` only shows the card, `join` refuses and no tip appears. It beats `--allow-writes` and `--allow-suggest`. You can still list, search and read every agent and see what is installed. The
 server keeps its cache of checked files and its usage log in its own data folder, as always.
 
 ## Start with a pack
@@ -125,7 +145,7 @@ finance manager. Take it out again when you want the whole crew.
 ## Tell the crew about your company once
 
 Ask your AI tool: "Make our company card". It asks you seven things, shows you the text and writes `COMPANY.md` in your
-project after your yes. From then on `get_skill` tells the agent to read it with `company_card` before it asks you anything. The file is
+project after your yes ([how](#who-says-yes)). From then on `get_skill` tells the agent to read it with `company_card` before it asks you anything. The file is
 yours: edit it by hand, commit it or delete it. This server reads and writes it on your machine only.
 
 A project you cloned can carry somebody else's `COMPANY.md`. So `company_card` takes hidden characters out, refuses a file over 32 KB and

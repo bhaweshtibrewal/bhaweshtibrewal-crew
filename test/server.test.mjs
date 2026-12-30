@@ -17,7 +17,7 @@ async function connect(only) {
   const server = createServer({
     catalog: only ? restrictCatalog(full, only) : full,
     fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }),
-    usage, cwd, home: tempDir("home"),
+    usage, cwd, home: tempDir("home"), allowWrites: true,
   });
   const [a, b] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: "test", version: "0" });

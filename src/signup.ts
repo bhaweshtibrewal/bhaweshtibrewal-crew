@@ -88,12 +88,20 @@ export interface JoinIo {
   cfg?: SignupConfig;
   /** CREW_OFFLINE: say so and ask nothing. */
   offline?: boolean;
+  /** --read-only: say so and ask nothing. */
+  readOnly?: boolean;
 }
+
+export const READ_ONLY = "Read-only mode is on (--read-only or CREW_READ_ONLY=1), so join asks for nothing and sends nothing. Take it out to join.";
 
 /** `npx bhaweshtibrewal-crew join`. Returns the process exit code. */
 export async function runJoin(io: JoinIo): Promise<number> {
   const cfg = io.cfg ?? DEFAULT_SIGNUP;
   const say = (s: string) => io.output.write(s);
+  if (io.readOnly) {
+    say(`${READ_ONLY}\n`);
+    return 1;
+  }
   if (io.offline) {
     say(`${OFFLINE}\n`);
     return 1;

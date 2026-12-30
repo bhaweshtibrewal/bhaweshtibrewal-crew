@@ -13,6 +13,11 @@ export function isOn(value: string | undefined): boolean {
   return !["", "0", "false", "no", "off"].includes((value ?? "").trim().toLowerCase());
 }
 
+/** A switch that makes the server do more: only a clear yes counts, so a typo or an unfilled setting leaves it off. */
+export function isYes(value: string | undefined): boolean {
+  return ["1", "true", "yes", "on"].includes((value ?? "").trim().toLowerCase());
+}
+
 export const isOffline = (env: NodeJS.ProcessEnv = process.env): boolean => isOn(env.CREW_OFFLINE);
 
 export const OFFLINE = "Offline mode is on (CREW_OFFLINE=1), so this server uses no network. Nothing was sent. Take CREW_OFFLINE out of the settings to send.";

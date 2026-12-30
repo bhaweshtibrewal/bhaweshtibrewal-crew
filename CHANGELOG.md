@@ -10,10 +10,16 @@
   can carry somebody else's card, so the text is cleaned and marked as not checked by anyone.
 - New tool `installed_crew`: which crew members are installed, which version each one is and whether its files were changed.
 - New tool `remove_skill`: takes an installed crew member out again. It shows the files first, needs your yes and moves the folder to a backup.
-  Nothing is deleted. It leaves alone every folder this server did not install and stops when you changed files, unless you want those in the backup too.
+  Nothing is deleted. It leaves alone every folder in which no file matches the install record or the catalogue and stops when you changed files, unless you want those in the backup too.
 - `install_skill`, `remove_skill` and `company_card` need a one-time code that stands for exactly what was shown, so nothing else can be
   installed, moved or written. No AI tool can install on its first call any more: that call lists the files and the folder.
-- `--read-only` (or `CREW_READ_ONLY=1`) leaves out everything that installs, removes, writes a card or sends. The README starts with it.
+- The code also stands for what is on your disk. If the card or the folder that would be replaced changed since the preview, nothing is
+  written and you get a new preview.
+- Where your AI tool cannot ask you directly, these three tools write nothing and say how to copy the files by hand, unless you start the
+  server with `--allow-writes` (or `CREW_ALLOW_WRITES=1`). The Claude Desktop extension has a switch for it. README says which tools can ask.
+- Paths, names and error messages are printed on one line with hidden characters shown as `?`.
+- `--read-only` (or `CREW_READ_ONLY=1`) leaves out everything that installs, removes, writes a card or sends. `join` refuses too. The README
+  starts with it.
 - `CREW_OFFLINE=1` now stops all network use, `join`, the dashboard's sign-up box and `suggest_improvement` included. Each says so. Any value
   but `0`, `no`, `false` or `off` turns it on.
 - README and SECURITY list every address the server can reach, what is sent and when. The code refuses any other address. Before this,

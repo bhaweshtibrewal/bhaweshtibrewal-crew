@@ -8,14 +8,14 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 const dir = resolve(process.argv[2]);
 const m = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
-const { command, args } = m.server.mcp_config;
+const { command, args, env = {} } = m.server.mcp_config;
 const client = new Client({ name: "check-mcpb", version: "0" });
 await client.connect(
   new StdioClientTransport({
     command: command === "node" ? process.execPath : command,
     args: args.map((a) => a.replaceAll("${__dirname}", dir)),
     cwd: tmpdir(),
-    env: { ...process.env, CREW_HOME: mkdtempSync(join(tmpdir(), "mcpb-")) },
+    env: { ...process.env, ...env, CREW_HOME: mkdtempSync(join(tmpdir(), "mcpb-")) },
   }),
 );
 const tools = (await client.listTools()).tools.map((t) => t.name).sort().join();

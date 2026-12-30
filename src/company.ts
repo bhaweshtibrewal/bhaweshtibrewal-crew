@@ -5,7 +5,8 @@ import { constants } from "node:fs";
 import { copyFile, open } from "node:fs/promises";
 import { join, parse, resolve } from "node:path";
 import { INVISIBLE } from "./catalog.js";
-import { checkPath, InstallRefused, lstatOrNull, stamp, writeSafely } from "./install.js";
+import { ChangedSince, checkPath, fileSha256, InstallRefused, lstatOrNull, NOTHING, stamp, writeSafely } from "./install.js";
+import { quoted } from "./show.js";
 import { fenceFor } from "./suggest.js";
 
 export const COMPANY_FILE = "COMPANY.md";
@@ -60,23 +61,32 @@ export async function cardState(root: string): Promise<"none" | "file" | "odd"> 
   return !st ? "none" : st.isFile() ? "file" : "odd";
 }
 
+/** What is in the card's place: NOTHING or the sha256 of its bytes. */
+export async function cardPrint(root: string): Promise<string> {
+  const path = join(root, COMPANY_FILE), state = await cardState(root);
+  if (state === "odd") throw new InstallRefused(`Refused: ${quoted(path)} is a link or not a plain file. Nothing was written.`);
+  return state === "none" ? NOTHING : fileSha256(path);
+}
+
 export async function readCard(root: string): Promise<string> {
   const path = join(root, COMPANY_FILE);
-  if ((await cardState(root)) !== "file") throw new InstallRefused(`Refused: ${path} is a link or not a plain file. Nothing was read.`);
+  if ((await cardState(root)) !== "file") throw new InstallRefused(`Refused: ${quoted(path)} is a link or not a plain file. Nothing was read.`);
   const fh = await open(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
   try {
     const st = await fh.stat();
-    if (!st.isFile() || st.size > MAX_COMPANY_BYTES) throw new InstallRefused(`${path} is over ${MAX_COMPANY_BYTES / 1024} KB. Make it shorter: it should fit on a page or two.`);
+    if (!st.isFile() || st.size > MAX_COMPANY_BYTES) throw new InstallRefused(`${quoted(path)} is over ${MAX_COMPANY_BYTES / 1024} KB. Make it shorter: it should fit on a page or two.`);
     return cleanCard(await fh.readFile("utf8"));
   } finally {
     await fh.close();
   }
 }
 
-/** Writes the card. An existing one is replaced only with overwrite, after a copy is kept beside it. Returns the copy's path. */
-export async function writeCard(root: string, card: string, overwrite: boolean, now: Date = new Date()): Promise<string | undefined> {
+/** Writes the card. An existing one is replaced only with overwrite, after a copy is kept beside it. Returns the copy's path.
+ * expect: what the dry run found there (cardPrint). Anything else there now: nothing is written. */
+export async function writeCard(root: string, card: string, overwrite: boolean, expect?: string, now: Date = new Date()): Promise<string | undefined> {
   const path = join(root, COMPANY_FILE);
   await checkPath(root, path);
+  if (expect !== undefined && (await cardPrint(root)) !== expect) throw new ChangedSince(`${quoted(path)} changed after it was shown. Nothing was written.`);
   const st = await lstatOrNull(path);
   if (!st) {
     let fh;
@@ -84,7 +94,7 @@ export async function writeCard(root: string, card: string, overwrite: boolean, 
       // O_EXCL: if a card appears in this very moment, the write is refused instead of replacing it.
       fh = await open(path, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL, 0o644);
     } catch (err) {
-      if ((err as NodeJS.ErrnoException).code === "EEXIST") throw new InstallRefused(`${path} already exists. Nothing was written.`);
+      if ((err as NodeJS.ErrnoException).code === "EEXIST") throw new InstallRefused(`${quoted(path)} already exists. Nothing was written.`);
       throw err;
     }
     try {
@@ -94,8 +104,8 @@ export async function writeCard(root: string, card: string, overwrite: boolean, 
     }
     return undefined;
   }
-  if (!st.isFile()) throw new InstallRefused(`Refused: ${path} is not a plain file. Nothing was written.`);
-  if (!overwrite) throw new InstallRefused(`${path} already exists. Nothing was written. Pass overwrite: true as well as confirm: true to replace it (the old card is kept as a backup).`);
+  if (!st.isFile()) throw new InstallRefused(`Refused: ${quoted(path)} is not a plain file. Nothing was written.`);
+  if (!overwrite) throw new InstallRefused(`${quoted(path)} already exists. Nothing was written. Pass overwrite: true as well as confirm: true to replace it (the old card is kept as a backup).`);
   for (let n = 1; ; n++) {
     const backup = join(root, `COMPANY.bak-${stamp(now)}${n > 1 ? `-${n}` : ""}.md`);
     try {

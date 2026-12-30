@@ -4,6 +4,7 @@
 import { randomBytes } from "node:crypto";
 import { HUB, INVISIBLE } from "./catalog.js";
 import { SIGNUP_URL } from "./net.js";
+import { visible } from "./show.js";
 import { PRIVACY_URL } from "./signup.js";
 
 /** Where suggestions go. A 404 or 503 means suggestions are not open yet. */
@@ -122,7 +123,7 @@ export async function sendSuggestion(payload: SuggestPayload, fetchFn: PostFetch
   } catch {
     // keep the generic message
   }
-  const said = typeof body.message === "string" ? body.message : typeof body.error === "string" ? body.error : "";
+  const said = visible(typeof body.message === "string" ? body.message : typeof body.error === "string" ? body.error : "").replace(/\s+/g, " ");
   if (res.status >= 200 && res.status < 300) {
     return { ok: true, open: true, message: said.slice(0, 300) || "Thanks. The suggestion was sent for review." };
   }

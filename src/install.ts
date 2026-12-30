@@ -9,13 +9,14 @@
 // O_CREAT | O_EXCL | O_NOFOLLOW, then renamed into place. An existing skill folder is replaced only with
 // overwrite: true, and it is first moved aside to skills-backup/<name>.bak-<timestamp>.
 import { constants } from "node:fs";
-import { lstat, mkdir, open, realpath, rename, unlink } from "node:fs/promises";
-import { randomBytes } from "node:crypto";
+import { lstat, mkdir, open, readdir, readlink, realpath, rename, unlink } from "node:fs/promises";
+import { createHash, randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { type HelperFile, INVISIBLE, type ManifestFile, type Skill } from "./catalog.js";
+import { type HelperFile, INVISIBLE, type ManifestFile, sha256Hex, type Skill } from "./catalog.js";
 import type { Fetcher } from "./fetcher.js";
 import { filesInFolder, writeRecord } from "./records.js";
+import { quoted } from "./show.js";
 
 export type Target = "project" | "user";
 
@@ -30,6 +31,8 @@ export interface InstallRequest {
   home?: string;
   /** Where to note the install, so installed_crew and remove_skill know the folder later. */
   dataDir?: string;
+  /** What the dry run found in the folder's place (InstallResult.there). Anything else there now: nothing is written. */
+  expect?: string;
   now?: Date;
 }
 
@@ -43,10 +46,16 @@ export interface InstallResult {
   helpers?: HelperFile[];
   /** A folder of this name is there already. */
   present: boolean;
+  /** What is in the folder's place: NOTHING or a hash of its listing. */
+  there: string;
   backup?: string;
 }
 
 export class InstallRefused extends Error {}
+/** What is on disk is not what was shown. */
+export class ChangedSince extends InstallRefused {}
+
+export const NOTHING = "nothing";
 
 const SKILLS_DIR = [".claude", "skills"];
 // O_NOFOLLOW is not defined on Windows; there O_EXCL alone already refuses an existing path.
@@ -80,7 +89,7 @@ export async function lstatOrNull(p: string) {
  */
 export async function checkPath(root: string, dest: string): Promise<string> {
   const rel = relative(root, dest);
-  if (rel.startsWith("..") || resolve(root, rel) !== dest) throw new InstallRefused(`unsafe path ${dest}`);
+  if (rel.startsWith("..") || resolve(root, rel) !== dest) throw new InstallRefused(`unsafe path ${quoted(dest)}`);
   const parts = rel === "" ? [] : rel.split(sep);
   let cur = root;
   let deepest = root;
@@ -92,13 +101,13 @@ export async function checkPath(root: string, dest: string): Promise<string> {
       rest = parts.slice(i);
       break;
     }
-    if (st.isSymbolicLink()) throw new InstallRefused(`Refused: ${cur} is a symlink. Nothing was written.`);
-    if (i < parts.length - 1 && !st.isDirectory()) throw new InstallRefused(`Refused: ${cur} is not a folder. Nothing was written.`);
+    if (st.isSymbolicLink()) throw new InstallRefused(`Refused: ${quoted(cur)} is a symlink. Nothing was written.`);
+    if (i < parts.length - 1 && !st.isDirectory()) throw new InstallRefused(`Refused: ${quoted(cur)} is not a folder. Nothing was written.`);
     deepest = cur;
   }
   const realRoot = await realpath(root);
   const realDeepest = await realpath(deepest);
-  if (!inside(realDeepest, realRoot)) throw new InstallRefused(`Refused: ${deepest} resolves outside ${root}. Nothing was written.`);
+  if (!inside(realDeepest, realRoot)) throw new InstallRefused(`Refused: ${quoted(deepest)} resolves outside ${quoted(root)}. Nothing was written.`);
   return rest.length ? join(realDeepest, ...rest) : realDeepest;
 }
 
@@ -114,7 +123,7 @@ async function makeDirs(root: string, dir: string): Promise<void> {
       if ((err as NodeJS.ErrnoException).code !== "EEXIST") throw err;
     }
     const st = await lstat(cur);
-    if (st.isSymbolicLink() || !st.isDirectory()) throw new InstallRefused(`Refused: ${cur} is not a plain folder. Stopped.`);
+    if (st.isSymbolicLink() || !st.isDirectory()) throw new InstallRefused(`Refused: ${quoted(cur)} is not a plain folder. Stopped.`);
   }
 }
 
@@ -165,6 +174,38 @@ function readable(data: Uint8Array): boolean {
   }
 }
 
+/** The sha256 of a plain file's bytes. Never follows a link. */
+export async function fileSha256(path: string): Promise<string> {
+  const fh = await open(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+  try {
+    const hash = createHash("sha256");
+    for await (const part of fh.createReadStream({ autoClose: false })) hash.update(part as Buffer);
+    return hash.digest("hex");
+  } finally {
+    await fh.close();
+  }
+}
+
+/** A hash of everything in a folder: each path with its kind, its size, its times and where a link points. The change time
+ * (ctime) is in it because an edit cannot set it back. NOTHING when the folder is not there. */
+export async function listingHash(folder: string): Promise<string> {
+  const top = await lstatOrNull(folder);
+  if (!top) return NOTHING;
+  const out: unknown[] = [];
+  const walk = async (rel: string): Promise<void> => {
+    for (const name of (await readdir(join(folder, rel))).sort()) {
+      const path = join(rel, name);
+      const st = await lstatOrNull(join(folder, path));
+      if (!st) continue;
+      const kind = st.isDirectory() ? "folder" : st.isFile() ? "file" : st.isSymbolicLink() ? "link" : "other";
+      out.push([path, kind, st.size, st.mtimeMs, st.ctimeMs, kind === "link" ? await readlink(join(folder, path)) : ""]);
+      if (kind === "folder") await walk(path);
+    }
+  };
+  if (top.isDirectory()) await walk("");
+  return sha256Hex(JSON.stringify([folder, top.ino, top.isDirectory(), out]));
+}
+
 export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promise<InstallResult> {
   const { skill } = req;
   if (skill.kind !== "instructions") {
@@ -183,18 +224,23 @@ export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promi
   const files: ManifestFile[] = [...filesInFolder(skill, skill.files), ...(req.includeScripts ? (helpers ?? []) : [])];
   const dests = files.map((f) => {
     const dest = resolve(folder, f.path);
-    if (!dest.startsWith(folder + sep)) throw new InstallRefused(`unsafe path ${f.path}`);
+    if (!dest.startsWith(folder + sep)) throw new InstallRefused(`unsafe path ${quoted(f.path)}`);
     return dest;
   });
 
   // Checked in the dry run too, so the dry run shows the real target and any refusal before confirm.
   const realFolder = await checkPath(root, folder);
   for (const d of dests) await checkPath(root, d);
-  const present = (await lstatOrNull(folder)) !== null;
+  const there = await listingHash(folder);
+  const present = there !== NOTHING;
 
-  if (!req.confirm) return { written: false, dryRun: true, folder: realFolder, files, helpers, present };
+  if (!req.confirm) return { written: false, dryRun: true, folder: realFolder, files, helpers, present, there };
+  const same = (now: string): void => {
+    if (req.expect !== undefined && now !== req.expect) throw new ChangedSince(`${quoted(realFolder)} changed after it was shown. Nothing was written.`);
+  };
+  same(there);
   if (present && !req.overwrite) {
-    throw new InstallRefused(`${realFolder} already exists. Pass overwrite: true as well as confirm: true to replace it (the old folder is kept as a backup).`);
+    throw new InstallRefused(`${quoted(realFolder)} already exists. Pass overwrite: true as well as confirm: true to replace it (the old folder is kept as a backup).`);
   }
   const data = await fetcher.getAll(skill, req.includeScripts); // throws before any write if one file fails its check
   const bodies = files.map((x) => data.get(`skills/${skill.name}/${x.path}`)!);
@@ -207,6 +253,7 @@ export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promi
     }
   }
 
+  same(await listingHash(folder)); // again: reading the files from GitHub can take a while
   let backup: string | undefined;
   if (present) {
     backup = await backupPlace(root, folder, req.now ?? new Date());
@@ -215,5 +262,5 @@ export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promi
   for (const [i, body] of bodies.entries()) await writeSafely(root, dests[i], body);
   // Without the note the folder is still known by the sha256 of its files, so a failed note never fails the install.
   if (req.dataDir) await writeRecord(req.dataDir, realFolder, skill, files).catch(() => {});
-  return { written: true, dryRun: false, folder: realFolder, files, helpers, present, backup };
+  return { written: true, dryRun: false, folder: realFolder, files, helpers, present, there, backup };
 }

@@ -14,22 +14,31 @@ public issue for a security problem. You will get a reply within 7 days.
   Every skill file is checked against its sha256 and byte count from that manifest before it is cached, returned or
   written. A file that does not match is refused. Cache files are checked again on every read.
 - Skill text is returned to your agent as data. The server never runs it, never evaluates it and never starts a shell.
-- Some agents come with helper scripts or tables. They are listed with their sha256 and never run or returned. `install_skill` writes them
-  only with `include_scripts: true`, never as executables. It refuses one with characters nobody can see.
+- Some agents come with helper scripts or tables. They are never run or returned. When this version's catalogue lists them, they are shown
+  with their sha256 and `install_skill` can write them, only with `include_scripts: true` and never as executables. It refuses one with
+  characters nobody can see. Without that list it writes none.
 - `install_skill` never writes on a first call. It writes only what the dry run showed, only into `.claude/skills/` in the current folder or
   in your home folder, and never writes a skill that adds hooks. It notes the folder, the version and the sha256 of each file
   in the server's own data folder on your machine.
-- `remove_skill` deletes nothing. It moves one folder from `.claude/skills/` to `.claude/skills-backup/`. The folder must be one it has
-  a record of or whose files match a sha256 in the catalogue. It refuses paths, links and folders with changed files, unless
+- `remove_skill` deletes nothing. It moves one folder from `.claude/skills/` to `.claude/skills-backup/`. At least one
+  file in it must still match the sha256 in this server's install record or in the catalogue, so a copy you made by hand from the same
+  files counts too. It refuses paths, links and folders with changed files, unless
   you ask to keep the changes in the backup.
 - `install_skill`, `remove_skill` and `company_card` act only with `confirm: true` and a one-time code from the dry run. The code is bound to
-  exactly what was shown and is valid for 5 minutes. Where the AI tool can ask you directly, you are asked too.
+  exactly what was shown and to what is on disk: the sha256 of the card that is there, or a listing of the folder that would go. It is
+  valid for 5 minutes. If anything changed since, nothing is written and there is a new preview.
+- Where the AI tool can ask you directly (MCP elicitation), you are asked too and only a yes counts. Where it cannot, these three tools
+  write nothing, unless you started the server with `--allow-writes` (`CREW_ALLOW_WRITES=1`).
+- If your AI tool cannot ask you directly, the code proves only that a preview came first, not that you
+  said yes. Keep your tool's permission prompt on. A tool can also be set up to answer the
+  question by itself, for example with a hook. This server cannot see that.
+- Paths, file names and error messages are printed on one line, in quotes when they hold more than plain characters and with hidden
+  characters shown as `?`, also in the question to you.
 - `COMPANY.md` can come from somebody else's project. Its text is cleaned, kept inside a block it cannot close and marked as
   not checked by anyone. `get_skill` never includes it.
 - The usage log is a local JSONL file. No telemetry is sent anywhere.
-
 - `--read-only` (`CREW_READ_ONLY=1`) leaves out `install_skill`, `remove_skill`, `suggest_improvement`, the writing half of `company_card`
-  and the tip. The server then writes only its own cache and usage log.
+  and the tip. `join` refuses. It beats `--allow-writes` and `--allow-suggest`. The server then writes only its own cache and usage log.
 
 ## Every address it can reach
 

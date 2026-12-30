@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { PassThrough } from "node:stream";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -8,7 +10,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { startDashboard } from "../dist/dashboard.js";
 import { Fetcher } from "../dist/fetcher.js";
 import { createServer } from "../dist/server.js";
-import { TIP } from "../dist/signup.js";
+import { READ_ONLY, runJoin, TIP } from "../dist/signup.js";
 import { UsageLog } from "../dist/usage.js";
 import { catalogOf, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
 
@@ -18,7 +20,7 @@ async function start(readOnly) {
   const { skill, bodies } = fakeSkill(), cwd = tempDir("cwd"), tipDir = tempDir("tip");
   const server = createServer({
     catalog: catalogOf(skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }), usage: new UsageLog(tempDir("data")),
-    cwd, home: tempDir("home"), tipDir, env: { CREW_SUGGEST: "on" }, allowSuggest: true, readOnly,
+    cwd, home: tempDir("home"), tipDir, env: { CREW_SUGGEST: "on" }, allowSuggest: true, allowWrites: true, readOnly,
   });
   const client = new Client({ name: "t", version: "1" });
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -74,5 +76,16 @@ test("the real command takes --read-only and CREW_READ_ONLY=1", async () => {
     assert.deepEqual((await client.listTools()).tools.map((t) => t.name).sort(), READS);
     await client.close();
     assert.ok(!existsSync(join(home, ".claude")));
+  }
+});
+
+test("join refuses in read-only mode: it asks for nothing and sends nothing", async () => {
+  const input = new PassThrough(), output = new PassThrough();
+  input.end("a@example.com\n\n\nyes\n");
+  assert.equal(await runJoin({ input, output, isTTY: true, readOnly: true, fetch: async () => assert.fail("nothing may be sent") }), 1);
+  assert.equal(String(output.read()), `${READ_ONLY}\n`);
+  for (const [args, env] of [[["join", "--read-only"], {}], [["join"], { CREW_READ_ONLY: "1" }]]) {
+    const r = spawnSync(process.execPath, [new URL("../dist/cli.js", import.meta.url).pathname, ...args], { env: { PATH: process.env.PATH, HOME: tempDir("home"), CREW_OFFLINE: "1", ...env }, encoding: "utf8" });
+    assert.deepEqual([r.status, r.stderr], [1, `${READ_ONLY}\n`]);
   }
 });

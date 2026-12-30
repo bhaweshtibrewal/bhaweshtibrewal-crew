@@ -11,14 +11,14 @@ import { createServer } from "../dist/server.js";
 import { UsageLog } from "../dist/usage.js";
 import { catalogOf, codeIn, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
 
-async function project(cwd = tempDir("cwd"), { answer, now } = {}) {
+async function project(cwd = tempDir("cwd"), { answer, now, allowWrites = true, onAsk = () => {} } = {}) {
   const { skill, bodies } = fakeSkill(), calls = [], usage = new UsageLog(tempDir("data"));
   const server = createServer({
-    catalog: catalogOf(skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies, { calls }) }), usage, cwd, now,
+    catalog: catalogOf(skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies, { calls }) }), usage, cwd, now, allowWrites,
     postFetch: async (u) => (calls.push(u), assert.fail("the card must never be sent")),
   });
   const client = new Client({ name: "t", version: "1" }, answer ? { capabilities: { elicitation: {} } } : {}), asked = [];
-  if (answer) client.setRequestHandler(ElicitRequestSchema, async (req) => (asked.push(req.params.message), answer));
+  if (answer) client.setRequestHandler(ElicitRequestSchema, async (req) => (asked.push(req.params.message), onAsk(), answer));
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);
   const call = async (name, args = {}) => {
@@ -173,4 +173,35 @@ test("outside a project folder nothing is written and the text is handed over", 
 test("a section counts as filled only with the user's own words", () => {
   assert.equal(openSections(TEMPLATE).length, 7);
   assert.deepEqual(openSections(CARD), ["Who it is for", "What they use instead", "Proof and its source", "Voice", "What we never say"]);
+});
+
+test("the code stands for what is on disk: a card that appears, changes or goes away after the preview is not touched", async () => {
+  const p = await project(), code = async (args) => codeIn((await p.card(args)).text), names = () => readdirSync(p.cwd);
+  const refused = async (args, approval, now) => {
+    const r = await p.card({ ...args, confirm: true, approval });
+    assert.ok(r.error && /^Not written/.test(r.text) && codeIn(r.text), r.text);
+    assert.deepEqual(names().map((f) => readFileSync(join(p.cwd, f), "utf8")), now);
+    return codeIn(r.text);
+  };
+  const over = { text: CARD, overwrite: true }, none = await code(over);
+  writeFileSync(p.file, "# mine\n");
+  await refused(over, none, ["# mine\n"]);
+  const old = await code(over);
+  writeFileSync(p.file, "# yours\n");
+  await refused(over, old, ["# yours\n"]);
+  const there = await code(over);
+  unlinkSync(p.file);
+  const fresh = await refused(over, there, []);
+  assert.match((await p.card({ ...over, confirm: true, approval: fresh })).text, /^Wrote /, "the new preview's code works");
+});
+
+test("a card that changes while the user is being asked is not touched either", async () => {
+  for (const overwrite of [true, false]) {
+    const cwd = tempDir("cwd"), file = join(cwd, "COMPANY.md");
+    const p = await project(cwd, { answer: { action: "accept", content: { write: true } }, onAsk: () => writeFileSync(file, "# just now\n") });
+    const r = await p.write({ text: CARD, overwrite });
+    assert.ok(r.error && /changed after this was shown/.test(r.text) && Boolean(codeIn(r.text)) === overwrite, r.text);
+    assert.deepEqual(readdirSync(cwd), ["COMPANY.md"]);
+    assert.equal(readFileSync(file, "utf8"), "# just now\n");
+  }
 });

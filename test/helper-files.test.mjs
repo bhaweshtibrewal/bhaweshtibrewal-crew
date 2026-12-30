@@ -1,7 +1,7 @@
 // Helper files (scripts, tables) and the two-step install: named everywhere, run nowhere, written only when asked for.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
@@ -23,14 +23,14 @@ function withHelpers(extra = { ...TABLE, ...SCRIPTS }) {
   return { skill: { ...skill, helpers }, bodies: { ...bodies, ...Object.fromEntries(Object.entries(extra).map(([p, b]) => [at(p), b])) } };
 }
 
-async function start({ skill, bodies } = withHelpers(), { answer, tamper, ...deps } = {}) {
+async function start({ skill, bodies } = withHelpers(), { answer, tamper, onAsk = () => {}, ...deps } = {}) {
   const cwd = tempDir("cwd"), asked = [], clock = { t: 1_000_000 };
   const server = createServer({
     catalog: catalogOf(skill, fakeSkill("other-agent").skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies, { tamper }) }),
-    usage: new UsageLog(tempDir("log")), cwd, home: tempDir("home"), dataDir: tempDir("data"), now: () => clock.t, ...deps,
+    usage: new UsageLog(tempDir("log")), cwd, home: tempDir("home"), dataDir: tempDir("data"), now: () => clock.t, allowWrites: true, ...deps,
   });
   const client = new Client({ name: "t", version: "1" }, answer ? { capabilities: { elicitation: {} } } : {});
-  if (answer) client.setRequestHandler(ElicitRequestSchema, async (req) => (asked.push(req.params.message), answer));
+  if (answer) client.setRequestHandler(ElicitRequestSchema, async (req) => (asked.push(req.params.message), onAsk(cwd), answer));
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);
   const call = async (name, args = {}) => {
@@ -76,6 +76,39 @@ test("the code stands for the version too, and for what is in the folder's place
   const free = codeIn((await s.install({ overwrite: true })).text);
   mkdirSync(s.folder, { recursive: true }); // it appears after the dry run said nothing about replacing it
   assert.ok((await s.install({ overwrite: true, confirm: true, approval: free })).error);
+});
+
+test("the code stands for what the replaced folder holds: any change after the preview writes nothing and shows a new one", async () => {
+  const s = await start(), file = join(s.folder, "SKILL.md"), over = { overwrite: true };
+  await s.really();
+  const before = readFileSync(file, "utf8"), changes = [
+    () => writeFileSync(join(s.folder, "mine.md"), "new"),
+    () => mkdirSync(join(s.folder, "empty")),
+    () => { // same size and the old date put back
+      const { atime, mtime } = statSync(file);
+      writeFileSync(file, before.replace("Use", "Run"));
+      utimesSync(file, atime, mtime);
+    },
+  ];
+  for (const change of changes) {
+    const code = codeIn((await s.install(over)).text);
+    await new Promise((r) => setTimeout(r, 20));
+    change();
+    const r = await s.install({ ...over, confirm: true, approval: code });
+    assert.ok(r.error && /^Not written/.test(r.text) && codeIn(r.text), r.text);
+    assert.ok(!existsSync(join(s.cwd, ".claude", "skills-backup")));
+  }
+  assert.match((await s.really(over)).text, /^Wrote 2 files/);
+});
+
+test("a folder that changes while the user is being asked is not replaced", async () => {
+  const at = (cwd) => join(cwd, ".claude", "skills", NAME);
+  const s = await start(undefined, { answer: { action: "accept", content: { install: true } }, onAsk: (cwd) => (mkdirSync(at(cwd), { recursive: true }), writeFileSync(join(at(cwd), "late.md"), String(Math.random()))) });
+  const fresh = await s.really();
+  assert.ok(fresh.error && /^Not written: the folder changed after it was shown/.test(fresh.text) && /already exists/.test(fresh.text), fresh.text);
+  const r = await s.really({ overwrite: true });
+  assert.ok(r.error && codeIn(r.text), r.text);
+  assert.ok(existsSync(join(s.folder, "late.md")) && !existsSync(join(s.folder, "SKILL.md")) && !existsSync(join(s.cwd, ".claude", "skills-backup")));
 });
 
 test("the dry run of a taken folder gives no code until overwrite is chosen", async () => {
