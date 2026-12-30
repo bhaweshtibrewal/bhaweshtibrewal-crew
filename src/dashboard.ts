@@ -62,7 +62,7 @@ export function renderPage(catalog: Catalog, log: UsageLog, now: Date = new Date
     .join("");
   const tools = sum.tools.map((t) => `<li><code>${esc(t.tool)}</code> ${t.week}</li>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="same-origin"><title>Xtarvrse crew usage</title><style>
+<meta name="referrer" content="same-origin"><title>AI Crew usage</title><style>
 :root{--bg:#09090B;--fg:#F6F3EC;--soft:#B9B4AA;--muted:#7C776E;--panel:#15151A;--line:#2A2A31;color-scheme:dark}
 @media (prefers-color-scheme:light){:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#7A766E;--panel:#F1EFEA;--line:#E2DED6;color-scheme:light}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
