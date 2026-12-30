@@ -1,0 +1,205 @@
+// The MCP server: tools, one prompt per crew member and a resource per skill. Fetched skill text is returned to
+// the client as data. The server never runs it, never evals it and never runs a shell.
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { areas, type Catalog, type Skill } from "./catalog.js";
+import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
+import { InstallRefused, installSkill } from "./install.js";
+import { rank } from "./search.js";
+import type { UsageLog } from "./usage.js";
+
+export const VERSION = "0.1.0";
+
+export interface ServerDeps {
+  catalog: Catalog;
+  fetcher: Fetcher;
+  usage: UsageLog;
+  cwd?: string;
+  home?: string;
+}
+
+type Text = { content: { type: "text"; text: string }[]; isError?: boolean };
+
+function text(t: string): Text {
+  return { content: [{ type: "text", text: t }] };
+}
+function fail(t: string): Text {
+  return { content: [{ type: "text", text: t }], isError: true };
+}
+
+function line(s: Skill): string {
+  return `- ${s.name}: ${s.title} (${s.area}). ${s.tagline}`;
+}
+
+function refNames(s: Skill): string[] {
+  const prefix = `skills/${s.name}/`;
+  return s.files.map((f) => f.path.slice(prefix.length)).filter((p) => p !== "SKILL.md");
+}
+
+function errorText(err: unknown): Text {
+  if (err instanceof IntegrityError || err instanceof UnavailableError || err instanceof InstallRefused) return fail(err.message);
+  return fail(`Unexpected error: ${(err as Error).message}`);
+}
+
+export function createServer(deps: ServerDeps): McpServer {
+  const { catalog, fetcher, usage } = deps;
+  const server = new McpServer({ name: "bhaweshtibrewal-crew", version: VERSION });
+  const areaList = areas(catalog);
+  const find = (name: string) => catalog.byName.get(name.trim().toLowerCase());
+  const unknown = (name: string) => fail(`No crew member named "${name.slice(0, 80)}". Use search_crew or list_crew to find the name.`);
+
+  server.registerTool(
+    "list_crew",
+    {
+      title: "List the crew",
+      description: `List Xtarvrse crew members (open Agent Skills). Optional area filter: ${areaList.join(", ")}.`,
+      inputSchema: { area: z.string().max(40).optional().describe("Only this area, for example marketing") },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    async ({ area }) => {
+      usage.record("list_crew");
+      const a = area?.trim().toLowerCase().replace(/\s+/g, "-");
+      if (a && !areaList.includes(a)) return fail(`Unknown area "${area}". Areas: ${areaList.join(", ")}.`);
+      const list = catalog.skills.filter((s) => !a || s.area === a);
+      return text(`${list.length} crew member${list.length === 1 ? "" : "s"}${a ? ` in ${a}` : ""}:\n${list.map(line).join("\n")}`);
+    },
+  );
+
+  server.registerTool(
+    "search_crew",
+    {
+      title: "Search the crew",
+      description: "Search crew members by keywords across name, title, tagline, keywords and description.",
+      inputSchema: {
+        query: z.string().min(1).max(500),
+        limit: z.number().int().min(1).max(50).optional(),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    async ({ query, limit }) => {
+      usage.record("search_crew");
+      const hits = rank(catalog.skills, query, limit ?? 10);
+      if (hits.length === 0) return text(`No crew member matched "${query}". Try fewer or broader words.`);
+      return text(hits.map((h) => `${line(h.skill)} [score ${h.score}]`).join("\n"));
+    },
+  );
+
+  server.registerTool(
+    "suggest_crew",
+    {
+      title: "Suggest crew for a task",
+      description: "Describe a task in plain words and get the crew members that fit it best, ranked by keyword match. No model call.",
+      inputSchema: {
+        task: z.string().min(3).max(4000),
+        limit: z.number().int().min(1).max(10).optional(),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    async ({ task, limit }) => {
+      usage.record("suggest_crew");
+      const hits = rank(catalog.skills, task, limit ?? 3);
+      if (hits.length === 0) return text("No crew member fits those words. Try naming the job, for example \"write release notes\".");
+      const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}. Matched: ${h.matched.join(", ")}.`);
+      return text(`${out.join("\n")}\n\nNext: call get_skill with the name to read its SKILL.md.`);
+    },
+  );
+
+  server.registerTool(
+    "get_skill",
+    {
+      title: "Read a skill",
+      description: "Return a crew member's SKILL.md, or one of its reference files when `reference` names it. Every file is checked against the pinned sha256 first.",
+      inputSchema: {
+        name: z.string().min(1).max(100),
+        reference: z.string().max(200).optional().describe("A reference file path such as references/checklist.md"),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async ({ name, reference }) => {
+      const s = find(name);
+      if (!s) return unknown(name);
+      usage.record("get_skill", s.name);
+      try {
+        if (reference) {
+          const rel = reference.replace(/^\.?\//, "");
+          if (!refNames(s).includes(rel)) {
+            return fail(`${s.name} has no file "${reference.slice(0, 80)}". Files: ${refNames(s).join(", ") || "none"}.`);
+          }
+          return text(await fetcher.getText(s, `skills/${s.name}/${rel}`));
+        }
+        const body = await fetcher.getText(s, `skills/${s.name}/SKILL.md`);
+        const refs = refNames(s);
+        const tail = refs.length ? `\n\n---\nReference files (pass one as \`reference\`): ${refs.join(", ")}` : "";
+        return text(body + tail);
+      } catch (err) {
+        return errorText(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    "install_skill",
+    {
+      title: "Install a skill",
+      description:
+        "Write a skill folder into ./.claude/skills/ (target project) or ~/.claude/skills/ (target user). Dry run by default: it lists the files and the real target folder. Writes only when confirm is true. Replacing an existing skill folder also needs overwrite: true, and the old folder is first moved to skills-backup/<name>.bak-<timestamp> beside the skills folder.",
+      inputSchema: {
+        name: z.string().min(1).max(100),
+        target: z.enum(["project", "user"]),
+        confirm: z.boolean().optional().describe("true to write; leave out for a dry run"),
+        overwrite: z.boolean().optional().describe("with confirm: true, replace an existing folder after backing it up"),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
+    },
+    async ({ name, target, confirm, overwrite }) => {
+      const s = find(name);
+      if (!s) return unknown(name);
+      usage.record(confirm ? "install_skill" : "install_skill_dry_run", s.name);
+      try {
+        const r = await installSkill({ skill: s, target, confirm: confirm === true, overwrite: overwrite === true, cwd: deps.cwd, home: deps.home }, fetcher);
+        return text(`${r.note}\nFolder: ${r.folder}\n${r.files.map((f) => `- ${f.path} (${f.bytes} bytes)`).join("\n")}`);
+      } catch (err) {
+        return errorText(err);
+      }
+    },
+  );
+
+  server.registerResource(
+    "skill",
+    new ResourceTemplate("xtarvrse://skill/{name}", {
+      list: async () => ({
+        resources: catalog.skills.map((s) => ({ uri: `xtarvrse://skill/${s.name}`, name: s.name, title: s.title, description: s.tagline, mimeType: "text/markdown" })),
+      }),
+      complete: { name: (v) => catalog.skills.map((s) => s.name).filter((n) => n.startsWith(v)).slice(0, 50) },
+    }),
+    { title: "Crew skill", description: "A crew member's SKILL.md", mimeType: "text/markdown" },
+    async (uri, vars) => {
+      const name = String(Array.isArray(vars.name) ? vars.name[0] : vars.name);
+      const s = find(name);
+      if (!s) throw new Error(`No crew member named ${name.slice(0, 80)}`);
+      usage.record("resource", s.name);
+      return { contents: [{ uri: uri.href, mimeType: "text/markdown", text: await fetcher.getText(s, `skills/${s.name}/SKILL.md`) }] };
+    },
+  );
+
+  for (const s of catalog.skills) {
+    server.registerPrompt(
+      s.name,
+      {
+        title: s.title,
+        description: `${s.tagline}. Loads the ${s.title} skill.`,
+        argsSchema: { task: z.string().max(4000).optional() },
+      },
+      async ({ task }) => {
+        usage.record("prompt", s.name);
+        const body = await fetcher.getText(s, `skills/${s.name}/SKILL.md`);
+        const ask = task ? `\n\nMy task: ${task}` : "";
+        return {
+          messages: [{ role: "user", content: { type: "text", text: `Use the following ${s.title} skill for this conversation.\n\n${body}${ask}` } }],
+        };
+      },
+    );
+  }
+
+  return server;
+}

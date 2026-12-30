@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+// npx bhaweshtibrewal-crew                       start the MCP server on stdio
+// npx bhaweshtibrewal-crew --only a,b            the same, limited to those crew members
+// npx bhaweshtibrewal-crew dashboard [--open]    show the local usage dashboard (prints a 127.0.0.1 link)
+// stdout belongs to the MCP protocol, so every message from this file goes to stderr.
+import { spawn } from "node:child_process";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { ArgsError, parseArgs } from "./args.js";
+import { CatalogError, loadCatalog, parseOnly, restrictCatalog } from "./catalog.js";
+import { startDashboard } from "./dashboard.js";
+import { Fetcher } from "./fetcher.js";
+import { defaultDirs } from "./paths.js";
+import { createServer, VERSION } from "./server.js";
+import { UsageLog } from "./usage.js";
+
+const HELP = `bhaweshtibrewal-crew ${VERSION}
+
+Usage:
+  bhaweshtibrewal-crew                    start the MCP server on stdio (what your agent runs)
+  bhaweshtibrewal-crew --only <a>[,<b>]   offer only those crew members (tools, prompts, resources)
+  bhaweshtibrewal-crew dashboard          show your local usage at a 127.0.0.1 link
+  bhaweshtibrewal-crew dashboard --open   the same, and open the link in your browser
+  bhaweshtibrewal-crew --version
+  bhaweshtibrewal-crew --help
+
+Environment:
+  CREW_ONLY=<a>[,<b>]   same as --only (the flag wins when both are set)
+  CREW_OFFLINE=1        never use the network, read the cache only
+  CREW_HOME=<dir>       keep the cache and the usage log under <dir>
+`;
+
+/** Opens a 127.0.0.1 link in the default browser. No shell: the URL is passed as one argument. */
+function openBrowser(url: string): void {
+  if (!/^http:\/\/127\.0\.0\.1:\d+\/\?t=[0-9a-f]+$/.test(url)) return;
+  const [cmd, args] =
+    process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["explorer.exe", [url]] : ["xdg-open", [url]];
+  try {
+    const child = spawn(cmd, args, { stdio: "ignore", detached: true, shell: false });
+    child.on("error", () => process.stderr.write("Could not open a browser. Open the link above yourself.\n"));
+    child.unref();
+  } catch {
+    process.stderr.write("Could not open a browser. Open the link above yourself.\n");
+  }
+}
+
+async function main(argv: string[]): Promise<void> {
+  const args = parseArgs(argv);
+  if (args.help) {
+    process.stderr.write(HELP);
+    return;
+  }
+  if (args.version) {
+    process.stderr.write(`${VERSION}\n`);
+    return;
+  }
+  if (args.cmd && args.cmd !== "dashboard") {
+    process.stderr.write(`Unknown command "${args.cmd.slice(0, 40)}".\n\n${HELP}`);
+    process.exitCode = 2;
+    return;
+  }
+  const dirs = defaultDirs();
+  const full = loadCatalog();
+  const only = parseOnly(args.only);
+  const catalog = only ? restrictCatalog(full, only) : full;
+  const usage = new UsageLog(dirs.data);
+  if (args.cmd === "dashboard") {
+    const d = await startDashboard(full, usage);
+    process.stderr.write(`Your crew usage: ${d.url}\nOnly this machine can open it. Press Ctrl+C to stop.\n`);
+    if (args.open) openBrowser(d.url);
+    return;
+  }
+  const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: process.env.CREW_OFFLINE === "1" });
+  const server = createServer({ catalog, fetcher, usage });
+  await server.connect(new StdioServerTransport());
+}
+
+main(process.argv.slice(2)).catch((err) => {
+  const known = err instanceof ArgsError || err instanceof CatalogError;
+  process.stderr.write(`bhaweshtibrewal-crew: ${(err as Error).message}\n${known ? "Run with --help for usage.\n" : ""}`);
+  process.exit(known ? 2 : 1);
+});

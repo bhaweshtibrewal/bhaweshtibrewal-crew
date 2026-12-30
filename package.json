@@ -1,0 +1,63 @@
+{
+  "name": "bhaweshtibrewal-crew",
+  "version": "0.1.0",
+  "description": "Free, open-source local MCP server for Bhawesh Tibrewal's AI Crew: 114 job-titled AI agents your AI tool can list, search, load and install, checked by sha256, with a private usage dashboard on your own machine.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Bhawesh Tibrewal",
+    "url": "https://github.com/bhaweshtibrewal"
+  },
+  "mcpName": "io.github.bhaweshtibrewal/bhaweshtibrewal-crew",
+  "homepage": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "open-source",
+    "skills",
+    "xtarvrse"
+  ],
+  "type": "module",
+  "bin": {
+    "bhaweshtibrewal-crew": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "catalog/",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/chmod-bin.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

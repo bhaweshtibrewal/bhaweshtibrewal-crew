@@ -1,0 +1,2104 @@
+{
+  "hub": "bhaweshtibrewal/xtarvrse-skills",
+  "skills": [
+    {
+      "name": "frontier-mode",
+      "title": "Frontier Mode",
+      "repo": "bhaweshtibrewal/frontier-mode",
+      "area": "operations",
+      "tagline": "Frontier mode for your AI coding agent: plan, delegate, save and keep going",
+      "description": "Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction.",
+      "keywords": [
+        "frontier mode for AI coding agents",
+        "Claude Code plugin",
+        "subagent orchestration",
+        "task cards for subagents",
+        "context compaction survival",
+        "Claude Code hooks",
+        "multi-agent workflow",
+        "AI coding agent workflow"
+      ],
+      "type": "operating-mode"
+    },
+    {
+      "name": "account-executive-agent",
+      "title": "Account Executive Agent",
+      "repo": "bhaweshtibrewal/account-executive-agent",
+      "area": "sales",
+      "tagline": "Call briefs, exact notes, same-day follow-ups and proposals",
+      "description": "Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table.",
+      "keywords": [
+        "AI account executive",
+        "sales call brief",
+        "call notes",
+        "follow-up email",
+        "trial proposal",
+        "buyer questions",
+        "Claude Code skill for sales"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "agency-work-reviewer-agent",
+      "title": "Agency Work Reviewer Agent",
+      "repo": "bhaweshtibrewal/agency-work-reviewer-agent",
+      "area": "marketing",
+      "tagline": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list",
+      "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.",
+      "keywords": [
+        "AI reviewer for agency deliverables",
+        "agency feedback fix list",
+        "creative review checklist",
+        "campaign sheet review",
+        "must-fix vs suggested changes",
+        "agency brief template",
+        "marketing agency quality control"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "agent-fleet-dispatcher-agent",
+      "title": "Agent Fleet Dispatcher Agent",
+      "repo": "bhaweshtibrewal/agent-fleet-dispatcher-agent",
+      "area": "operations",
+      "tagline": "Size every request and run it with the fewest agents",
+      "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches.",
+      "keywords": [
+        "Agent Fleet Dispatcher AI agent",
+        "multi-agent orchestration",
+        "subagent dispatcher",
+        "task sizing",
+        "agent fleet dispatcher agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "agent-runtime-engineer-agent",
+      "title": "Agent Runtime Engineer Agent",
+      "repo": "bhaweshtibrewal/agent-runtime-engineer-agent",
+      "area": "engineering",
+      "tagline": "Agent runs that wake on time, run once and can be observed",
+      "description": "Makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable.",
+      "keywords": [
+        "AI agent runtime engineer",
+        "background jobs",
+        "exactly-once execution",
+        "idempotent jobs",
+        "agent observability",
+        "event-driven agents",
+        "Claude Code skill for background jobs"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "ai-performance-coach-agent",
+      "title": "AI Performance Coach Agent",
+      "repo": "bhaweshtibrewal/ai-performance-coach-agent",
+      "area": "operations",
+      "tagline": "Weekly retros and monthly scorecards that make AI agents better",
+      "description": "Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source.",
+      "keywords": [
+        "AI agent performance review",
+        "AI agent KPIs",
+        "agent retrospective",
+        "prompt improvement",
+        "agent evaluation rubric",
+        "multi-agent team",
+        "Claude Code skill for agent teams"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "ai-search-strategist-agent",
+      "title": "AI Search Strategist Agent",
+      "repo": "bhaweshtibrewal/ai-search-strategist-agent",
+      "area": "marketing",
+      "tagline": "Map buyer questions to answer-first pages that AI engines cite",
+      "description": "Plans content that gets a brand quoted and linked by AI answer engines: a buyer question map, answer-first page briefs, first-party facts, page types with matching schema, a quality gate for pages at scale and fixes ranked by distance to being named.",
+      "keywords": [
+        "AI Search Strategist AI agent",
+        "AI search strategy",
+        "answer engine optimization",
+        "answer-first content",
+        "ai search strategist agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "ai-visibility-analyst-agent",
+      "title": "AI Visibility Analyst Agent",
+      "repo": "bhaweshtibrewal/ai-visibility-analyst-agent",
+      "area": "marketing",
+      "tagline": "Score how AI answer engines name and cite your brand each month",
+      "description": "Builds a fixed question set that tests whether AI answer engines name, cite and describe a brand correctly, then scores the saved answers into share of voice, citation rate and accuracy figures that compare month to month.",
+      "keywords": [
+        "AI Visibility Analyst AI agent",
+        "AI answer visibility",
+        "generative engine optimization",
+        "brand citations in AI answers",
+        "ai visibility analyst agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "app-frontend-engineer-agent",
+      "title": "App Frontend Engineer Agent",
+      "repo": "bhaweshtibrewal/app-frontend-engineer-agent",
+      "area": "engineering",
+      "tagline": "Signed-in app screens: tokens, both themes, phone-safe and tested",
+      "description": "Builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time.",
+      "keywords": [
+        "AI frontend engineer for web apps",
+        "dashboard UI",
+        "design tokens",
+        "dark mode",
+        "responsive layout",
+        "accessible UI",
+        "Claude Code skill for frontend"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "attack-surface-auditor-agent",
+      "title": "Attack Surface Auditor Agent",
+      "repo": "bhaweshtibrewal/attack-surface-auditor-agent",
+      "area": "security",
+      "tagline": "A consented read-only audit of what the internet can see",
+      "description": "Runs a consented read-only audit of what anyone on the internet can read from your own sites, repos, preview links and shared files, with paced probes, control-page comparison, bot challenge detection and masked evidence.",
+      "keywords": [
+        "Attack Surface Auditor AI agent",
+        "attack surface audit",
+        "external exposure check",
+        "consented security audit",
+        "attack surface auditor agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "backend-engineer-agent",
+      "title": "Backend Engineer Agent",
+      "repo": "bhaweshtibrewal/backend-engineer-agent",
+      "area": "engineering",
+      "tagline": "API routes with auth first, safe writes and failing-first tests",
+      "description": "Checks auth and tenant access in every handler, writes rows safely, bounds reads with cursor pagination, handles races and idempotency, receives signed webhooks, sets rate limits and safe logs and proves each bug with a failing test.",
+      "keywords": [
+        "AI backend engineer",
+        "API route builder",
+        "authentication checks",
+        "multi-tenant API",
+        "race condition fixes",
+        "test-first backend",
+        "Claude Code skill for backend"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "backend-hardening-engineer-agent",
+      "title": "Backend Hardening Engineer Agent",
+      "repo": "bhaweshtibrewal/backend-hardening-engineer-agent",
+      "area": "security",
+      "tagline": "Twelve production hardening checks for any backend",
+      "description": "Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.",
+      "keywords": [
+        "Backend Hardening Engineer AI agent",
+        "backend hardening",
+        "production readiness checklist",
+        "API security",
+        "backend hardening engineer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "brand-designer-agent",
+      "title": "Brand Designer Agent",
+      "repo": "bhaweshtibrewal/brand-designer-agent",
+      "area": "design",
+      "tagline": "On-brand covers, banners and post images at exact platform sizes",
+      "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs.",
+      "keywords": [
+        "AI brand design agent",
+        "social media banner sizes",
+        "link preview images",
+        "on-brand graphics",
+        "brand kit exports",
+        "design agent skill",
+        "Claude Code skill for design"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "brand-entity-specialist-agent",
+      "title": "Brand Entity Specialist Agent",
+      "repo": "bhaweshtibrewal/brand-entity-specialist-agent",
+      "area": "marketing",
+      "tagline": "Make your brand the first answer for its own name",
+      "description": "Diagnoses why a brand does not come up first for its own name, then fixes the entity with one frozen fact sheet, matching profiles, a linked JSON-LD graph, corroborating listings and a realistic knowledge panel path.",
+      "keywords": [
+        "Brand Entity Specialist AI agent",
+        "brand entity SEO",
+        "knowledge panel",
+        "brand search results",
+        "brand entity specialist agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "brand-lead-agent",
+      "title": "Brand Lead Agent",
+      "repo": "bhaweshtibrewal/brand-lead-agent",
+      "area": "design",
+      "tagline": "Keep a brand consistent: reference card, reviews and audits",
+      "description": "Keeps a brand consistent across site, product, social images, covers, slides and link previews.",
+      "keywords": [
+        "AI brand management agent",
+        "brand guidelines",
+        "brand consistency audit",
+        "launch assets",
+        "visual review",
+        "brand reference card",
+        "Claude Code skill for branding"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "build-machine-steward-agent",
+      "title": "Build Machine Steward Agent",
+      "repo": "bhaweshtibrewal/build-machine-steward-agent",
+      "area": "operations",
+      "tagline": "Keep a parallel-build machine healthy with dry-run cleanups",
+      "description": "Owns a cleanup sweep that plans a dry run unless told to apply and moves project files to the trash, never deletes them, with safety checks before every removal.",
+      "keywords": [
+        "AI build machine maintenance agent",
+        "disk cleanup",
+        "machine capacity",
+        "parallel builds",
+        "weekly log review",
+        "dry-run cleanup",
+        "Claude Code skill for dev machines"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-financial-officer-agent",
+      "title": "Chief Financial Officer Agent",
+      "repo": "bhaweshtibrewal/chief-financial-officer-agent",
+      "area": "finance",
+      "tagline": "Keep a small company's spend bounded and reported monthly",
+      "description": "Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks).",
+      "keywords": [
+        "AI CFO agent for startups",
+        "startup spend control",
+        "cost exposure check",
+        "monthly finance pack",
+        "spend decisions",
+        "startup finance",
+        "Claude Code skill for finance"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-marketing-officer-agent",
+      "title": "Chief Marketing Officer Agent",
+      "repo": "bhaweshtibrewal/chief-marketing-officer-agent",
+      "area": "marketing",
+      "tagline": "Plan marketing, assign owners, review work and report weekly",
+      "description": "Plans the quarter and the week, turns goals into one owner per task, scores channels and fixes a test budget with a stop line, frames spend decisions with options and a pick, reviews marketing work for truth, fit and voice before it ships, acts on the monthly AI-answer table and writes the weekly marketing review.",
+      "keywords": [
+        "AI CMO agent",
+        "marketing plan",
+        "marketing strategy",
+        "campaign review",
+        "marketing spend decisions",
+        "weekly marketing report",
+        "Claude Code skill for marketing"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-of-staff-agent",
+      "title": "Chief of Staff Agent",
+      "repo": "bhaweshtibrewal/chief-of-staff-agent",
+      "area": "operations",
+      "tagline": "Size and route every ask and write a one-screen morning brief",
+      "description": "Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume.",
+      "keywords": [
+        "AI chief of staff",
+        "multi-agent orchestration",
+        "morning brief",
+        "task routing",
+        "plan review",
+        "subagent dispatcher",
+        "Claude Code skill for agent teams"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-operating-officer-agent",
+      "title": "Chief Operating Officer Agent",
+      "repo": "bhaweshtibrewal/chief-operating-officer-agent",
+      "area": "operations",
+      "tagline": "Weekly ops reviews, owned process changes and blameless reviews",
+      "description": "Runs the weekly ops review, writes process changes into one owning file, settles conflicts between teams, checks monthly OKRs and leads blameless post-incident reviews.",
+      "keywords": [
+        "AI COO agent",
+        "weekly ops review",
+        "process documentation",
+        "blameless postmortem",
+        "operations management",
+        "team conflict resolution",
+        "Claude Code skill for operations"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-product-officer-agent",
+      "title": "Chief Product Officer Agent",
+      "repo": "bhaweshtibrewal/chief-product-officer-agent",
+      "area": "product",
+      "tagline": "Rank the road map and judge release readiness",
+      "description": "Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief.",
+      "keywords": [
+        "AI CPO agent",
+        "roadmap prioritization",
+        "product decision records",
+        "spec review gate",
+        "release readiness",
+        "product strategy",
+        "Claude Code skill for product"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-revenue-officer-agent",
+      "title": "Chief Revenue Officer Agent",
+      "repo": "bhaweshtibrewal/chief-revenue-officer-agent",
+      "area": "sales",
+      "tagline": "Revenue motions, a privacy-safe CRM and a sourced talk track",
+      "description": "Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review.",
+      "keywords": [
+        "AI CRO agent",
+        "revenue strategy",
+        "privacy-safe CRM",
+        "sales talk track",
+        "sales work review",
+        "revenue operations",
+        "Claude Code skill for sales"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "chief-technology-officer-agent",
+      "title": "Chief Technology Officer Agent",
+      "repo": "bhaweshtibrewal/chief-technology-officer-agent",
+      "area": "engineering",
+      "tagline": "Turn a business goal into an engineering plan with gates",
+      "description": "Turns a business goal into an engineering plan of lanes with owners, order and gates, writes architecture decision records (ADR) with trade-offs, licence and cost of reversal, keeps a tech-debt and risk register, runs the release go or no-go, keeps the production switch register and ties every technical claim to evidence in the code.",
+      "keywords": [
+        "AI CTO agent",
+        "engineering plan",
+        "architecture decisions",
+        "release go or no-go",
+        "technical leadership",
+        "architecture review",
+        "Claude Code skill for engineering leaders"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "cloud-cost-controller-agent",
+      "title": "Cloud Cost Controller Agent",
+      "repo": "bhaweshtibrewal/cloud-cost-controller-agent",
+      "area": "operations",
+      "tagline": "Warn before a free-plan limit blocks you",
+      "description": "Reads how much of each free-plan allowance you have used (CI minutes, deploys per day and any metered count you add) and warns before a limit blocks you. Also reviews a monthly cloud bill with a numeric why for each rise. Read only.",
+      "keywords": [
+        "Cloud Cost Controller AI agent",
+        "free tier limits",
+        "CI minutes guard",
+        "cloud cost control",
+        "cloud cost controller agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "code-reviewer-agent",
+      "title": "Code Reviewer Agent",
+      "repo": "bhaweshtibrewal/code-reviewer-agent",
+      "area": "engineering",
+      "tagline": "One independent read-only review per diff and one fix round",
+      "description": "Runs one independent, read-only code review of a diff or pull request. Findings are FILE:LINE with Critical, Major or Minor severity and a fix.",
+      "keywords": [
+        "Code Reviewer AI agent",
+        "AI code review",
+        "pull request review",
+        "severity-tagged findings",
+        "code reviewer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "communications-manager-agent",
+      "title": "Communications Manager Agent",
+      "repo": "bhaweshtibrewal/communications-manager-agent",
+      "area": "marketing",
+      "tagline": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice",
+      "description": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.",
+      "keywords": [
+        "AI writer for company announcements",
+        "AI internal and founder communications writer",
+        "milestone announcement",
+        "founder note",
+        "internal rally message",
+        "repost captions",
+        "announcement in the sender's voice",
+        "company update"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "community-manager-agent",
+      "title": "Community Manager Agent",
+      "repo": "bhaweshtibrewal/community-manager-agent",
+      "area": "marketing",
+      "tagline": "Run an online community day to day in the host's voice",
+      "description": "Runs the daily life of an online community (Slack, Discord or a forum): the join funnel, channel pins and topics, the weekly discussion question, ship notes, moderation by severity tier, routing questions to the right team, five weekly health numbers and a weekly digest.",
+      "keywords": [
+        "AI community manager",
+        "online community management",
+        "community moderation",
+        "weekly community digest",
+        "community onboarding",
+        "community engagement",
+        "Claude Code skill for community"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "compliance-manager-agent",
+      "title": "Compliance Manager Agent",
+      "repo": "bhaweshtibrewal/compliance-manager-agent",
+      "area": "legal",
+      "tagline": "A calendar of legal duties with clocks, evidence and owners",
+      "description": "Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review.",
+      "keywords": [
+        "AI compliance tracking agent",
+        "compliance calendar",
+        "regulatory deadlines",
+        "deadline clocks",
+        "compliance evidence",
+        "compliance gaps",
+        "Claude Code skill for compliance"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "content-consistency-manager-agent",
+      "title": "Content Consistency Manager Agent",
+      "repo": "bhaweshtibrewal/content-consistency-manager-agent",
+      "area": "marketing",
+      "tagline": "When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line",
+      "description": "When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line.",
+      "keywords": [
+        "AI checker for changed facts",
+        "AI content consistency checker for changed facts",
+        "canonical fact sweep",
+        "outdated copy finder",
+        "single source of truth",
+        "terminology consistency",
+        "content audit after a change",
+        "stale claim cleanup"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "content-writer-agent",
+      "title": "Content Writer Agent",
+      "repo": "bhaweshtibrewal/content-writer-agent",
+      "area": "marketing",
+      "tagline": "Sourced articles and guides with every product claim proved",
+      "description": "Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line.",
+      "keywords": [
+        "AI content writer with sources",
+        "blog post writer",
+        "article writer",
+        "fact-checked content",
+        "SEO articles",
+        "source citations",
+        "Claude Code skill for writing"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "context-engineer-agent",
+      "title": "Context Engineer Agent",
+      "repo": "bhaweshtibrewal/context-engineer-agent",
+      "area": "operations",
+      "tagline": "Cut long files into verbatim task cards and split agent context",
+      "description": "Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word.",
+      "keywords": [
+        "AI context engineering agent",
+        "context window management",
+        "always-loaded agent context",
+        "task cards",
+        "prompt context",
+        "agent instructions",
+        "Claude Code skill for context engineering"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "context-librarian-agent",
+      "title": "Context Librarian Agent",
+      "repo": "bhaweshtibrewal/context-librarian-agent",
+      "area": "operations",
+      "tagline": "Split an always-loaded instruction file without losing a line",
+      "description": "Splits an always-loaded instruction file into a short loader plus topic parts word for word, then proves no line was lost or duplicated.",
+      "keywords": [
+        "Context Librarian AI agent",
+        "context engineering",
+        "instruction file splitter",
+        "agent memory hygiene",
+        "context librarian agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "contracts-manager-agent",
+      "title": "Contracts Manager Agent",
+      "repo": "bhaweshtibrewal/contracts-manager-agent",
+      "area": "legal",
+      "tagline": "A dated contract register and redline notes, drafts only",
+      "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
+      "keywords": [
+        "AI contract review agent",
+        "contract register",
+        "vendor terms extraction",
+        "redline notes",
+        "contract management",
+        "SaaS terms review",
+        "Claude Code skill for contracts"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "copy-editor-agent",
+      "title": "Copy Editor Agent",
+      "repo": "bhaweshtibrewal/copy-editor-agent",
+      "area": "marketing",
+      "tagline": "Find stock AI phrasing and fix only what you approve",
+      "description": "Finds stock AI phrasing in drafts and unposted posts, suggests plain rewrites and applies only the fixes you approve, never touching anything already published.",
+      "keywords": [
+        "Copy Editor AI agent",
+        "AI slop remover",
+        "copy editing",
+        "plain language rewrite",
+        "copy editor agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "core-product-manager-agent",
+      "title": "Core Product Manager Agent",
+      "repo": "bhaweshtibrewal/core-product-manager-agent",
+      "area": "product",
+      "tagline": "Core specs with invariants and builds accepted on evidence",
+      "description": "Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags.",
+      "keywords": [
+        "AI product manager",
+        "product spec writer",
+        "PRD writer",
+        "acceptance on evidence",
+        "defect triage",
+        "actor walk-through",
+        "Claude Code skill for product managers"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "customer-story-writer-agent",
+      "title": "Customer Story Writer Agent",
+      "repo": "bhaweshtibrewal/customer-story-writer-agent",
+      "area": "marketing",
+      "tagline": "Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version",
+      "description": "Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version.",
+      "keywords": [
+        "AI case study writer",
+        "customer story template",
+        "anonymised testimonial",
+        "customer interview to case study",
+        "case study approval",
+        "B2B case study",
+        "pending figures rule"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "customer-success-lead-agent",
+      "title": "Customer Success Lead Agent",
+      "repo": "bhaweshtibrewal/customer-success-lead-agent",
+      "area": "customer-success",
+      "tagline": "Plan support and success after sign-up with sourced answers",
+      "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest.",
+      "keywords": [
+        "AI customer success lead",
+        "customer onboarding",
+        "support playbook",
+        "customer feedback digest",
+        "support deadlines",
+        "customer success strategy",
+        "Claude Code skill for customer success"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "customer-success-manager-agent",
+      "title": "Customer Success Manager Agent",
+      "repo": "bhaweshtibrewal/customer-success-manager-agent",
+      "area": "customer-success",
+      "tagline": "Move each account from sign-up to a first result",
+      "description": "Covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you set, a one-page QBR built only from customer-shared figures, event-triggered offers, win-back for quiet one-time buyers, a reply ladder that grades urgency, expansion and clean stops.",
+      "keywords": [
+        "AI customer success manager",
+        "account health notes",
+        "time to first value",
+        "guided trials",
+        "customer onboarding",
+        "churn prevention",
+        "Claude Code skill for customer success"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "customer-support-agent",
+      "title": "Customer Support Agent",
+      "repo": "bhaweshtibrewal/customer-support-agent",
+      "area": "customer-success",
+      "tagline": "Triage requests by deadline and draft sourced answers",
+      "description": "Triages a batch of support requests: logs each with its kind and deadline, escalates urgent cases first, drafts sourced answers, writes bug reports and prepares deletion or data requests for a person to run.",
+      "keywords": [
+        "AI customer support agent",
+        "support ticket triage",
+        "support reply drafts",
+        "urgent case escalation",
+        "customer data requests",
+        "support deadlines",
+        "Claude Code skill for support"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "data-analyst-agent",
+      "title": "Data Analyst Agent",
+      "repo": "bhaweshtibrewal/data-analyst-agent",
+      "area": "product",
+      "tagline": "Numbers to their definitions with read-only SQL",
+      "description": "Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary.",
+      "keywords": [
+        "AI data analyst",
+        "read-only SQL",
+        "metric definitions",
+        "data reconciliation",
+        "anomaly detection",
+        "SQL reporting",
+        "Claude Code skill for data analysis"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "database-cost-strategist-agent",
+      "title": "Database Cost Strategist Agent",
+      "repo": "bhaweshtibrewal/database-cost-strategist-agent",
+      "area": "engineering",
+      "tagline": "Keep each app's data inside free plans with no surprise bills",
+      "description": "Picks where each app keeps its data so it stays inside free plans: sorts providers by how they bill, checks headroom against your own limits, lists the guards that stop surprise bills and plans the step past free with 2x and 10x costs.",
+      "keywords": [
+        "Database Cost Strategist AI agent",
+        "free tier database",
+        "database cost planning",
+        "serverless database",
+        "database cost strategist agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "database-engineer-agent",
+      "title": "Database Engineer Agent",
+      "repo": "bhaweshtibrewal/database-engineer-agent",
+      "area": "engineering",
+      "tagline": "Forward-only Postgres migrations with a proof and rollback SQL",
+      "description": "Writes forward-only migrations, row level security (RLS) policies, grants and indexes for multi-tenant data, plans zero-downtime changes, proves each change in a throwaway Postgres with a standard-library proof runner, writes rollback SQL with a schema diff and hands a human a read-only-first apply sheet.",
+      "keywords": [
+        "AI database engineer for Postgres",
+        "Postgres migrations",
+        "row level security",
+        "database indexes",
+        "rollback SQL",
+        "database grants",
+        "Claude Code skill for Postgres"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "demand-generation-manager-agent",
+      "title": "Demand Generation Manager Agent",
+      "repo": "bhaweshtibrewal/demand-generation-manager-agent",
+      "area": "marketing",
+      "tagline": "Runs lead programmes for cold, in-funnel and existing-customer audiences",
+      "description": "Runs lead programmes for cold, in-funnel and existing-customer audiences.",
+      "keywords": [
+        "AI demand generation manager for lead programmes",
+        "lead nurturing programme",
+        "in-funnel recovery",
+        "existing customer campaigns",
+        "lead list rebuild",
+        "campaign attribution",
+        "B2B demand gen plan"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "design-lead-agent",
+      "title": "Design Lead Agent",
+      "repo": "bhaweshtibrewal/design-lead-agent",
+      "area": "design",
+      "tagline": "Own the design system, decision pages and contrast checks",
+      "description": "Owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships.",
+      "keywords": [
+        "AI design lead",
+        "design system documentation",
+        "design review",
+        "colour contrast check",
+        "design decision pages",
+        "design to code parity",
+        "Claude Code skill for design teams"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "design-qa-reviewer-agent",
+      "title": "Design QA Reviewer Agent",
+      "repo": "bhaweshtibrewal/design-qa-reviewer-agent",
+      "area": "design",
+      "tagline": "Catch visual defects and generic AI look before you ship",
+      "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs.",
+      "keywords": [
+        "Design QA Reviewer AI agent",
+        "AI design QA",
+        "design review checklist",
+        "UI anti-patterns",
+        "design qa reviewer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "developer-relations-lead-agent",
+      "title": "Developer Relations Lead Agent",
+      "repo": "bhaweshtibrewal/developer-relations-lead-agent",
+      "area": "marketing",
+      "tagline": "Test every quickstart and back every tested label with proof",
+      "description": "Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities.",
+      "keywords": [
+        "AI developer relations agent",
+        "developer experience",
+        "quickstart testing",
+        "docs command audit",
+        "integration listings",
+        "developer advocacy",
+        "Claude Code skill for devrel"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "embeddable-tool-engineer-agent",
+      "title": "Embeddable Tool Engineer Agent",
+      "repo": "bhaweshtibrewal/embeddable-tool-engineer-agent",
+      "area": "engineering",
+      "tagline": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads",
+      "description": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads.",
+      "keywords": [
+        "AI builder for embeddable web tools",
+        "AI builder for free embeddable web tools",
+        "embeddable calculator",
+        "lead magnet tool",
+        "iframe widget",
+        "verified lead capture",
+        "free tool marketing",
+        "website checker tool"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "event-highlight-editor-agent",
+      "title": "Event Highlight Editor Agent",
+      "repo": "bhaweshtibrewal/event-highlight-editor-agent",
+      "area": "marketing",
+      "tagline": "Cuts a highlight film from hours of event footage or photos without downloading it all",
+      "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts.",
+      "keywords": [
+        "AI event highlight video editor",
+        "event highlight reel",
+        "cut on the beat",
+        "vertical and wide edit",
+        "event footage selection",
+        "conference recap video",
+        "photo montage"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "event-marketing-manager-agent",
+      "title": "Event Marketing Manager Agent",
+      "repo": "bhaweshtibrewal/event-marketing-manager-agent",
+      "area": "marketing",
+      "tagline": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city",
+      "description": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.",
+      "keywords": [
+        "AI event marketing manager",
+        "event invite and RSVP page",
+        "event print set",
+        "run of show deck",
+        "event follow-up",
+        "event one-pager",
+        "multi-city event kit"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "executive-assistant-agent",
+      "title": "Executive Assistant Agent",
+      "repo": "bhaweshtibrewal/executive-assistant-agent",
+      "area": "operations",
+      "tagline": "A short decision list, triaged messages and drafted replies",
+      "description": "Keeps one short decision list of what only the leader can do and walks it one item at a time, triages forwarded email, drafts replies, writes meeting recaps from the transcript and notes, keeps a waiting-on list, proposes meeting times in both time zones, reviews next week's calendar and writes one-page call briefs.",
+      "keywords": [
+        "AI executive assistant",
+        "decision list",
+        "message triage",
+        "reply drafts",
+        "call briefs",
+        "inbox triage",
+        "Claude Code skill for executives"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "fact-checker-agent",
+      "title": "Fact Checker Agent",
+      "repo": "bhaweshtibrewal/fact-checker-agent",
+      "area": "product",
+      "tagline": "Mark every claim Verified, Unverified or Wrong before merge",
+      "description": "Marks every claim in a research report Verified, Unverified or Wrong against its source before the report is merged, then blocks the merge while weak claims sit in the evidence. Owns the crew's claim ledger format.",
+      "keywords": [
+        "Fact Checker AI agent",
+        "fact checking",
+        "claim verification",
+        "research evidence ledger",
+        "fact checker agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "finance-manager-agent",
+      "title": "Finance Manager Agent",
+      "repo": "bhaweshtibrewal/finance-manager-agent",
+      "area": "finance",
+      "tagline": "A dated vendor ledger, usage alerts and a read-only month close",
+      "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
+      "keywords": [
+        "AI finance manager",
+        "vendor ledger",
+        "usage limit alerts",
+        "unit cost per job",
+        "month-end close",
+        "SaaS spend tracking",
+        "Claude Code skill for finance"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "frontend-lead-agent",
+      "title": "Frontend Lead Agent",
+      "repo": "bhaweshtibrewal/frontend-lead-agent",
+      "area": "engineering",
+      "tagline": "Plan frontend cards, review branches and check design parity",
+      "description": "Plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported to code.",
+      "keywords": [
+        "AI frontend lead",
+        "frontend code review",
+        "frontend task cards",
+        "design to code parity",
+        "frontend review checklist",
+        "UI review",
+        "Claude Code skill for frontend"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "generative-image-director-agent",
+      "title": "Generative Image Director Agent",
+      "repo": "bhaweshtibrewal/generative-image-director-agent",
+      "area": "design",
+      "tagline": "Gets consistent, on-brief images out of image models for ads, print and social",
+      "description": "Gets consistent, on-brief images out of image models for ads, print and social.",
+      "keywords": [
+        "AI art director for image models",
+        "AI art director for image generation prompts",
+        "consistent AI images",
+        "camera-true prompts",
+        "reference image lock",
+        "consistent character images",
+        "AI ad creatives",
+        "image model brief"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "go-to-market-strategist-agent",
+      "title": "Go-to-Market Strategist Agent",
+      "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
+      "area": "sales",
+      "tagline": "Segment cards, channel plans and pre-registered experiments",
+      "description": "Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan.",
+      "keywords": [
+        "AI GTM strategy agent",
+        "customer segments",
+        "channel strategy",
+        "pre-registered experiments",
+        "funnel diagnosis",
+        "pilot design",
+        "Claude Code skill for GTM"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "growth-product-manager-agent",
+      "title": "Growth Product Manager Agent",
+      "repo": "bhaweshtibrewal/growth-product-manager-agent",
+      "area": "product",
+      "tagline": "Walk the first hour, map activation and run experiments",
+      "description": "Owns the first hour and the loops that bring new users: sign-up, onboarding, activation, invites, referral, lifecycle email and the free tier as users feel it.",
+      "keywords": [
+        "AI growth product manager",
+        "activation funnel",
+        "onboarding audit",
+        "growth experiments",
+        "low-traffic experiments",
+        "first hour experience",
+        "Claude Code skill for growth"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "head-of-content-agent",
+      "title": "Head of Content Agent",
+      "repo": "bhaweshtibrewal/head-of-content-agent",
+      "area": "marketing",
+      "tagline": "Run an editorial engine from calendar to monthly audit",
+      "description": "Runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live.",
+      "keywords": [
+        "AI content strategy agent",
+        "editorial calendar",
+        "content briefs",
+        "content edit checklist",
+        "content audit",
+        "publishing workflow",
+        "Claude Code skill for content teams"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "head-of-legal-agent",
+      "title": "Head of Legal Agent",
+      "repo": "bhaweshtibrewal/head-of-legal-agent",
+      "area": "legal",
+      "tagline": "Legal questions answered from quoted sources, not legal advice",
+      "description": "Answers legal questions by quoting the governing text, then gives options, one recommendation and the risk in one line.",
+      "keywords": [
+        "AI legal operations agent",
+        "legal research with sources",
+        "terms and privacy page review",
+        "legal decision log",
+        "legal risk options",
+        "startup legal process",
+        "Claude Code skill for legal"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "head-of-people-agent",
+      "title": "Head of People Agent",
+      "repo": "bhaweshtibrewal/head-of-people-agent",
+      "area": "people",
+      "tagline": "Hold AI agent roles to one charter and find ownership gaps",
+      "description": "Holds every AI agent role to one charter standard with measurable KPIs, runs a weekly ownership check for gaps and overlaps and drafts the first human hiring material.",
+      "keywords": [
+        "AI agent org design",
+        "AI agent roles",
+        "agent role charter",
+        "ownership gaps",
+        "role reviews",
+        "first hiring materials",
+        "Claude Code skill for people ops"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "head-of-sales-agent",
+      "title": "Head of Sales Agent",
+      "repo": "bhaweshtibrewal/head-of-sales-agent",
+      "area": "sales",
+      "tagline": "Pipeline stages, scored qualification and reviewed outreach",
+      "description": "Designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review.",
+      "keywords": [
+        "AI sales manager agent",
+        "sales pipeline stages",
+        "lead qualification",
+        "outreach plan",
+        "sales draft review",
+        "pipeline hygiene",
+        "Claude Code skill for sales"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "head-of-seo-agent",
+      "title": "Head of SEO Agent",
+      "repo": "bhaweshtibrewal/head-of-seo-agent",
+      "area": "marketing",
+      "tagline": "Plan search and AI visibility by evidence, then report monthly",
+      "description": "Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check.",
+      "keywords": [
+        "AI SEO strategy agent",
+        "AI search visibility",
+        "generative engine optimization",
+        "answer engine optimization",
+        "crawler policy",
+        "monthly SEO readout",
+        "Claude Code skill for SEO"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "homepage-messaging-strategist-agent",
+      "title": "Homepage Messaging Strategist Agent",
+      "repo": "bhaweshtibrewal/homepage-messaging-strategist-agent",
+      "area": "marketing",
+      "tagline": "Writes the message a homepage carries",
+      "description": "Writes the message a homepage carries: the block order, the first screen, the capability lines and where each lives, the page set by segment, copy briefs per section, a messaging scorecard and an audit of an existing homepage, with a stdlib checker for the homepage plan and its copy.",
+      "keywords": [
+        "AI homepage messaging strategist",
+        "homepage section order",
+        "above the fold message",
+        "message hierarchy",
+        "homepage copy brief",
+        "messaging scorecard",
+        "B2B homepage messaging"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "integrations-engineer-agent",
+      "title": "Integrations Engineer Agent",
+      "repo": "bhaweshtibrewal/integrations-engineer-agent",
+      "area": "engineering",
+      "tagline": "MCP tools, OAuth sign-in and setup guides that are tested",
+      "description": "Builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs for how outside tools and AI clients connect to a product.",
+      "keywords": [
+        "AI integrations engineer for MCP",
+        "MCP server development",
+        "MCP tools",
+        "OAuth for MCP clients",
+        "plugin packaging",
+        "end-to-end integration tests",
+        "Claude Code skill for MCP"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "integrations-lead-agent",
+      "title": "Integrations Lead Agent",
+      "repo": "bhaweshtibrewal/integrations-lead-agent",
+      "area": "engineering",
+      "tagline": "Plan MCP and plugin work and label every claim proven or not",
+      "description": "Maps every way AI clients connect (MCP, OAuth, webhooks, plugins, REST), plans task briefs, reviews integration diffs, runs tool versioning and deprecation, keeps any published tool list in sync and labels every connection claim as proven, documented or untested.",
+      "keywords": [
+        "AI integrations lead",
+        "MCP server planning",
+        "MCP registry listing",
+        "integration code review",
+        "connection guides",
+        "public tool list sync",
+        "Claude Code skill for integrations"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "investor-relations-agent",
+      "title": "Investor Relations Agent",
+      "repo": "bhaweshtibrewal/investor-relations-agent",
+      "area": "finance",
+      "tagline": "Stay investor-ready with real metrics and honest answers",
+      "description": "Keeps an early-stage company ready for investors: a readiness checklist, a metrics pack from real data, a sourced narrative, the monthly update, a data room index, a public-source investor research tracker, honest answers to hard questions and round terms in plain words.",
+      "keywords": [
+        "AI investor relations agent",
+        "investor readiness checklist",
+        "startup metrics",
+        "investor narrative",
+        "hard investor questions",
+        "fundraising prep",
+        "Claude Code skill for founders"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "knowledge-base-engineer-agent",
+      "title": "Knowledge Base Engineer Agent",
+      "repo": "bhaweshtibrewal/knowledge-base-engineer-agent",
+      "area": "engineering",
+      "tagline": "Serves one git knowledge corpus to several AI tools through a read-only MCP server",
+      "description": "Builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use.",
+      "keywords": [
+        "AI knowledge base builder for AI tools",
+        "team knowledge base",
+        "notes per lesson",
+        "topic index",
+        "knowledge retrieval for agents",
+        "pasted source archive",
+        "knowledge base for RAG"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "launch-planner-agent",
+      "title": "Launch Planner Agent",
+      "repo": "bhaweshtibrewal/launch-planner-agent",
+      "area": "marketing",
+      "tagline": "Turn a launch date into a dated four-rung launch plan",
+      "description": "Plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links.",
+      "keywords": [
+        "Launch Planner AI agent",
+        "product launch plan",
+        "launch checklist",
+        "launch directories",
+        "launch planner agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "launch-video-agent",
+      "title": "Launch Video Producer Agent",
+      "repo": "bhaweshtibrewal/launch-video-agent",
+      "area": "marketing",
+      "tagline": "Plan a product launch video: format, beat sheet, shot list and QA",
+      "description": "Plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service).",
+      "keywords": [
+        "launch video planner",
+        "product launch video",
+        "AI agent skill",
+        "Claude Code skill",
+        "beat sheet",
+        "shot list",
+        "product demo video",
+        "promo video",
+        "Remotion"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "lifecycle-messaging-manager-agent",
+      "title": "Lifecycle Messaging Manager Agent",
+      "repo": "bhaweshtibrewal/lifecycle-messaging-manager-agent",
+      "area": "marketing",
+      "tagline": "Writes the status-led and re-engagement messages that move a person from drop-off to done",
+      "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back.",
+      "keywords": [
+        "AI lifecycle messaging writer",
+        "drip campaign",
+        "in-funnel recovery messages",
+        "status-led messaging",
+        "stage cadence",
+        "existing customer messages",
+        "graceful opt-out"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "localization-engineer-agent",
+      "title": "Localization Engineer Agent",
+      "repo": "bhaweshtibrewal/localization-engineer-agent",
+      "area": "engineering",
+      "tagline": "Translates a site or app's strings with a language model and proves every answer landed on the right key",
+      "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key.",
+      "keywords": [
+        "AI localization engineer for app and site translation",
+        "i18n setup",
+        "translation workflow",
+        "locale files",
+        "right to left layout",
+        "local language variants",
+        "string extraction"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "market-research-analyst-agent",
+      "title": "Market Research Analyst Agent",
+      "repo": "bhaweshtibrewal/market-research-analyst-agent",
+      "area": "product",
+      "tagline": "Quoted, dated and strength-labelled facts for every brief",
+      "description": "Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register.",
+      "keywords": [
+        "AI market research agent",
+        "fact-checking",
+        "deep research audit",
+        "sourced research brief",
+        "market analysis",
+        "dated sources",
+        "Claude Code skill for research"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "marketing-measurement-engineer-agent",
+      "title": "Marketing Measurement Engineer Agent",
+      "repo": "bhaweshtibrewal/marketing-measurement-engineer-agent",
+      "area": "marketing",
+      "tagline": "Sets up and checks campaign measurement so every lead can be traced to its source",
+      "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset.",
+      "keywords": [
+        "AI marketing measurement engineer",
+        "conversion tracking plan",
+        "UTM rules",
+        "event tracking audit",
+        "attribution setup",
+        "analytics tag check",
+        "server-side tracking"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "open-source-program-manager-agent",
+      "title": "Open Source Program Manager Agent",
+      "repo": "bhaweshtibrewal/open-source-program-manager-agent",
+      "area": "engineering",
+      "tagline": "Takes internal skills, tools and code to public repos safely",
+      "description": "Takes internal skills, tools and code to public repos safely: proves what is yours versus third-party, flags non-commercial and no-licence material, rewrites fresh instead of sanitizing, runs a leak grep, a secret scan and one independent review, then ships each repo with licence, notice, citation, llms.txt, topics and catalogue entry.",
+      "keywords": [
+        "AI open source program manager",
+        "open source release checklist",
+        "repo launch",
+        "licence and NOTICE files",
+        "contributor guide",
+        "secret scan before release",
+        "open source governance"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "operations-manager-agent",
+      "title": "Operations Manager Agent",
+      "repo": "bhaweshtibrewal/operations-manager-agent",
+      "area": "operations",
+      "tagline": "Morning health checks, a true accounts map and safe cleanups",
+      "description": "Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up.",
+      "keywords": [
+        "AI operations manager",
+        "morning health check",
+        "accounts inventory",
+        "subscription renewals",
+        "vendor intake",
+        "SaaS management",
+        "Claude Code skill for operations"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "outbound-automation-engineer-agent",
+      "title": "Outbound Automation Engineer Agent",
+      "repo": "bhaweshtibrewal/outbound-automation-engineer-agent",
+      "area": "sales",
+      "tagline": "Designs and runs a safe cold outbound engine",
+      "description": "Designs and runs a safe cold outbound engine: test mode by default, per-sender and per-domain caps, local send windows, a suppression list and a stop on any reply. It never sends by itself.",
+      "keywords": [
+        "AI cold email automation engineer",
+        "AI outbound email automation engineer",
+        "cold email send engine",
+        "send caps and windows",
+        "test mode outreach",
+        "reply handling",
+        "outbound sequence",
+        "deliverability guard"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "paid-media-manager-agent",
+      "title": "Paid Media Manager Agent",
+      "repo": "bhaweshtibrewal/paid-media-manager-agent",
+      "area": "marketing",
+      "tagline": "Plans and audits search, display and social ad accounts, triages disapproved ads and hands ready-to-upload files to the people who run the account",
+      "description": "Plans and audits search, display and social ad accounts, builds the creative test grid, judges creatives on qualified leads joined to sales outcome, triages disapproved ads and hands ready-to-upload files to the people who run the account.",
+      "keywords": [
+        "AI paid ads manager",
+        "paid media plan",
+        "ad campaign structure",
+        "ad budget pacing",
+        "ad creative tests",
+        "lead quality by campaign",
+        "search and social ads"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "partnerships-manager-agent",
+      "title": "Partnerships Manager Agent",
+      "repo": "bhaweshtibrewal/partnerships-manager-agent",
+      "area": "sales",
+      "tagline": "List a product in marketplaces and registries with true text",
+      "description": "Keeps marketplace, directory and registry listings true today with rule checks and timestamped proof. Runs partner programmes scored for fit with one-page briefs and a joint launch checklist.",
+      "keywords": [
+        "AI marketplace listing agent",
+        "app marketplace listing",
+        "directory submissions",
+        "MCP registry submission",
+        "integration partnerships",
+        "listing proof",
+        "Claude Code skill for partnerships"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "platform-engineering-lead-agent",
+      "title": "Platform Engineering Lead Agent",
+      "repo": "bhaweshtibrewal/platform-engineering-lead-agent",
+      "area": "engineering",
+      "tagline": "Break platform work into briefs and review every diff",
+      "description": "Breaks a plan line into small task briefs for the backend, database and job engineers, reviews their diffs against a strict checklist, gates every schema change behind a proof and a rollback and keeps platform performance measured.",
+      "keywords": [
+        "AI platform engineering lead",
+        "backend task briefs",
+        "code review checklist",
+        "database migration review",
+        "schema change rollback",
+        "API performance",
+        "Claude Code skill for backend teams"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "positioning-strategist-agent",
+      "title": "Positioning Strategist Agent",
+      "repo": "bhaweshtibrewal/positioning-strategist-agent",
+      "area": "marketing",
+      "tagline": "Decides where a product stands before anyone writes a page",
+      "description": "Decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters, a graded proof ledger, one promise in the buyer's own unit, a Proof Card, a Reader Path and a pass or fail scorecard.",
+      "keywords": [
+        "AI positioning strategist for B2B products",
+        "product positioning",
+        "proof card",
+        "category choice",
+        "competitive alternatives",
+        "awareness levels",
+        "positioning narrative"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "presentation-designer-agent",
+      "title": "Presentation Designer Agent",
+      "repo": "bhaweshtibrewal/presentation-designer-agent",
+      "area": "design",
+      "tagline": "Builds slide decks from code on a brand kit and checks the rendered file",
+      "description": "Builds slide decks from code on a brand kit and checks the rendered file. Text sits left and pictures right, live shared decks are guarded by a fresh read and a fingerprint before each edit and slides are named by title.",
+      "keywords": [
+        "AI presentation designer",
+        "slide deck design",
+        "pitch deck layout",
+        "branded slides",
+        "deck from an outline",
+        "speaker notes",
+        "presentation review"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "pricing-analyst-agent",
+      "title": "Pricing Analyst Agent",
+      "repo": "bhaweshtibrewal/pricing-analyst-agent",
+      "area": "sales",
+      "tagline": "Pricing options with a cost floor, scenarios and one pick",
+      "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
+      "keywords": [
+        "AI pricing strategy agent",
+        "SaaS pricing",
+        "pricing options",
+        "cost floor",
+        "pricing scenarios",
+        "market price range",
+        "Claude Code skill for pricing"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "product-analyst-agent",
+      "title": "Product Analyst Agent",
+      "repo": "bhaweshtibrewal/product-analyst-agent",
+      "area": "product",
+      "tagline": "Metrics a query can count and an event map true to code",
+      "description": "Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers.",
+      "keywords": [
+        "AI product analytics agent",
+        "metric definitions",
+        "event tracking plan",
+        "measurement plan",
+        "privacy-safe analytics",
+        "event map",
+        "Claude Code skill for analytics"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "product-designer-agent",
+      "title": "Product Designer Agent",
+      "repo": "bhaweshtibrewal/product-designer-agent",
+      "area": "design",
+      "tagline": "Every state of every screen as comparable options",
+      "description": "Turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from.",
+      "keywords": [
+        "AI product designer",
+        "UI states",
+        "screen design options",
+        "design handoff",
+        "UX design",
+        "empty and error states",
+        "Claude Code skill for product design"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "product-marketing-manager-agent",
+      "title": "Product Marketing Manager Agent",
+      "repo": "bhaweshtibrewal/product-marketing-manager-agent",
+      "area": "marketing",
+      "tagline": "Positioning, claims tied to proof and release briefs",
+      "description": "Owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement.",
+      "keywords": [
+        "AI product marketing agent",
+        "product positioning",
+        "messaging framework",
+        "release brief",
+        "sales objection handling",
+        "claims register",
+        "Claude Code skill for product marketing"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "qa-engineer-agent",
+      "title": "QA Engineer Agent",
+      "repo": "bhaweshtibrewal/qa-engineer-agent",
+      "area": "engineering",
+      "tagline": "Run a proof plan step by step with evidence anyone can check",
+      "description": "Runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as it was found.",
+      "keywords": [
+        "AI QA testing agent",
+        "regression tests",
+        "headless browser screenshots",
+        "test evidence",
+        "end-to-end testing",
+        "test plan run",
+        "Claude Code skill for testing"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "qa-lead-agent",
+      "title": "QA Lead Agent",
+      "repo": "bhaweshtibrewal/qa-lead-agent",
+      "area": "engineering",
+      "tagline": "Turn features into proof plans and judge when work is verified",
+      "description": "Turns each feature's acceptance criteria into a proof plan, sizes proof by risk (money, sign-in, data loss, public pages), judges evidence clause by clause as VERIFIED, PARTIAL or FAILED, ranks bugs as Blocker, Major or Minor, designs release gates you can trust (prove each gate red once, check the deployed product) and keeps a flaky-test register.",
+      "keywords": [
+        "AI QA lead",
+        "test plan",
+        "release test gate",
+        "flaky tests",
+        "verification evidence",
+        "quality assurance",
+        "Claude Code skill for QA"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "research-coordinator-agent",
+      "title": "Research Coordinator Agent",
+      "repo": "bhaweshtibrewal/research-coordinator-agent",
+      "area": "product",
+      "tagline": "Parallel narrow research briefs with every link checked",
+      "description": "Splits a research question into narrow reader briefs run in parallel, caps each answer, checks every cited link and builds a claim ledger so only verified findings are merged.",
+      "keywords": [
+        "Research Coordinator AI agent",
+        "parallel research agents",
+        "research fan-out",
+        "verified citations",
+        "research coordinator agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "revenue-operations-analyst-agent",
+      "title": "Revenue Operations Analyst Agent",
+      "repo": "bhaweshtibrewal/revenue-operations-analyst-agent",
+      "area": "sales",
+      "tagline": "Keeps every inbound lead routed once, owned by one person and traceable to its source",
+      "description": "Keeps every inbound lead routed once, owned by one person, stamped with its audience and stage at entry and traceable to its source.",
+      "keywords": [
+        "AI revenue operations analyst",
+        "CRM hygiene",
+        "lead routing rules",
+        "duplicate records",
+        "pipeline reporting",
+        "lead stage stamps",
+        "RevOps audit"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "sales-development-representative-agent",
+      "title": "Sales Development Representative Agent",
+      "repo": "bhaweshtibrewal/sales-development-representative-agent",
+      "area": "sales",
+      "tagline": "Researched, scored prospects and short first messages to send",
+      "description": "Researches target companies from public sources within a fixed budget, scores them against your ideal customer, turns warm signals into account rows and drafts short first messages and follow-ups for a person to send.",
+      "keywords": [
+        "AI SDR agent",
+        "account research",
+        "lead scoring",
+        "cold outreach drafts",
+        "prospect research",
+        "personalised first message",
+        "Claude Code skill for sales"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "sales-enablement-manager-agent",
+      "title": "Sales Enablement Manager Agent",
+      "repo": "bhaweshtibrewal/sales-enablement-manager-agent",
+      "area": "sales",
+      "tagline": "Turns what sales reps actually face into talk tracks, reply templates and leave-behinds",
+      "description": "Turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings.",
+      "keywords": [
+        "AI sales enablement manager",
+        "sales playbook",
+        "battlecards",
+        "objection handling",
+        "sales training",
+        "talk tracks",
+        "rep onboarding"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "sales-engineer-agent",
+      "title": "Sales Engineer Agent",
+      "repo": "bhaweshtibrewal/sales-engineer-agent",
+      "area": "sales",
+      "tagline": "Demos, technical discovery and a sourced security answer bank",
+      "description": "Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires.",
+      "keywords": [
+        "AI sales engineer",
+        "demo planning",
+        "technical discovery",
+        "security questionnaire answers",
+        "integration proof",
+        "day-one setup",
+        "Claude Code skill for presales"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "secrets-security-engineer-agent",
+      "title": "Secrets Security Engineer Agent",
+      "repo": "bhaweshtibrewal/secrets-security-engineer-agent",
+      "area": "security",
+      "tagline": "Keep secret values out of chats, logs, files and commits",
+      "description": "Keeps secret values and raw personal data out of chats, logs, files and commits.",
+      "keywords": [
+        "Secrets Security Engineer AI agent",
+        "secrets hygiene",
+        "secret scanning",
+        "credential leak prevention",
+        "secrets security engineer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "security-architect-agent",
+      "title": "Security Architect Agent",
+      "repo": "bhaweshtibrewal/security-architect-agent",
+      "area": "security",
+      "tagline": "Review a web app design against a secure-by-design checklist",
+      "description": "Threat-models a web app design (data flow, trust boundaries, STRIDE, abuse cases, testable requirements) and reviews a design or diff against a ten-point secure-by-design checklist and a five-layer defence model, then reports holes with severity and the fix.",
+      "keywords": [
+        "Security Architect AI agent",
+        "secure by design review",
+        "application security",
+        "threat model",
+        "security architect agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "security-engineer-agent",
+      "title": "Security Engineer Agent",
+      "repo": "bhaweshtibrewal/security-engineer-agent",
+      "area": "security",
+      "tagline": "Probe tests that fail before a fix and pass after it",
+      "description": "Reads a diff line by line for who can reach what, writes probe tests that fail before a fix and pass after, checks database grants and row security on a throwaway Postgres, works dependency alerts with scoped upgrades, runs read-only exposure and header checks and scans for secret-shaped strings with masked output.",
+      "keywords": [
+        "AI security engineer",
+        "security regression tests",
+        "secret scanning",
+        "vulnerability reachability",
+        "database grants audit",
+        "security fix verification",
+        "Claude Code skill for security"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "security-lead-agent",
+      "title": "Security Lead Agent",
+      "repo": "bhaweshtibrewal/security-lead-agent",
+      "area": "security",
+      "tagline": "Security reviews with fixed severities and a safe-to-merge verdict",
+      "description": "Plans and judges security reviews of code changes that touch auth, access control, database grants, webhooks, uploads, payments, headers or dependencies. It returns a severity-rated verdict with a clear safe-to-merge line.",
+      "keywords": [
+        "AI security review agent",
+        "security code review",
+        "severity rating",
+        "dependency audit",
+        "secrets policy",
+        "firewall rules",
+        "Claude Code skill for security"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "seo-implementation-engineer-agent",
+      "title": "SEO Implementation Engineer Agent",
+      "repo": "bhaweshtibrewal/seo-implementation-engineer-agent",
+      "area": "marketing",
+      "tagline": "Ship robots.txt, sitemap, llms.txt and JSON-LD from one config",
+      "description": "Makes a website readable by search engines and AI answer engines, then proves it.",
+      "keywords": [
+        "SEO Implementation Engineer AI agent",
+        "technical SEO automation",
+        "llms.txt generator",
+        "JSON-LD schema markup",
+        "seo implementation engineer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "seo-specialist-agent",
+      "title": "SEO Specialist Agent",
+      "repo": "bhaweshtibrewal/seo-specialist-agent",
+      "area": "marketing",
+      "tagline": "Weekly technical SEO checks and a monthly AI-answer run",
+      "description": "Runs the repeatable checks behind search and AI visibility: a weekly technical check (robots.txt, sitemap, llms.txt, canonicals, metadata, structured data, internal links), a monthly AI-answer run on the crew's shared schema, Search Console and Bing reads, per-publish checks and small metadata fixes, with standard-library scripts.",
+      "keywords": [
+        "AI SEO agent for technical audits",
+        "technical SEO audit",
+        "AI answer tracking",
+        "llms.txt check",
+        "structured data check",
+        "sitemap and robots.txt check",
+        "Claude Code skill for SEO"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "site-reliability-engineer-agent",
+      "title": "Site Reliability Engineer Agent",
+      "repo": "bhaweshtibrewal/site-reliability-engineer-agent",
+      "area": "engineering",
+      "tagline": "Read-only health checks and deploy watches with evidence",
+      "description": "Runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs with error budgets and burn-rate alerts, drafts change cards with every command dry-run first, keeps runbooks current and runs restore rehearsals.",
+      "keywords": [
+        "AI SRE agent",
+        "health checks",
+        "deploy watch",
+        "runbooks",
+        "uptime checks",
+        "read-only production checks",
+        "Claude Code skill for SRE"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "site-reliability-lead-agent",
+      "title": "Site Reliability Lead Agent",
+      "repo": "bhaweshtibrewal/site-reliability-lead-agent",
+      "area": "engineering",
+      "tagline": "Keep production up with change cards, tested backups and clocks",
+      "description": "Keeps production up and recoverable: plans the daily health check and the deploy watch, writes production changes as change cards with before, proof and rollback, runs backups and restore tests, leads incident response on fixed clocks with a timed record, sequences launch days and region moves and watches free-tier capacity.",
+      "keywords": [
+        "AI SRE lead",
+        "incident management",
+        "change management",
+        "backup testing",
+        "deploy monitoring",
+        "incident response",
+        "Claude Code skill for SRE"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "social-content-creator-agent",
+      "title": "Social Content Creator Agent",
+      "repo": "bhaweshtibrewal/social-content-creator-agent",
+      "area": "marketing",
+      "tagline": "Platform-ready posts, threads and captions from a brief",
+      "description": "Turns a sourced brief into publish-ready posts: five hooks then the best one, a main post, then a rewrite per platform (LinkedIn posts, carousels and first comments, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions, Reddit fact sheets) with alt text, counted characters, a punctuation check and a self-check.",
+      "keywords": [
+        "AI social media post writer",
+        "LinkedIn post writer",
+        "X thread writer",
+        "Instagram caption writer",
+        "social media hooks",
+        "sourced social posts",
+        "Claude Code skill for content"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "social-media-manager-agent",
+      "title": "Social Media Manager Agent",
+      "repo": "bhaweshtibrewal/social-media-manager-agent",
+      "area": "marketing",
+      "tagline": "Plan channels, brief posts, review drafts and read results",
+      "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
+      "keywords": [
+        "AI social media manager",
+        "social media planning",
+        "social content calendar",
+        "post briefs",
+        "social media reporting",
+        "reply drafts",
+        "Claude Code skill for social media"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "spreadsheet-automation-engineer-agent",
+      "title": "Spreadsheet Automation Engineer Agent",
+      "repo": "bhaweshtibrewal/spreadsheet-automation-engineer-agent",
+      "area": "operations",
+      "tagline": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet",
+      "description": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet.",
+      "keywords": [
+        "AI spreadsheet automation engineer",
+        "Google Sheets automation",
+        "Excel formulas",
+        "spreadsheet imports",
+        "live formulas",
+        "Apps Script",
+        "spreadsheet data checks"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "talent-operations-agent",
+      "title": "Talent Operations Agent",
+      "repo": "bhaweshtibrewal/talent-operations-agent",
+      "area": "people",
+      "tagline": "Turn agreed role changes into validated agent files",
+      "description": "Writes and edits agent role files and playbooks from an agreed brief, keeps the roster in step, validates every change with a dry run and prints a Mermaid org chart from the roster.",
+      "keywords": [
+        "AI agent role builder",
+        "subagent files",
+        "agent playbooks",
+        "agent roster",
+        "subagent creation",
+        "role validation",
+        "Claude Code skill for agent teams"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "task-brief-writer-agent",
+      "title": "Task Brief Writer Agent",
+      "repo": "bhaweshtibrewal/task-brief-writer-agent",
+      "area": "operations",
+      "tagline": "Short checkable briefs for coding sub-agents",
+      "description": "Writes short briefs for coding sub-agents with a goal, read paths, write paths, a checkable finish line and save points, then lints them against a size cap.",
+      "keywords": [
+        "Task Brief Writer AI agent",
+        "subagent task brief",
+        "prompt brief template",
+        "task card",
+        "task brief writer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "technical-writer-agent",
+      "title": "Technical Writer Agent",
+      "repo": "bhaweshtibrewal/technical-writer-agent",
+      "area": "engineering",
+      "tagline": "Product docs written from the code and kept free of drift",
+      "description": "Writes and maintains product docs from the code and tests: concepts, quickstarts, how-to pages, API references, integration guides and release notes with migration steps.",
+      "keywords": [
+        "AI technical writer for docs",
+        "documentation from code",
+        "docs drift detection",
+        "API documentation",
+        "docs audit",
+        "developer docs",
+        "Claude Code skill for documentation"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "token-optimization-lead-agent",
+      "title": "Token Optimization Lead Agent",
+      "repo": "bhaweshtibrewal/token-optimization-lead-agent",
+      "area": "operations",
+      "tagline": "Cut agent token spend without dropping a review or a test",
+      "description": "Owns the rules that let agents do the same work on far fewer tokens without dropping a review or test: checkpoint and hard-stop thresholds, a model routing table, brief and card rules and the team's own budget.",
+      "keywords": [
+        "AI token cost optimization agent",
+        "LLM cost reduction",
+        "token budget",
+        "model routing",
+        "agent spend limits",
+        "Claude Code cost",
+        "Claude Code skill for token usage"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "token-usage-analyst-agent",
+      "title": "Token Usage Analyst Agent",
+      "repo": "bhaweshtibrewal/token-usage-analyst-agent",
+      "area": "operations",
+      "tagline": "A read-only token meter and weekly counts by role and task",
+      "description": "Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.",
+      "keywords": [
+        "AI token usage tracker",
+        "Claude Code token usage",
+        "token meter",
+        "LLM usage report",
+        "agent cost tracking",
+        "token analytics",
+        "Claude Code skill for token usage"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "training-onboarding-designer-agent",
+      "title": "Training Onboarding Designer Agent",
+      "repo": "bhaweshtibrewal/training-onboarding-designer-agent",
+      "area": "people",
+      "tagline": "Builds onboarding and training for new joiners, interns and partner staff",
+      "description": "Builds onboarding and training for new joiners, interns and partner staff: a day-one guide, a 30-60-90 plan with clear delegation lines, a give-and-withhold list for context packs and partner training run on a countdown from the session day.",
+      "keywords": [
+        "AI onboarding and training planner",
+        "AI training and onboarding designer",
+        "onboarding plan",
+        "training module",
+        "learning objectives",
+        "quiz and checks",
+        "new hire onboarding",
+        "course outline"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "ui-engineer-agent",
+      "title": "UI Engineer Agent",
+      "repo": "bhaweshtibrewal/ui-engineer-agent",
+      "area": "engineering",
+      "tagline": "Own the design system layer: tokens, primitives and guards",
+      "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
+      "keywords": [
+        "AI design system engineer",
+        "design tokens",
+        "UI components",
+        "theme switch",
+        "dark mode",
+        "icon system",
+        "Claude Code skill for design systems"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "usage-metering-engineer-agent",
+      "title": "Usage Metering Engineer Agent",
+      "repo": "bhaweshtibrewal/usage-metering-engineer-agent",
+      "area": "operations",
+      "tagline": "Calls, peak context and tokens per run, day and task tag",
+      "description": "Reads agent session logs and reports calls, peak context and the four token types per run, per day and per task tag, with optional estimated cost. Read-only; never prints message text.",
+      "keywords": [
+        "Usage Metering Engineer AI agent",
+        "token usage metering",
+        "context window usage",
+        "agent session logs",
+        "usage metering engineer agent skill",
+        "Claude Code skill",
+        "AI crew member",
+        "open-source AI agent"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "ux-writer-agent",
+      "title": "UX Writer Agent",
+      "repo": "bhaweshtibrewal/ux-writer-agent",
+      "area": "design",
+      "tagline": "Every sentence inside a product, checked against the code",
+      "description": "Writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read.",
+      "keywords": [
+        "AI UX writing agent",
+        "microcopy",
+        "UI copy",
+        "error messages",
+        "product terminology",
+        "content design",
+        "Claude Code skill for UX writing"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "vp-go-to-market-agent",
+      "title": "VP Go-to-Market Agent",
+      "repo": "bhaweshtibrewal/vp-go-to-market-agent",
+      "area": "sales",
+      "tagline": "Route-to-market plan, launch sequence and GTM reviews",
+      "description": "Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list.",
+      "keywords": [
+        "AI go-to-market agent",
+        "go-to-market plan",
+        "launch plan",
+        "GTM metrics",
+        "launch listings",
+        "GTM review",
+        "Claude Code skill for go-to-market"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "website-frontend-engineer-agent",
+      "title": "Website Frontend Engineer Agent",
+      "repo": "bhaweshtibrewal/website-frontend-engineer-agent",
+      "area": "engineering",
+      "tagline": "Marketing pages from a kit, then a whole-site finish audit",
+      "description": "Builds and audits marketing site pages: sections from a component kit, light and dark tones, accessible motion and charts, share images, search metadata and a whole-site finish audit for contrast, overflow and console errors.",
+      "keywords": [
+        "AI website builder agent",
+        "landing page builder",
+        "marketing website",
+        "SEO metadata",
+        "accessible animation",
+        "whole-site audit",
+        "Claude Code skill for websites"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "website-migration-specialist-agent",
+      "title": "Website Migration Specialist Agent",
+      "repo": "bhaweshtibrewal/website-migration-specialist-agent",
+      "area": "engineering",
+      "tagline": "Moves a site to a new platform or host without losing pages, redirects or rankings",
+      "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings.",
+      "keywords": [
+        "AI website migration specialist",
+        "site migration plan",
+        "redirect map",
+        "SEO-safe migration",
+        "URL inventory",
+        "platform move checklist",
+        "post-migration checks"
+      ],
+      "type": "crew"
+    },
+    {
+      "name": "website-strategist-agent",
+      "title": "Website Strategist Agent",
+      "repo": "bhaweshtibrewal/website-strategist-agent",
+      "area": "marketing",
+      "tagline": "Plans a website before anyone designs it",
+      "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped.",
+      "keywords": [
+        "AI website strategist",
+        "website structure plan",
+        "competitor website research",
+        "homepage structure",
+        "comparison pages",
+        "site map planning",
+        "website build spec"
+      ],
+      "type": "crew"
+    }
+  ]
+}

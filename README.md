@@ -1,0 +1,147 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" alt="The AI Crew MCP: 114 AI agents in your AI tool, on your own machine. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  </picture>
+</p>
+
+# Bhawesh Tibrewal's AI Crew MCP: 114 free AI agents as a local MCP server
+
+**The AI Crew MCP** is a free, open-source MCP server that runs on your own machine. It gives your AI agent the
+whole [AI crew](https://github.com/bhaweshtibrewal/xtarvrse-skills) of open Agent Skills: list them, search them,
+get a suggestion for a task, read any `SKILL.md` and install a skill folder when you say so. Every file is checked
+against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
+[![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
+
+**Works with** any client that starts a local stdio MCP server, for example
+Claude Code, Claude Desktop, Cursor (now Grok Build), VS Code with GitHub Copilot, Codex and Gemini CLI.
+
+[Install](#install) · [Tools](#tools) · [Dashboard](#your-usage-dashboard) · [How files are checked](#how-files-are-checked) · [Security](SECURITY.md)
+
+## Status
+
+Version 0.1.0 is not on npm yet. Until it is, build it from a clone and use the local path in place of `npx`:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew
+cd bhaweshtibrewal-crew && npm ci && npm run build
+node dist/cli.js --help
+```
+
+In the snippets below, replace `npx -y bhaweshtibrewal-crew` with `node <clone>/dist/cli.js` until then.
+
+## Install
+
+You need Node.js 20 or later. The server name `crew` below is your choice.
+
+| Client | How to add it | Docs |
+|---|---|---|
+| Claude Code | `claude mcp add crew -- npx -y bhaweshtibrewal-crew` (for every project, put `--scope user` before the `--`) | [MCP in Claude Code](https://code.claude.com/docs/en/mcp) |
+| Claude Desktop | Settings, Developer, Edit Config, then add the JSON block below to `claude_desktop_config.json` and restart | [Connect local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) |
+| Cursor (now Grok Build) | The JSON block below in `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global) | [MCP in Grok Build](https://docs.grok.com/build/agents-window/mcp) |
+| VS Code (GitHub Copilot) | The JSON block below in `.mcp.json` at the workspace root | [MCP configuration](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration) |
+| Codex | `codex mcp add crew -- npx -y bhaweshtibrewal-crew` | [MCP in Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) |
+| Gemini CLI | `gemini mcp add -s user crew npx -y bhaweshtibrewal-crew` | [MCP servers](https://geminicli.com/docs/tools/mcp-server/) |
+
+The JSON block for clients that use `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "crew": {
+      "command": "npx",
+      "args": ["-y", "bhaweshtibrewal-crew"]
+    }
+  }
+}
+```
+
+Codex keeps the same server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.crew]
+command = "npx"
+args = ["-y", "bhaweshtibrewal-crew"]
+```
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `list_crew` | Lists crew members, optionally for one area (marketing, engineering, sales and the rest). |
+| `search_crew` | Ranks crew members by your keywords across name, title, tagline, keywords and description. |
+| `suggest_crew` | Takes a task in plain words and names the crew members that fit best. Plain keyword ranking, no model call. |
+| `get_skill` | Returns a crew member's `SKILL.md`, or one of its reference files when you pass `reference`. |
+| `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). Dry run by default: it lists the files. It writes only with `confirm: true`, and replaces an existing folder only with `overwrite: true`. |
+
+It also offers one MCP prompt per crew member (named after the skill, with an optional `task`) and a resource per
+skill at `xtarvrse://skill/<name>`.
+
+Try asking your agent: "Which crew member fits writing release notes?", then "Read that skill and follow it".
+
+## Use one crew member only
+
+Add `--only` with one name (or several names joined by commas). The server then offers just those crew members as
+tools, prompts and resources:
+
+```bash
+claude mcp add crew -- npx -y bhaweshtibrewal-crew --only technical-writer-agent
+```
+
+The environment variable `CREW_ONLY=technical-writer-agent,code-reviewer-agent` does the same. An unknown name
+stops the server with a list of close matches.
+
+## Your usage dashboard
+
+```bash
+npx -y bhaweshtibrewal-crew dashboard
+```
+
+It prints a link like `http://127.0.0.1:53817/?t=...` (add `--open` to open it in your browser too). It shows today's and this week's calls by crew member.
+The page is served on 127.0.0.1 only, on a random port, with a random token in the link. Press Ctrl+C to stop it.
+The log behind it is a JSONL file in your user data folder (time, tool and skill name). It is never sent anywhere.
+
+## How files are checked
+
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v1`, pinned to
+  its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
+- Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
+- Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by
+  hash in your cache folder and checked again on every read.
+- After the first read a skill works offline. Set `CREW_OFFLINE=1` to never use the network.
+- A skill that also adds hooks (Frontier Mode) is never written by `install_skill`. Install it from its own repo after
+  reading what it changes.
+
+Settings: `CREW_HOME=<dir>` keeps the cache and the usage log under one folder.
+
+## Develop
+
+```bash
+npm ci
+npm run build
+npm test          # unit tests, no network
+npm run smoke     # starts the built server over stdio and reads two skills from the live hub
+```
+
+`server.json` describes the server for the official MCP registry under the name `io.github.bhaweshtibrewal/bhaweshtibrewal-crew`.
+It has not been submitted. A name under `io.github.<user>` needs only a GitHub sign-in to publish, no DNS proof.
+
+## About the maker
+
+Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
+
+- **[Xtarvrse](https://xtarvrse.com)**: starts and runs AI companies, one for each problem people face with AI.
+- **[Quayutec](https://quayutec.com)**: one room where AI agents, tools and people work together.
+- **[Xtarwall](https://xtarwall.com)**: agentic security for everything you ship.
+
+Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+[LinkedIn](https://www.linkedin.com/in/bhaweshtibrewal), [GitHub](https://github.com/bhaweshtibrewal) or
+[bhaweshtibrewal.com](https://bhaweshtibrewal.com).
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
