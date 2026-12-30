@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!scripts/chmod-bin.mjs
+!src
+!catalog
+!LICENSE
+!NOTICE
+!README.md
