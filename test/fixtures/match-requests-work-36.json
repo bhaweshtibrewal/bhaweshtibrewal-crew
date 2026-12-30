@@ -1,0 +1,43 @@
+{
+  "note": "Everyday work requests from an invented tea company: events, invitations, WhatsApp, SMS, dealers, brochures, follow-ups and monthly reports. Written and committed on 30 Dec 2026 before any description or the scorer was changed for them. expect: the one or two members that should win. none: requests not in English. The search reads English only, so the right answer is no pick plus the advice to ask in English.",
+  "requests": [
+    { "area": "events", "ask": "write a WhatsApp invitation and a reminder for the dealers coming to our Jaipur event, in a mix of Hindi and English", "expect": ["event-marketing-manager-agent"] },
+    { "area": "events", "ask": "plan the marketing for our next city meet-up, from the invitation and the RSVP reminders to the follow-up", "expect": ["event-marketing-manager-agent"] },
+    { "area": "messages", "ask": "draft messages for customers who signed up but dropped off before their first order", "expect": ["lifecycle-messaging-manager-agent"] },
+    { "area": "campaigns", "ask": "plan a campaign to reach the directors at 100 target companies", "expect": ["demand-generation-manager-agent"] },
+    { "area": "sales", "ask": "write the first cold email to the purchasing head of a hotel chain", "expect": ["sales-development-representative-agent"] },
+    { "area": "checks", "ask": "check our brochure and website for claims and product names that do not agree", "expect": ["content-consistency-manager-agent"] },
+    { "area": "checks", "ask": "fact check every claim in the buyer's guide against the lab report we were given", "expect": ["fact-checker-agent"] },
+    { "area": "measurement", "ask": "track who registers for the event and which leads buy, with UTM links", "expect": ["marketing-measurement-engineer-agent"] },
+    { "area": "ads", "ask": "review our Google Ads and Meta Ads for wasted spend", "expect": ["paid-media-manager-agent"] },
+    { "area": "events", "ask": "turn the conference footage into a 45 second highlight video", "expect": ["event-highlight-editor-agent"] },
+    { "area": "sales", "ask": "go through our CRM pipeline stages and the deals we lost", "expect": ["revenue-operations-analyst-agent"] },
+    { "area": "spreadsheets", "ask": "take the ID codes out of the company names in my Excel file", "expect": ["spreadsheet-automation-engineer-agent"] },
+    { "area": "stories", "ask": "write a customer case study from an interview recording", "expect": ["customer-story-writer-agent"] },
+    { "area": "dealers", "ask": "find 50 shops in Gujarat that could stock our tea and write the first message to them", "expect": ["sales-development-representative-agent"] },
+    { "area": "messages", "ask": "write an SMS to customers whose payment failed", "expect": ["lifecycle-messaging-manager-agent"] },
+    { "area": "brochures", "ask": "design a two-page brochure for our new range", "expect": ["brand-designer-agent", "product-marketing-manager-agent"] },
+    { "area": "events", "ask": "write a WhatsApp follow-up to the people who came to our stall at the trade fair", "expect": ["event-marketing-manager-agent", "sales-development-representative-agent"] },
+    { "area": "reports", "ask": "make the monthly sales report from these Excel sheets", "expect": ["data-analyst-agent", "spreadsheet-automation-engineer-agent"] },
+    { "area": "reports", "ask": "monthly report on how much we spent on ads and how many leads came in", "expect": ["paid-media-manager-agent", "marketing-measurement-engineer-agent"] },
+    { "area": "messages", "ask": "are we allowed to send SMS offers to old customers", "expect": ["compliance-manager-agent", "head-of-legal-agent"] },
+    { "area": "messages", "ask": "some people replied STOP to our SMS, make sure they never get another one", "expect": ["demand-generation-manager-agent", "lifecycle-messaging-manager-agent"] },
+    { "area": "languages", "ask": "translate our WhatsApp messages into Hindi and Tamil so they sound natural", "expect": ["localization-engineer-agent"] },
+    { "area": "dealers", "ask": "start a WhatsApp group for our best dealers and keep it alive", "expect": ["community-manager-agent"] },
+    { "area": "dealers", "ask": "a dealer has stopped ordering, what do I say to win him back", "expect": ["customer-success-manager-agent"] },
+    { "area": "events", "ask": "banners and a standee for our stall, ready for the printer", "expect": ["event-marketing-manager-agent", "brand-designer-agent"] },
+    { "area": "dealers", "ask": "new dealers do not know how to place an order, make a short training for them", "expect": ["training-onboarding-designer-agent"] },
+    { "area": "support", "ask": "answer the ten questions customers ask us on WhatsApp every day", "expect": ["customer-support-agent", "knowledge-base-engineer-agent"] },
+    { "area": "dealers", "ask": "draft the agreement for a new distributor", "expect": ["contracts-manager-agent", "head-of-legal-agent"] },
+    { "area": "dealers", "ask": "what margin should dealers get on the new pack", "expect": ["pricing-analyst-agent"] },
+    { "area": "dealers", "ask": "make the slides for our annual dealer meeting", "expect": ["presentation-designer-agent"] },
+    { "area": "social", "ask": "post about yesterday's event on LinkedIn and Instagram", "expect": ["social-content-creator-agent", "social-media-manager-agent"] },
+    { "area": "campaigns", "ask": "which customers should get the festival offer and who should be left out", "expect": ["demand-generation-manager-agent"] },
+    { "area": "follow-ups", "ask": "remind me who I promised to call back after the trade fair", "expect": ["executive-assistant-agent"] }
+  ],
+  "none": [
+    "kal ke event ki yaad dealers ko dilani hai",
+    "जयपुर के विक्रेताओं के लिए कार्यक्रम का निमंत्रण लिखें",
+    "sample milne ke baad order ke liye WhatsApp par follow-up likho"
+  ]
+}
