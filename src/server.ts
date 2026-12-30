@@ -11,7 +11,7 @@ import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.8";
+export const VERSION = "0.3.9";
 /** How long a suggest_improvement approval token is valid. */
 export const APPROVAL_MS = 5 * 60 * 1000;
 

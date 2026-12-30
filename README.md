@@ -13,7 +13,7 @@ get a suggestion for a task, read any `SKILL.md` and install a skill folder when
 against a pinned sha256 before use. Nothing is hosted, there is no sign-in and your usage stays on your machine.
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
-[![Version 0.3.8](https://img.shields.io/badge/version-0.3.8-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Version 0.3.9](https://img.shields.io/badge/version-0.3.9-8B5CF6?style=flat-square)](CHANGELOG.md)
 [![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
 [![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
 
@@ -121,7 +121,7 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
 
 ## How files are checked
 
-- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v5`, pinned to
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v7`, pinned to
   its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by

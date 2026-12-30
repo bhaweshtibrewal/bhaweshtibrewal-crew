@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.9
+
+- New crew catalogue (`catalog-v7`): 116 agents.
+- 116 members updated.
+
 ## 0.3.8
 
 - `suggest_crew` hands your AI tool the whole crew in one short list and asks it to choose. The word match stays as a hint. In our own test
