@@ -1,0 +1,74 @@
+# GitHub is the one place to update. When main carries a version npm does not have yet, this tests it, publishes it to npm and
+# lists it on the MCP Registry. No token is stored anywhere: npm and the registry trust this workflow by its GitHub identity.
+# Off switch: repo variable AUTO_PUBLISH. Anything but "on" means it only reports what it would do.
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      npm: ${{ steps.v.outputs.npm }}
+      registry: ${{ steps.v.outputs.registry }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - id: v
+        run: node scripts/release-plan.mjs >> "$GITHUB_OUTPUT"
+      - run: |
+          echo "version ${{ steps.v.outputs.version }}, publish to npm: ${{ steps.v.outputs.npm }}, list on the registry: ${{ steps.v.outputs.registry }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "AUTO_PUBLISH is '${{ vars.AUTO_PUBLISH }}'" >> "$GITHUB_STEP_SUMMARY"
+  npm:
+    needs: plan
+    if: needs.plan.outputs.npm == 'yes' && vars.AUTO_PUBLISH == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global --ignore-scripts npm@11.19.1
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run smoke
+      - run: npm publish --access public --ignore-scripts
+  registry:
+    needs: [plan, npm]
+    if: always() && needs.plan.outputs.registry == 'yes' && vars.AUTO_PUBLISH == 'on' && needs.npm.result != 'failure' && needs.npm.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Wait until npm shows the version (it can take more than ten minutes)
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          for i in $(seq 1 70); do
+            curl -fsS "https://registry.npmjs.org/bhaweshtibrewal-crew/$VERSION" > /dev/null 2>&1 && exit 0
+            sleep 30
+          done
+          echo "npm still does not show $VERSION" && exit 1
+      - name: Get mcp-publisher, checked by sha256
+        run: |
+          curl -fsSL -o p.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.62/mcp-publisher_linux_amd64.tar.gz
+          echo "5cde7ce9e8a4e5e0829d654ad51a93daf745346d359f3f14631ff8a6611e1420  p.tgz" | sha256sum -c -
+          tar xzf p.tgz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

@@ -1,0 +1,28 @@
+// What does main carry that the world does not have yet? Prints GitHub Actions outputs: version, npm=yes|no, registry=yes|no.
+// Refuses (exit 1) when the version fields disagree or package.json gained a script that would run on a user's machine.
+import { readFileSync } from "node:fs";
+
+const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
+const pkg = read("package.json"), server = read("server.json"), lock = read("package-lock.json");
+const v = pkg.version;
+const stop = (why) => {
+  console.error(`release-plan: ${why}`);
+  process.exit(1);
+};
+if (!/^\d+\.\d+\.\d+$/.test(v)) stop(`odd version ${v}`);
+const places = [server.version, ...server.packages.map((p) => p.version), lock.version, lock.packages[""].version];
+if (places.some((x) => x !== v)) stop(`the version is not the same everywhere: ${[v, ...places].join(", ")}`);
+if (!readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8").includes(`## ${v}\n`)) stop(`CHANGELOG.md has no entry for ${v}`);
+const onInstall = ["preinstall", "install", "postinstall", "prepare", "prepublish", "prepublishOnly", "prepack", "postpack"].filter((s) => pkg.scripts?.[s]);
+if (onInstall.length) stop(`scripts that run on install or publish are not allowed: ${onInstall.join(", ")}`);
+
+const get = async (url) => {
+  const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  if (r.status === 404) return null;
+  if (!r.ok) stop(`${url} answered ${r.status}`);
+  return r.json();
+};
+const npm = await get(`https://registry.npmjs.org/${pkg.name}/${v}`);
+const listed = await get(`https://registry.modelcontextprotocol.io/v0/servers?search=${encodeURIComponent(server.name)}`);
+const onRegistry = (listed?.servers ?? []).some((s) => (s.server ?? s).name === server.name && (s.server ?? s).version === v);
+console.log(`version=${v}\nnpm=${npm ? "no" : "yes"}\nregistry=${onRegistry ? "no" : "yes"}`);
