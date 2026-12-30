@@ -1,7 +1,7 @@
 {
   "hub": "bhaweshtibrewal/xtarvrse-skills",
-  "tag": "catalog-v2",
-  "commit": "186b33add14e5592fc4ad2c7bdc921e064474a39",
-  "manifest_sha256": "5d2d8876c83e1a888cdd8c0eb64cf99b98562342957be5f54b29260278f17344",
+  "tag": "catalog-v3",
+  "commit": "0b38f47908e540232cc1bc92b0a309143ff78241",
+  "manifest_sha256": "23374e4c56e279e6d842a6db220c76726f24f7c3717d36a307dba08ff4f95e46",
   "skills_json_sha256": "bc31625053f665fc3ec3ca4cae662f30ebd6b8174a3b01090c8647cd4ef98831"
 }

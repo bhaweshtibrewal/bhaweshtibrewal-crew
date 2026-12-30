@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+- New tool `suggest_improvement` (agent, text, confirm): send one general improvement for a crew member back for review.
+  Without `confirm: true` it only shows the exact text; with it, it posts `{agent, text}` to
+  https://signup.xtarvrse.com/suggest. Emails, links and keys are refused on your machine first. While suggestions are
+  not open yet it says so and shows GitHub CLI commands to open a pull request yourself (the server never runs them).
+- Bundled catalogue moved to hub tag `catalog-v3`: every crew member's SKILL.md now has "Improve the crew".
+
 ## 0.3.0
 
 - Sign-up is open: `join`, the dashboard box and the one-time tip post to https://signup.xtarvrse.com (double opt-in,

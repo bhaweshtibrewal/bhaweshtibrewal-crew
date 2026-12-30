@@ -7,9 +7,10 @@ import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
 import { InstallRefused, installSkill } from "./install.js";
 import { rank } from "./search.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
+import { cleanSuggestion, githubRoute, type PostFetch, previewText, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.0";
+export const VERSION = "0.3.1";
 
 export interface ServerDeps {
   catalog: Catalog;
@@ -21,6 +22,10 @@ export interface ServerDeps {
   tipDir?: string;
   signup?: SignupConfig;
   env?: NodeJS.ProcessEnv;
+  /** POST used by suggest_improvement. Defaults to the global fetch. */
+  postFetch?: PostFetch;
+  /** Where suggest_improvement posts. Defaults to SUGGEST_URL. */
+  suggestUrl?: string;
 }
 
 type Text = { content: { type: "text"; text: string }[]; isError?: boolean };
@@ -175,6 +180,40 @@ export function createServer(deps: ServerDeps): McpServer {
       } catch (err) {
         return errorText(err);
       }
+    },
+  );
+
+  server.registerTool(
+    "suggest_improvement",
+    {
+      title: "Suggest an improvement to a crew member",
+      description:
+        "Send one general, reusable improvement for a crew member to its maker for review (no client names, code, data, emails, links or keys). Without confirm it only shows the exact text that would be sent. Call it with confirm: true only after the user said yes to that exact text. It also prints GitHub CLI commands the user can run to open a pull request instead.",
+      inputSchema: {
+        agent: z.string().min(1).max(100).describe("The crew member's name, for example technical-writer-agent"),
+        text: z.string().min(1).max(4000).describe("The improvement, in plain words"),
+        confirm: z.boolean().optional().describe("true to send, only after the user said yes to the exact text"),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    },
+    async ({ agent, text: raw, confirm }) => {
+      const s = find(agent);
+      if (!s) return unknown(agent);
+      const body = cleanSuggestion(raw);
+      const problem = suggestionProblem(body);
+      if (problem) return fail(`${problem} Nothing was sent.`);
+      const payload = { agent: s.name, text: body };
+      const url = deps.suggestUrl ?? SUGGEST_URL;
+      const route = githubRoute(s.name, body);
+      if (confirm !== true) {
+        usage.record("suggest_improvement_preview", s.name);
+        return text(`${previewText(payload, url)}\n\n${route}`);
+      }
+      usage.record("suggest_improvement", s.name);
+      const post = deps.postFetch ?? ((u, init) => fetch(u, init));
+      const r = await sendSuggestion(payload, post, url);
+      if (r.ok) return text(r.message);
+      return r.open ? fail(`${r.message}\n\n${route}`) : text(`${r.message}\n\n${route}`);
     },
   );
 

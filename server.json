@@ -3,7 +3,7 @@
   "name": "io.github.bhaweshtibrewal/bhaweshtibrewal-crew",
   "title": "Bhawesh Tibrewal's AI Crew",
   "description": "115 AI agents: list, search, load and install, checked by sha256.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "repository": {
     "url": "https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew",
     "source": "github"
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "bhaweshtibrewal-crew",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "transport": {
         "type": "stdio"
       }

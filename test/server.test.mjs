@@ -30,7 +30,7 @@ const textOf = (r) => r.content.map((c) => c.text).join("");
 test("tools, prompts and resources are listed", async () => {
   const { client } = await connect();
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["get_skill", "install_skill", "list_crew", "search_crew", "suggest_crew"]);
+  assert.deepEqual(tools, ["get_skill", "install_skill", "list_crew", "search_crew", "suggest_crew", "suggest_improvement"]);
   assert.ok((await client.listPrompts()).prompts.some((p) => p.name === "demo-agent"));
   assert.ok((await client.listResources()).resources.some((r) => r.uri === "xtarvrse://skill/demo-agent"));
 });
