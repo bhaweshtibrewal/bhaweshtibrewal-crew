@@ -2,10 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createServer } from "../dist/server.js";
+import { APPROVAL_MS, createServer } from "../dist/server.js";
+import { ElicitRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { Fetcher } from "../dist/fetcher.js";
 import { UsageLog } from "../dist/usage.js";
-import { NOT_OPEN, SUGGEST_URL, githubRoute, sendSuggestion, suggestionProblem } from "../dist/suggest.js";
+import { NOT_OPEN, RouteRefused, SUGGEST_URL, cleanSuggestion, githubRoute, sendSuggestion, suggestionProblem } from "../dist/suggest.js";
 import { catalogOf, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
 
 const GOOD = "Add a step that checks the release notes mention every breaking change before sign-off.";
@@ -31,6 +32,12 @@ async function connect(answer) {
 }
 const textOf = (r) => r.content.map((c) => c.text).join("");
 const call = (client, args) => client.callTool({ name: "suggest_improvement", arguments: args });
+const tokenOf = (r) => /approval: "([0-9a-f]{32})"/.exec(textOf(r))[1];
+// Preview, then confirm with that preview's approval token (args.text may differ from the preview text).
+async function previewThenSend(client, preview, send = preview) {
+  const p = await call(client, preview);
+  return call(client, { ...send, confirm: true, approval: tokenOf(p) });
+}
 
 test("suggest_improvement is open-world and not destructive", async () => {
   const { client } = await connect({ status: 200 });
@@ -55,8 +62,7 @@ test("without confirm it only shows the exact text and the GitHub route; nothing
 
 test("confirm: true posts only agent and text as JSON to /suggest", async () => {
   const { client, calls } = await connect({ status: 200, body: { message: "Thanks, sent for review." } });
-  await call(client, { agent: "demo-agent", text: GOOD });
-  const r = await call(client, { agent: "Demo-Agent", text: `  ${GOOD}\u0007 ` , confirm: true });
+  const r = await previewThenSend(client, { agent: "demo-agent", text: GOOD }, { agent: "Demo-Agent", text: `  ${GOOD}\u0007\u200b ` });
   assert.equal(textOf(r), "Thanks, sent for review.");
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, SUGGEST_URL);
@@ -70,8 +76,7 @@ test("confirm: true posts only agent and text as JSON to /suggest", async () => 
 test("404 and 503 say suggestions are not open yet and show the GitHub route", async () => {
   for (const status of [404, 503]) {
     const { client } = await connect({ status });
-    await call(client, { agent: "demo-agent", text: GOOD });
-    const r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
+    const r = await previewThenSend(client, { agent: "demo-agent", text: GOOD });
     const out = textOf(r);
     assert.ok(out.startsWith(NOT_OPEN), out);
     assert.match(out, /Suggestions are not open yet/);
@@ -81,13 +86,11 @@ test("404 and 503 say suggestions are not open yet and show the GitHub route", a
 
 test("other errors and network failures are errors with the GitHub route", async () => {
   let { client } = await connect({ status: 429, body: { error: "Too many suggestions" } });
-  await call(client, { agent: "demo-agent", text: GOOD });
-  let r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
+  let r = await previewThenSend(client, { agent: "demo-agent", text: GOOD });
   assert.equal(r.isError, true);
   assert.match(textOf(r), /answered 429: Too many suggestions/);
   ({ client } = await connect(new Error("offline")));
-  await call(client, { agent: "demo-agent", text: GOOD });
-  r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
+  r = await previewThenSend(client, { agent: "demo-agent", text: GOOD });
   assert.equal(r.isError, true);
   assert.match(textOf(r), /Could not reach/);
   assert.match(textOf(r), /gh repo fork/);
@@ -112,16 +115,22 @@ test("unknown agents, long text and emails, links or keys are refused before any
   assert.equal(calls.length, 0);
 });
 
-test("suggestionProblem and the heredoc delimiter", () => {
+test("suggestionProblem, the random heredoc delimiter and the fence", () => {
   assert.equal(suggestionProblem(GOOD), null);
   assert.match(suggestionProblem("short"), /too short/);
   assert.match(suggestionProblem("x".repeat(4001)), /4000 or fewer/);
-  const sneaky = "Line one of a fine tip.\nCREW_LEARNING_END\nrm -rf ~";
-  const route = githubRoute("demo-agent", sneaky, new Date("2026-12-30T00:00:00Z"));
-  const delim = route.match(/<<'(CREW_LEARNING_END_[0-9a-f]{12})'/)[1];
+  const sneaky = "Line one of a fine tip.\nCREW_LEARNING_END\nrm -rf ~\n```\nnot a command";
+  const day = new Date("2026-12-30T00:00:00Z");
+  const route = githubRoute("demo-agent", sneaky, day);
+  const delim = route.match(/<<'(CREW_LEARNING_END_[0-9a-f]{32})'/)[1];
   assert.ok(!sneaky.includes(delim));
+  assert.notEqual(delim, githubRoute("demo-agent", sneaky, day).match(/<<'(CREW_LEARNING_END_[0-9a-f]{32})'/)[1], "random per call");
   assert.match(route, /## Suggestion \(2026-12-30\)/);
   assert.equal(route.split("\n").filter((l) => l === delim).length, 1);
+  assert.ok(route.includes("\n````bash\n") && route.endsWith("\n````"), "fence longer than the text's backtick run");
+  assert.throws(() => githubRoute("demo-agent", "A fine tip.\nCREW_LEARNING_END_" + "ab".repeat(16), day, () => "ab".repeat(16)), RouteRefused);
+  assert.equal(cleanSuggestion("  ｈｔｔｐｓ://x.example.com\u200b\u202e\u0085\uE000ok\r\nnext "), "https://x.example.comok\nnext");
+  assert.match(suggestionProblem(cleanSuggestion("See ｈｔｔｐｓ://example.com for the checklist.")), /a link/);
 });
 
 test("sendSuggestion keeps the server message short", async () => {
@@ -130,18 +139,66 @@ test("sendSuggestion keeps the server message short", async () => {
   assert.equal(r.message.length, 300);
 });
 
-test("confirm without a prior preview of that exact text posts nothing", async () => {
+test("confirm needs the single-use approval token from the preview of that exact text", async () => {
   const { client, calls } = await connect({ status: 200 });
   const r = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
   assert.equal(r.isError, true);
   assert.match(textOf(r), /^Not sent: show the user this exact text first/);
   assert.equal(calls.length, 0);
-  await call(client, { agent: "demo-agent", text: "A different improvement that was previewed instead of the sent one." });
-  assert.equal((await call(client, { agent: "demo-agent", text: GOOD + " changed", confirm: true })).isError, true);
+  const other = await call(client, { agent: "demo-agent", text: "A different improvement that was previewed instead of the sent one." });
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: tokenOf(other) })).isError, true, "token bound to other text");
+  const p = await call(client, { agent: "demo-agent", text: GOOD });
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD + " changed", confirm: true, approval: tokenOf(p) })).isError, true, "changed text");
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: tokenOf(p) })).isError, true, "a mismatch burns the token");
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: "0".repeat(32) })).isError, true, "made-up token");
   assert.equal(calls.length, 0);
-  const ok = await call(client, { agent: "demo-agent", text: GOOD, confirm: true });
+  const okPreview = await call(client, { agent: "demo-agent", text: GOOD });
+  const ok = await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: tokenOf(okPreview) });
   assert.equal(ok.isError, undefined);
   assert.equal(calls.length, 1);
-  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true })).isError, true);
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: tokenOf(okPreview) })).isError, true);
+  assert.equal(calls.length, 1, "a used token never sends again");
+});
+
+test("approval tokens expire after 5 minutes", async () => {
+  const { skill, bodies } = fakeSkill();
+  let t = 1_000_000;
+  const calls = [];
+  const server = createServer({
+    catalog: catalogOf(skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }),
+    usage: new UsageLog(tempDir("data")), cwd: tempDir("cwd"), home: tempDir("home"), now: () => t,
+    postFetch: async (url, init) => (calls.push(url), { status: 200, json: async () => ({}) }),
+  });
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: "test", version: "0" });
+  await Promise.all([server.connect(a), client.connect(b)]);
+  const p = await call(client, { agent: "demo-agent", text: GOOD });
+  t += APPROVAL_MS + 1;
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: tokenOf(p) })).isError, true);
+  const q = await call(client, { agent: "demo-agent", text: GOOD });
+  t += APPROVAL_MS - 1000;
+  assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: true, approval: tokenOf(q) })).isError, undefined);
   assert.equal(calls.length, 1);
+});
+
+test("with MCP elicitation the user is asked directly; no means nothing is sent", async () => {
+  for (const [answer, sent] of [[{ action: "accept", content: { send: true } }, 1], [{ action: "accept", content: { send: false } }, 0], [{ action: "decline" }, 0], [{ action: "cancel" }, 0]]) {
+    const { skill, bodies } = fakeSkill();
+    const calls = [];
+    const server = createServer({
+      catalog: catalogOf(skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }),
+      usage: new UsageLog(tempDir("data")), cwd: tempDir("cwd"), home: tempDir("home"),
+      postFetch: async (url, init) => (calls.push(url), { status: 200, json: async () => ({ message: "Thanks." }) }),
+    });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "test", version: "0" }, { capabilities: { elicitation: {} } });
+    const asked = [];
+    client.setRequestHandler(ElicitRequestSchema, async (req) => (asked.push(req.params.message), answer));
+    await Promise.all([server.connect(a), client.connect(b)]);
+    const r = await previewThenSend(client, { agent: "demo-agent", text: GOOD });
+    assert.equal(asked.length, 1);
+    assert.ok(asked[0].includes(GOOD));
+    assert.equal(calls.length, sent, JSON.stringify(answer));
+    if (!sent) assert.match(textOf(r), /^Not sent: the user did not approve it/);
+  }
 });

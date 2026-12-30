@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.3.1
+## 0.3.2
+
+- Security fixes to `suggest_improvement` (0.3.1 was never published; it is folded in here):
+  - Every preview hands out a random, single-use approval token (valid 5 minutes) bound to that exact agent and text.
+    `confirm: true` sends only with the matching `approval` token; a used, expired or mismatched token sends nothing and
+    shows a fresh preview.
+  - Where the AI tool supports MCP elicitation, the tool also asks the user directly before sending.
+  - The text is normalised (NFKC) and invisible format, private-use and control characters are removed before the
+    checks, the preview and the send.
+  - The GitHub CLI route uses a random end marker for every call and a code fence longer than any backtick run in the
+    text.
+
+## 0.3.1 (unreleased, folded into 0.3.2)
 
 - New tool `suggest_improvement` (agent, text, confirm): send one general improvement for a crew member back for review.
   Without `confirm: true` it only shows the exact text; with it, it posts `{agent, text}` to

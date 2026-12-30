@@ -1,7 +1,7 @@
 // Opt-in crew learnings: a person can send one general improvement for a crew member back to its maker for review.
 // Nothing leaves this machine until the tool is called again with confirm: true, after the person said yes to the
 // exact text. The server never runs a shell: the GitHub route is printed for the person to run themselves.
-import { createHash } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { PRIVACY_URL, SIGNUP_URL } from "./signup.js";
 
 /** Where suggestions go. A 404 or 503 means suggestions are not open yet. */
@@ -14,10 +14,24 @@ export interface SuggestPayload {
   text: string;
 }
 
-/** Keeps line breaks and tabs, drops other control characters, trims. */
+/** NFKC first (so full-width or look-alike letters cannot hide a link or a key from the checks), then drops format,
+ * private-use and surrogate code points, C0 controls other than line break and tab, DEL and C1. Trims. The preview, the
+ * approval and the send all use this same text; the sign-up Worker does the same server-side. */
 export function cleanSuggestion(v: string): string {
-  return v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim();
+  return v
+    .normalize("NFKC")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\p{Cf}\p{Co}\p{Cs}\u0000-\u0008\u000B-\u001F\u007F-\u009F]/gu, "")
+    .trim();
 }
+
+/** A fence longer than any run of backticks in the text, so the text can never close the code block it sits in. */
+export function fenceFor(text: string): string {
+  const runs = text.match(/`+/g) ?? [];
+  return "`".repeat(Math.max(3, ...runs.map((r) => r.length + 1)));
+}
+
+export class RouteRefused extends Error {}
 
 const CHECKS: [RegExp, string][] = [
   [/[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}/i, "an email address"],
@@ -37,15 +51,19 @@ export function suggestionProblem(text: string): string | null {
   return null;
 }
 
-/** The commands a person can run to open a pull request themselves. The text sits in a quoted heredoc, so pasting it runs nothing. */
-export function githubRoute(agent: string, text: string, today: Date = new Date()): string {
+/** The commands a person can run to open a pull request themselves. The text sits in a quoted heredoc whose end marker
+ * is random for every call (128 bits), so the text cannot guess it and pasting the block runs nothing from the text.
+ * Refuses (RouteRefused) if a line of the text equals the marker. */
+export function githubRoute(agent: string, text: string, today: Date = new Date(), rand: () => string = () => randomBytes(16).toString("hex")): string {
   const date = today.toISOString().slice(0, 10);
-  const end = `CREW_LEARNING_END_${createHash("sha256").update(text).digest("hex").slice(0, 12)}`;
+  const end = `CREW_LEARNING_END_${rand()}`;
+  if (text.split("\n").some((l) => l.trim() === end)) throw new RouteRefused("The suggestion contains the end marker of the command block. Nothing was sent.");
+  const fence = fenceFor(text);
   const file = `skills/${agent}/references/crew-learnings.md`;
   return [
     "Or open a pull request yourself with the GitHub CLI (`gh`, signed in). Run these in a terminal:",
     "",
-    "```bash",
+    `${fence}bash`,
     `gh repo fork bhaweshtibrewal/${agent} --clone`,
     `cd ${agent}`,
     "git checkout -b crew-learning",
@@ -60,7 +78,7 @@ export function githubRoute(agent: string, text: string, today: Date = new Date(
     `git commit -m "Crew learning for ${agent}"`,
     "git push -u origin crew-learning",
     `gh pr create --title "Crew learning for ${agent}" --body "Suggested by a user via the MCP; review before merge"`,
-    "```",
+    fence,
   ].join("\n");
 }
 
@@ -88,9 +106,12 @@ export async function sendSuggestion(payload: SuggestPayload, fetchFn: PostFetch
   return { ok: false, open: true, message: `The suggestion service answered ${res.status}${said ? `: ${said.slice(0, 300)}` : ""}.` };
 }
 
-export function previewText(payload: SuggestPayload, url: string = SUGGEST_URL): string {
+export function previewText(payload: SuggestPayload, url: string = SUGGEST_URL, approval?: string): string {
+  const how = approval
+    ? `call suggest_improvement again with the same agent and text, confirm: true and approval: "${approval}" (single use, valid 5 minutes) to send it to ${url}`
+    : `call suggest_improvement again with confirm: true to send it to ${url}`;
   return [
-    `Nothing was sent yet. Show the user this exact text. Only after they say yes, call suggest_improvement again with confirm: true to send it to ${url}:`,
+    `Nothing was sent yet. Show the user this exact text. Only after they say yes, ${how}:`,
     "",
     JSON.stringify(payload, null, 2),
     "",

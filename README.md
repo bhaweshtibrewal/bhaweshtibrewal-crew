@@ -77,7 +77,7 @@ args = ["-y", "bhaweshtibrewal-crew"]
 | `suggest_crew` | Takes a task in plain words and names the crew members that fit best. Plain keyword ranking, no model call. |
 | `get_skill` | Returns a crew member's `SKILL.md`, or one of its reference files when you pass `reference`. |
 | `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). Dry run by default: it lists the files. It writes only with `confirm: true`, and replaces an existing folder only with `overwrite: true`. |
-| `suggest_improvement` | Sends one general improvement for a crew member back to its maker for review. Without `confirm: true` it only shows the exact text it would send (agent name and text, nothing else) plus GitHub CLI commands to open a pull request yourself. Emails, links and keys are refused before anything is sent. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/ |
+| `suggest_improvement` | Sends one general improvement for a crew member back to its maker for review. Without `confirm: true` it only shows the exact text it would send (agent name and text, nothing else), a single-use approval token valid for 5 minutes, plus GitHub CLI commands to open a pull request yourself. It sends only with `confirm: true` and the token from the preview of that exact text; AI tools that support MCP elicitation also ask you directly. Emails, links and keys are refused before anything is sent. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/ |
 
 It also offers one MCP prompt per crew member (named after the skill, with an optional `task`) and a resource per
 skill at `xtarvrse://skill/<name>`.

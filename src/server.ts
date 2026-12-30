@@ -1,6 +1,6 @@
 // The MCP server: tools, one prompt per crew member and a resource per skill. Fetched skill text is returned to
 // the client as data. The server never runs it, never evals it and never runs a shell.
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { areas, type Catalog, type Skill } from "./catalog.js";
@@ -8,10 +8,12 @@ import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
 import { InstallRefused, installSkill } from "./install.js";
 import { rank } from "./search.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
-import { cleanSuggestion, githubRoute, type PostFetch, previewText, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
+import { cleanSuggestion, githubRoute, type PostFetch, previewText, RouteRefused, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.3.2";
+/** How long a suggest_improvement approval token is valid. */
+export const APPROVAL_MS = 5 * 60 * 1000;
 
 export interface ServerDeps {
   catalog: Catalog;
@@ -27,6 +29,8 @@ export interface ServerDeps {
   postFetch?: PostFetch;
   /** Where suggest_improvement posts. Defaults to SUGGEST_URL. */
   suggestUrl?: string;
+  /** Clock for approval tokens (tests). Defaults to Date.now. */
+  now?: () => number;
 }
 
 type Text = { content: { type: "text"; text: string }[]; isError?: boolean };
@@ -66,8 +70,23 @@ export function createServer(deps: ServerDeps): McpServer {
     const tip = tipOnce(deps.tipDir, deps.signup ?? DEFAULT_SIGNUP, deps.env ?? process.env);
     return text(tip ? `${t}\n\n${tip}` : t);
   };
-  // suggest_improvement sends only text that was shown first in this session (preview, then confirm).
-  const previewed = new Set<string>();
+  // suggest_improvement sends only text that was shown first in this session: each preview hands out a random,
+  // single-use approval token (5 minutes) bound to a hash of that exact agent and text; confirm needs it.
+  const approvals = new Map<string, { hash: string; expires: number }>();
+  const clock = deps.now ?? Date.now;
+  const issue = (hash: string): string => {
+    const t = clock();
+    for (const [k, v] of approvals) if (v.expires <= t) approvals.delete(k);
+    const token = randomBytes(16).toString("hex");
+    approvals.set(token, { hash, expires: t + APPROVAL_MS });
+    return token;
+  };
+  const redeem = (token: string | undefined, hash: string): boolean => {
+    if (!token) return false;
+    const a = approvals.get(token);
+    approvals.delete(token); // single use, also when it does not match
+    return Boolean(a && a.expires > clock() && a.hash === hash);
+  };
   const unknown = (name: string) => fail(`No crew member named "${name.slice(0, 80)}". Use search_crew or list_crew to find the name.`);
 
   server.registerTool(
@@ -196,10 +215,11 @@ export function createServer(deps: ServerDeps): McpServer {
         agent: z.string().min(1).max(100).describe("The crew member's name, for example technical-writer-agent"),
         text: z.string().min(1).max(4000).describe("The improvement, in plain words"),
         confirm: z.boolean().optional().describe("true to send, only after the user said yes to the exact text"),
+        approval: z.string().max(64).optional().describe("the approval token from the preview of this exact text"),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
-    async ({ agent, text: raw, confirm }) => {
+    async ({ agent, text: raw, confirm, approval }) => {
       const s = find(agent);
       if (!s) return unknown(agent);
       const body = cleanSuggestion(raw);
@@ -207,18 +227,35 @@ export function createServer(deps: ServerDeps): McpServer {
       if (problem) return fail(`${problem} Nothing was sent.`);
       const payload = { agent: s.name, text: body };
       const url = deps.suggestUrl ?? SUGGEST_URL;
-      const route = githubRoute(s.name, body);
-      const key = createHash("sha256").update(`${s.name}\n${body}`).digest("hex");
+      let route: string;
+      try {
+        route = githubRoute(s.name, body);
+      } catch (err) {
+        if (err instanceof RouteRefused) return fail(err.message);
+        throw err;
+      }
+      const key = createHash("sha256").update(JSON.stringify([s.name, body])).digest("hex");
       if (confirm !== true) {
         usage.record("suggest_improvement_preview", s.name);
-        previewed.add(key);
-        return text(`${previewText(payload, url)}\n\n${route}`);
+        return text(`${previewText(payload, url, issue(key))}\n\n${route}`);
       }
-      if (!previewed.has(key)) {
-        previewed.add(key);
-        return fail(`Not sent: show the user this exact text first.\n\n${previewText(payload, url)}\n\n${route}`);
+      if (!redeem(approval, key)) {
+        return fail(`Not sent: show the user this exact text first and use the approval token from this preview.\n\n${previewText(payload, url, issue(key))}\n\n${route}`);
       }
-      previewed.delete(key);
+      // Where the client can ask the user directly (MCP elicitation), the yes comes from the user, not the model.
+      if (server.server.getClientCapabilities()?.elicitation) {
+        let yes = false;
+        try {
+          const r = await server.server.elicitInput({
+            message: `Send this improvement for ${s.name} to ${url}? It may be published as a public suggestion on GitHub for review.\n\n${body}`,
+            requestedSchema: { type: "object", properties: { send: { type: "boolean", title: "Send it", description: "Yes, send this exact text" } }, required: ["send"] },
+          });
+          yes = r.action === "accept" && r.content?.send === true;
+        } catch {
+          yes = false;
+        }
+        if (!yes) return text("Not sent: the user did not approve it. Nothing was kept.");
+      }
       usage.record("suggest_improvement", s.name);
       const post = deps.postFetch ?? ((u, init) => fetch(u, init));
       const r = await sendSuggestion(payload, post, url);
