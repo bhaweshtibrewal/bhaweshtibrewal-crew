@@ -6,12 +6,12 @@ import { z } from "zod";
 import { areas, type Catalog, type Skill } from "./catalog.js";
 import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
 import { InstallRefused, installSkill } from "./install.js";
-import { LOOSE_SHARE, rank } from "./search.js";
+import { type Ranked, LOOSE_SHARE, rank } from "./search.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.7";
+export const VERSION = "0.3.8";
 /** How long a suggest_improvement approval token is valid. */
 export const APPROVAL_MS = 5 * 60 * 1000;
 
@@ -72,6 +72,9 @@ function inEnglish(query: string): string {
     : " This search reads English only: if the task is in another language or mixed, put it in English and ask again.";
 }
 
+/** True when the request named this member's job title, which settles it. */
+const namedInFull = (hit: Ranked | undefined): boolean => hit?.named === true;
+
 /** The scripts a SKILL.md tells its reader to run. They ship with the repo, never with this server's answer. */
 export function scriptsNamed(skillText: string): string[] {
   return [...new Set([...skillText.matchAll(/\bscripts\/([\w.-]+\.(?:py|sh|mjs|js|ts))\b/g)].map((m) => m[1]))].sort();
@@ -113,6 +116,10 @@ export function createServer(deps: ServerDeps): McpServer {
   };
   const unknown = (name: string) => fail(`No crew member named "${name.slice(0, 80)}". Use search_crew or list_crew to find the name.`);
 
+  // The whole crew, one short line each. The tool that asks is a language model: given the list, it chooses better than any word match.
+  const roster = areaList
+    .map((a) => `${a}\n${catalog.skills.filter((s) => s.area === a).map((s) => `- ${s.name}: ${s.tagline}`).join("\n")}`)
+    .join("\n");
   const offerList = `Call list_crew to see everyone, or list_crew with one area: ${areaList.join(", ")}.`;
 
   server.registerTool(
@@ -155,7 +162,8 @@ export function createServer(deps: ServerDeps): McpServer {
     "suggest_crew",
     {
       title: "Suggest crew for a task",
-      description: "Describe a task in plain words and get the crew members that fit it best, ranked by word match. Says so when none fits well. No model call.",
+      description:
+        "Start here. Describe a task in plain words, in any language: you get a word-match hint and the whole crew in one short list. You choose the member; the hint can be wrong. No model call.",
       inputSchema: {
         task: z.string().min(3).max(4000),
         limit: z.number().int().min(1).max(10).optional(),
@@ -165,12 +173,15 @@ export function createServer(deps: ServerDeps): McpServer {
     async ({ task, limit }) => {
       usage.record("suggest_crew");
       const hits = rank(catalog.skills, task, limit ?? 3);
-      if (hits.length === 0) return text(`No crew member clearly fits that task. Try naming the job, for example "write release notes".${inEnglish(task)} ${offerList}`);
+      const chosen = namedInFull(hits[0]);
       const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}. Matched: ${h.matched.join(", ")}.`);
-      const loose = hits[0].share < LOOSE_SHARE;
-      const head = loose ? "No clear fit. These match only a small part of the request, so check before using one:\n" : "";
-      const next = `Next: call get_skill with the name to read its SKILL.md.${loose ? ` ${offerList}` : ""}`;
-      return tipped(`${head}${out.join("\n")}\n\n${next}`);
+      const next = "Next: call get_skill with the name to read its SKILL.md.";
+      if (chosen) return tipped(`${out.join("\n")}\n\n${next}`);
+      const loose = hits.length > 0 && hits[0].share < LOOSE_SHARE;
+      const head = !hits.length
+        ? `No crew member clearly fits by words alone.${inEnglish(task)}`
+        : `${loose ? "No clear fit. These match only a small part of the request" : "Word match only, so treat it as a hint"}:\n${out.join("\n")}`;
+      return tipped(`${head}\n\nYou understand the task and this search does not: pick the member whose job it is from the whole crew, even when it is not above. If none fits, say so.\n\n${roster}\n\n${next}`);
     },
   );
 
@@ -201,7 +212,8 @@ export function createServer(deps: ServerDeps): McpServer {
         const refs = refNames(s);
         const scripts = scriptsNamed(body);
         const note = scripts.length
-          ? `\n\n---\nScripts are NOT in this answer: ${scripts.join(", ")}. To run them, get the whole member first: npx skills add ${s.repo}. ` +
+          ? `\n\n---\nScripts are NOT in this answer: ${scripts.join(", ")}. They are at https://github.com/${s.repo}/tree/${s.ref} (the commit this server is pinned to) and are not covered by its sha256 check. ` +
+            `Ask the user before you download or run them. ` +
             `Without them, do those checks by hand and tell the user they were not run by script. Never report a script result you did not produce.`
           : "";
         const tail = refs.length ? `\n\n---\nReference files (pass one as \`reference\`): ${refs.join(", ")}` : "";

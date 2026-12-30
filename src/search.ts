@@ -90,6 +90,8 @@ export interface Ranked {
   matched: string[];
   /** How much of the request, by weight, this member's own words cover: 0 to 1. */
   share: number;
+  /** The request named this member's job title. */
+  named: boolean;
 }
 
 // How much a word counts by where it stands. A word counts once, at its best place, plus a little for each further place.
@@ -190,7 +192,7 @@ export function rank(skills: Skill[], query: string, limit = 10): Ranked[] {
     const isNamed = named > 0 && e.title.length === named && names(e);
     if (isNamed) score += 1000;
     const share = isNamed ? 1 : found / total;
-    if (score > 0 && share >= MIN_SHARE) out.push({ skill: e.skill, score, matched, share });
+    if (score > 0 && share >= MIN_SHARE) out.push({ skill: e.skill, score, matched, share, named: isNamed });
   }
   out.sort((a, b) => b.score - a.score || a.skill.name.localeCompare(b.skill.name));
   return out.slice(0, Math.max(1, Math.min(limit, 50))).map((r) => ({ ...r, score: Math.round((r.score % 1000) * 10) / 10 }));

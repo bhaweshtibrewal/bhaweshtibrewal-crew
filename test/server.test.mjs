@@ -66,17 +66,26 @@ test("suggest_crew ranks without a model call", async () => {
   assert.match(textOf(await client.callTool({ name: "suggest_crew", arguments: { task: "a demo skill please" } })), /Demo Agent/);
 });
 
-test("suggest_crew and search_crew say when nothing fits and offer the list", async () => {
+test("search_crew says when nothing matches and offers the list", async () => {
   const { client } = await connect();
-  for (const [name, args] of [["suggest_crew", { task: "cook lasagne tonight" }], ["search_crew", { query: "lasagne" }]]) {
-    const t = textOf(await client.callTool({ name, arguments: args }));
-    assert.match(t, /^No crew member /);
-    assert.match(t, /list_crew/);
-    assert.ok(!t.includes("Demo Agent"));
-  }
-  const loose = textOf(await client.callTool({ name: "suggest_crew", arguments: { task: "demo lasagne chess" } }));
+  const t = textOf(await client.callTool({ name: "search_crew", arguments: { query: "lasagne" } }));
+  assert.match(t, /^No crew member /);
+  assert.match(t, /list_crew/);
+  assert.ok(!t.includes("Demo Agent"));
+});
+
+test("suggest_crew always hands over the whole crew, because the asking model chooses better than a word match", async () => {
+  const { client } = await connect();
+  const ask = async (task) => textOf(await client.callTool({ name: "suggest_crew", arguments: { task } }));
+  const none = await ask("cook lasagne tonight");
+  assert.match(none, /^No crew member clearly fits by words alone/);
+  assert.match(none, /- demo-agent: A demo skill/);
+  assert.match(none, /If none fits, say so/);
+  const loose = await ask("demo lasagne chess");
   assert.match(loose, /^No clear fit\./);
-  assert.match(loose, /Demo Agent/);
+  assert.match(loose, /pick the member whose job it is from the whole crew/);
+  const { client: few } = await connect(["demo-agent"]);
+  assert.ok(!textOf(await few.callTool({ name: "suggest_crew", arguments: { task: "cook lasagne tonight" } })).includes("hooked-mode"), "--only limits the list too");
 });
 
 test("install_skill is marked destructive and not idempotent; overwrite needs both flags", async () => {
