@@ -26,31 +26,71 @@ jobs:
       - run: |
           echo "version ${{ steps.v.outputs.version }}, publish to npm: ${{ steps.v.outputs.npm }}, list on the registry: ${{ steps.v.outputs.registry }}" >> "$GITHUB_STEP_SUMMARY"
           echo "AUTO_PUBLISH is '${{ vars.AUTO_PUBLISH }}'" >> "$GITHUB_STEP_SUMMARY"
-  npm:
+  # Tests run other people's code (the dev dependencies), so they get no publishing identity and hand nothing on.
+  test:
     needs: plan
-    if: needs.plan.outputs.npm == 'yes' && vars.AUTO_PUBLISH == 'on'
+    if: needs.plan.outputs.npm == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: npm
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
-      - run: npm install --global --ignore-scripts npm@11.19.1
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run smoke
-      - run: npm publish --access public --ignore-scripts
+  # A clean machine that only compiles and packs. The file it hands on is the file that goes to npm.
+  pack:
+    needs: [plan, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node scripts/release-plan.mjs --files
+      - run: mkdir out && npm pack --ignore-scripts --pack-destination out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: package
+          path: out/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+  # The only job that may publish to npm. It installs nothing from the project and runs none of its code.
+  npm:
+    needs: [plan, pack]
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.npm == 'yes' && vars.AUTO_PUBLISH == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global --ignore-scripts npm@11.19.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: package
+          path: out
+      - env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: npm publish "./out/bhaweshtibrewal-crew-$VERSION.tgz" --access public --ignore-scripts
   registry:
     needs: [plan, npm]
-    if: always() && needs.plan.outputs.registry == 'yes' && vars.AUTO_PUBLISH == 'on' && needs.npm.result != 'failure' && needs.npm.result != 'cancelled'
+    if: >-
+      always() && github.ref == 'refs/heads/main' && vars.AUTO_PUBLISH == 'on' && needs.plan.outputs.registry == 'yes' &&
+      (needs.npm.result == 'success' || (needs.npm.result == 'skipped' && needs.plan.outputs.npm == 'no'))
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    environment: mcp-registry
     permissions:
       contents: read
       id-token: write

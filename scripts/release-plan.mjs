@@ -16,6 +16,21 @@ if (!readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8").includes(
 const onInstall = ["preinstall", "install", "postinstall", "prepare", "prepublish", "prepublishOnly", "prepack", "postpack"].filter((s) => pkg.scripts?.[s]);
 if (onInstall.length) stop(`scripts that run on install or publish are not allowed: ${onInstall.join(", ")}`);
 
+if (server.name !== pkg.mcpName) stop("server.json name is not package.json mcpName");
+if (server.remotes || server.packages.length !== 1 || server.packages[0].identifier !== pkg.name) stop("server.json must offer this npm package and nothing else");
+if (Object.keys(pkg.dependencies).sort().join() !== "@modelcontextprotocol/sdk,zod") stop("the runtime dependencies changed: review them, then update this line");
+
+// --files: what is about to be packed, against the list agreed here. A new file has to be added on purpose.
+if (process.argv.includes("--files")) {
+  const { execFileSync } = await import("node:child_process");
+  const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0].files.map((f) => f.path);
+  const agreed = /^(package\.json|README\.md|LICENSE|NOTICE|SECURITY\.md|CHANGELOG\.md|catalog\/(crew|learnings|manifest|pin)\.json|dist\/[a-z]+\.js)$/;
+  const odd = packed.filter((f) => !agreed.test(f));
+  if (odd.length) stop(`files that do not belong in the package: ${odd.join(", ")}`);
+  console.log(`${packed.length} files, all expected`);
+  process.exit(0);
+}
+
 const get = async (url) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
   if (r.status === 404) return null;
