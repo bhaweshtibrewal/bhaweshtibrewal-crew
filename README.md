@@ -200,7 +200,7 @@ a test compares it with this table. `CREW_OFFLINE=1` closes everything this serv
 
 ## How files are checked
 
-- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v7`, pinned to
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v8`, pinned to
   its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by

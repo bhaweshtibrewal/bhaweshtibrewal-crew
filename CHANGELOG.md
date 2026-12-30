@@ -33,6 +33,8 @@
 - "Plan a launch in two weeks with no budget" now finds the launch planner: limits such as "in two weeks" and "with no budget" no
   longer count as the job, and a request that holds every word of a job title counts for that member.
 - README: free for commercial use in plain words, a command with a fixed version and how to check where the package was built.
+- New crew catalogue (`catalog-v8`): 116 agents.
+- 116 members updated.
 
 ## 0.3.9
 
