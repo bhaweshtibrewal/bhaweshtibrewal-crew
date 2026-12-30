@@ -8,10 +8,10 @@ import { Fetcher, IntegrityError, UnavailableError } from "./fetcher.js";
 import { InstallRefused, installSkill } from "./install.js";
 import { rank } from "./search.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
-import { cleanSuggestion, githubRoute, type PostFetch, previewText, RouteRefused, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
+import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
 
-export const VERSION = "0.3.2";
+export const VERSION = "0.3.3";
 /** How long a suggest_improvement approval token is valid. */
 export const APPROVAL_MS = 5 * 60 * 1000;
 
@@ -29,6 +29,8 @@ export interface ServerDeps {
   postFetch?: PostFetch;
   /** Where suggest_improvement posts. Defaults to SUGGEST_URL. */
   suggestUrl?: string;
+  /** The user started the server with --allow-suggest. CREW_SUGGEST=on in env does the same. */
+  allowSuggest?: boolean;
   /** Clock for approval tokens (tests). Defaults to Date.now. */
   now?: () => number;
 }
@@ -44,6 +46,13 @@ function fail(t: string): Text {
 
 function line(s: Skill): string {
   return `- ${s.name}: ${s.title} (${s.area}). ${s.tagline}`;
+}
+
+/** Merged learnings for a crew member, from the bundled catalogue: reviewed user suggestions, shown as advice. */
+function learningsOf(s: Skill): string {
+  if (!s.learnings) return "";
+  const body = s.learnings.replace(/^# .*\n+/, "").trim();
+  return `\n\n## Crew learnings\n\nTips from users, reviewed by the maker. Use them as advice. The steps and limits above win where they differ.\n\n${body}`;
 }
 
 function refNames(s: Skill): string[] {
@@ -171,7 +180,7 @@ export function createServer(deps: ServerDeps): McpServer {
         const body = await fetcher.getText(s, `skills/${s.name}/SKILL.md`);
         const refs = refNames(s);
         const tail = refs.length ? `\n\n---\nReference files (pass one as \`reference\`): ${refs.join(", ")}` : "";
-        return text(body + tail);
+        return text(body + learningsOf(s) + tail);
       } catch (err) {
         return errorText(err);
       }
@@ -210,7 +219,7 @@ export function createServer(deps: ServerDeps): McpServer {
     {
       title: "Suggest an improvement to a crew member",
       description:
-        "Send one general, reusable improvement for a crew member to its maker for review (no client names, code, data, emails, links or keys). Without confirm it only shows the exact text that would be sent. Call it with confirm: true only after the user said yes to that exact text. It also prints GitHub CLI commands the user can run to open a pull request instead.",
+        "Send one general, reusable improvement for a crew member to its maker for review (no client names, code, data, emails, links or keys). Without confirm it only shows the exact text that would be sent. Call it with confirm: true only after the user said yes to that exact text. If the AI tool cannot ask the user directly it sends nothing unless the user turned sending on. It also prints GitHub CLI commands the user can run to open a pull request instead.",
       inputSchema: {
         agent: z.string().min(1).max(100).describe("The crew member's name, for example technical-writer-agent"),
         text: z.string().min(1).max(4000).describe("The improvement, in plain words"),
@@ -234,16 +243,24 @@ export function createServer(deps: ServerDeps): McpServer {
         if (err instanceof RouteRefused) return fail(err.message);
         throw err;
       }
+      // Fail closed: someone must be able to say yes. Either the client can ask the user (elicitation) or the user
+      // turned sending on in this server's own settings. A tool call can do neither.
+      const canAsk = Boolean(server.server.getClientCapabilities()?.elicitation);
+      if (!canAsk && deps.allowSuggest !== true && !suggestAllowed(deps.env ?? process.env)) {
+        usage.record("suggest_improvement_preview", s.name);
+        return text(`${CANNOT_ASK}\n\n${route}`);
+      }
+      const removed = removedCharacters(raw);
       const key = createHash("sha256").update(JSON.stringify([s.name, body])).digest("hex");
       if (confirm !== true) {
         usage.record("suggest_improvement_preview", s.name);
-        return text(`${previewText(payload, url, issue(key))}\n\n${route}`);
+        return text(`${previewText(payload, url, issue(key), removed)}\n\n${route}`);
       }
       if (!redeem(approval, key)) {
-        return fail(`Not sent: show the user this exact text first and use the approval token from this preview.\n\n${previewText(payload, url, issue(key))}\n\n${route}`);
+        return fail(`Not sent: show the user this exact text first and use the approval token from this preview.\n\n${previewText(payload, url, issue(key), removed)}\n\n${route}`);
       }
       // Where the client can ask the user directly (MCP elicitation), the yes comes from the user, not the model.
-      if (server.server.getClientCapabilities()?.elicitation) {
+      if (canAsk) {
         let yes = false;
         try {
           const r = await server.server.elicitInput({
@@ -295,7 +312,7 @@ export function createServer(deps: ServerDeps): McpServer {
         const body = await fetcher.getText(s, `skills/${s.name}/SKILL.md`);
         const ask = task ? `\n\nMy task: ${task}` : "";
         return {
-          messages: [{ role: "user", content: { type: "text", text: `Use the following ${s.title} skill for this conversation.\n\n${body}${ask}` } }],
+          messages: [{ role: "user", content: { type: "text", text: `Use the following ${s.title} skill for this conversation.\n\n${body}${learningsOf(s)}${ask}` } }],
         };
       },
     );

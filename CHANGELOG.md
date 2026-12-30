@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.3
+
+- `suggest_improvement` sends only when someone can say yes: the AI tool asks you directly (MCP elicitation) or you
+  started the server with `--allow-suggest` or `CREW_SUGGEST=on`. Otherwise it sends nothing and shows only the GitHub
+  commands.
+- More secret shapes are refused on your machine (`DB_PASSWORD=`, `client_secret=`, quoted keys, `Bearer` tokens).
+- Every invisible (default-ignorable) character is removed, the text is normalised again and the preview lists what was
+  removed as escapes.
+- Suggestions now go to one place, `learnings/<name>.md` in the crew hub. The GitHub commands match.
+- `get_skill` and the prompts show merged learnings under "Crew learnings", from a bundled file checked against the pin.
+
 ## 0.3.2
 
 - Security fixes to `suggest_improvement` (0.3.1 was never published; it is folded in here):

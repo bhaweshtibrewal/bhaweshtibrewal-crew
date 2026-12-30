@@ -3,5 +3,6 @@
   "tag": "catalog-v3",
   "commit": "0b38f47908e540232cc1bc92b0a309143ff78241",
   "manifest_sha256": "23374e4c56e279e6d842a6db220c76726f24f7c3717d36a307dba08ff4f95e46",
-  "skills_json_sha256": "bc31625053f665fc3ec3ca4cae662f30ebd6b8174a3b01090c8647cd4ef98831"
+  "skills_json_sha256": "bc31625053f665fc3ec3ca4cae662f30ebd6b8174a3b01090c8647cd4ef98831",
+  "learnings_sha256": "3bf4c53f62b4873eeceb896f5cb4a3aa763be138cc9756a8c58bd98c914c2d89"
 }

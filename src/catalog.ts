@@ -36,6 +36,8 @@ export interface Skill {
   kind: string;
   bundle_sha256: string;
   files: ManifestFile[];
+  /** Merged learnings/<name>.md from the hub, when there is one. */
+  learnings?: string;
 }
 
 export interface Pin {
@@ -43,6 +45,7 @@ export interface Pin {
   tag: string;
   commit: string;
   manifest_sha256: string;
+  learnings_sha256: string;
 }
 
 export interface Catalog {
@@ -117,12 +120,33 @@ export function parseManifest(text: string): Map<string, Omit<Skill, "title" | "
   return out;
 }
 
+/** The bundled learnings (hub tools/sync_learnings.py --bundle): name -> Markdown text. */
+export function parseLearnings(text: string): Map<string, string> {
+  let doc: { schema?: unknown; learnings?: unknown };
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    throw new CatalogError("learnings file is not valid JSON");
+  }
+  if (doc?.schema !== 1 || !Array.isArray(doc.learnings)) throw new CatalogError("learnings schema is not 1 or has no list");
+  const out = new Map<string, string>();
+  for (const r of doc.learnings as Record<string, unknown>[]) {
+    if (typeof r?.name !== "string" || !NAME_RE.test(r.name) || out.has(r.name)) throw new CatalogError("bad or repeated name in the learnings file");
+    if (typeof r.text !== "string" || Buffer.byteLength(r.text) > MAX_FILE_BYTES) throw new CatalogError(`bad learnings text for ${r.name}`);
+    out.set(r.name, r.text);
+  }
+  return out;
+}
+
 export function loadCatalog(dir: string = defaultCatalogDir()): Catalog {
   const pin = JSON.parse(readFileSync(join(dir, "pin.json"), "utf8")) as Pin;
   const manifestText = readFileSync(join(dir, "manifest.json"));
   if (sha256Hex(manifestText) !== pin.manifest_sha256) throw new CatalogError("bundled manifest does not match pin.json");
   if (!REF_RE.test(pin.commit)) throw new CatalogError("pin.json commit is not a 40 character sha");
   const manifest = parseManifest(manifestText.toString("utf8"));
+  const learningsText = readFileSync(join(dir, "learnings.json"));
+  if (sha256Hex(learningsText) !== pin.learnings_sha256) throw new CatalogError("bundled learnings do not match pin.json");
+  const learnings = parseLearnings(learningsText.toString("utf8"));
   const crew = JSON.parse(readFileSync(join(dir, "crew.json"), "utf8")) as { skills: Record<string, unknown>[] };
   const skills: Skill[] = [];
   for (const c of crew.skills) {
@@ -136,6 +160,7 @@ export function loadCatalog(dir: string = defaultCatalogDir()): Catalog {
       description: String(c.description ?? ""),
       keywords: Array.isArray(c.keywords) ? c.keywords.map(String) : [],
       type: String(c.type ?? ""),
+      learnings: learnings.get(m.name),
     });
   }
   skills.sort((a, b) => a.name.localeCompare(b.name));

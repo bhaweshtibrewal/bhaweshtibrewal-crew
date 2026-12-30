@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cpSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CatalogError, defaultCatalogDir, loadCatalog, parseManifest, isSafeSkillPath } from "../dist/catalog.js";
+import { CatalogError, defaultCatalogDir, loadCatalog, parseLearnings, parseManifest, sha256Hex, isSafeSkillPath } from "../dist/catalog.js";
 import { tempDir } from "./helpers.mjs";
 
 test("bundled catalogue parses, matches its pin and lists the crew", () => {
@@ -23,6 +23,19 @@ test("a changed bundled manifest is refused by the pin check", () => {
   const p = join(dir, "manifest.json");
   writeFileSync(p, readFileSync(p, "utf8").replace('"schema": 1', '"schema": 1 '));
   assert.throws(() => loadCatalog(dir), CatalogError);
+});
+
+test("bundled learnings are checked against the pin and reach only their own crew member", () => {
+  const dir = tempDir("cat");
+  cpSync(defaultCatalogDir(), dir, { recursive: true });
+  const body = JSON.stringify({ schema: 1, learnings: [{ name: "frontier-mode", text: "tip" }] });
+  writeFileSync(join(dir, "learnings.json"), body);
+  assert.throws(() => loadCatalog(dir), /learnings do not match/);
+  const pin = JSON.parse(readFileSync(join(dir, "pin.json"), "utf8"));
+  writeFileSync(join(dir, "pin.json"), JSON.stringify({ ...pin, learnings_sha256: sha256Hex(body) }));
+  const c = loadCatalog(dir);
+  assert.deepEqual(c.skills.filter((s) => s.learnings).map((s) => [s.name, s.learnings]), [["frontier-mode", "tip"]]);
+  assert.throws(() => parseLearnings('{"schema":1,"learnings":[{"name":"../x","text":"t"}]}'), CatalogError);
 });
 
 function oneSkillManifest(mut) {

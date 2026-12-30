@@ -3,6 +3,8 @@ export interface Args {
   cmd?: string;
   only?: string;
   open: boolean;
+  /** The user's own yes to sending suggestions where the AI tool cannot ask them. */
+  allowSuggest?: boolean;
   help: boolean;
   version: boolean;
 }
@@ -16,6 +18,7 @@ export function parseArgs(argv: string[], env: NodeJS.ProcessEnv = process.env):
     if (a === "--help" || a === "-h" || a === "help") out.help = true;
     else if (a === "--version" || a === "-v") out.version = true;
     else if (a === "--open") out.open = true;
+    else if (a === "--allow-suggest") out.allowSuggest = true;
     else if (a === "--only") {
       const v = argv[++i];
       if (v === undefined || v.startsWith("--")) throw new ArgsError("--only needs a value, for example --only technical-writer-agent");

@@ -13,6 +13,8 @@ test("parseArgs reads --only, --only=, --open and the CREW_ONLY fallback", () =>
   const d = parseArgs(["dashboard", "--open"], {});
   assert.equal(d.cmd, "dashboard");
   assert.equal(d.open, true);
+  assert.equal(parseArgs(["--allow-suggest"], {}).allowSuggest, true);
+  assert.equal(d.allowSuggest, undefined);
   assert.throws(() => parseArgs(["--only"], {}), ArgsError);
   assert.throws(() => parseArgs(["--nope"], {}), ArgsError);
 });

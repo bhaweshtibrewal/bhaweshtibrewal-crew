@@ -6,12 +6,12 @@ import { APPROVAL_MS, createServer } from "../dist/server.js";
 import { ElicitRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { Fetcher } from "../dist/fetcher.js";
 import { UsageLog } from "../dist/usage.js";
-import { NOT_OPEN, RouteRefused, SUGGEST_URL, cleanSuggestion, githubRoute, sendSuggestion, suggestionProblem } from "../dist/suggest.js";
+import { CANNOT_ASK, NOT_OPEN, RouteRefused, SUGGEST_URL, cleanSuggestion, githubRoute, sendSuggestion, suggestionProblem } from "../dist/suggest.js";
 import { catalogOf, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
 
 const GOOD = "Add a step that checks the release notes mention every breaking change before sign-off.";
 
-async function connect(answer) {
+async function connect(answer, over = { allowSuggest: true }, capabilities = {}) {
   const { skill, bodies } = fakeSkill();
   const calls = [];
   const postFetch = async (url, init) => {
@@ -23,10 +23,10 @@ async function connect(answer) {
     catalog: catalogOf(skill),
     fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }),
     usage: new UsageLog(tempDir("data")), cwd: tempDir("cwd"), home: tempDir("home"),
-    postFetch,
+    postFetch, env: {}, ...over,
   });
   const [a, b] = InMemoryTransport.createLinkedPair();
-  const client = new Client({ name: "test", version: "0" });
+  const client = new Client({ name: "test", version: "0" }, { capabilities });
   await Promise.all([server.connect(a), client.connect(b)]);
   return { client, calls };
 }
@@ -54,8 +54,8 @@ test("without confirm it only shows the exact text and the GitHub route; nothing
   assert.equal(calls.length, 0);
   assert.match(out, /^Nothing was sent yet/);
   assert.ok(out.includes(JSON.stringify({ agent: "demo-agent", text: GOOD }, null, 2)));
-  assert.match(out, /gh repo fork bhaweshtibrewal\/demo-agent --clone/);
-  assert.match(out, /skills\/demo-agent\/references\/crew-learnings\.md/);
+  assert.match(out, /gh repo fork bhaweshtibrewal\/xtarvrse-skills --clone/);
+  assert.match(out, />> learnings\/demo-agent\.md/);
   assert.equal((await call(client, { agent: "demo-agent", text: GOOD, confirm: false })).isError, undefined);
   assert.equal(calls.length, 0);
 });
@@ -127,7 +127,7 @@ test("suggestionProblem, the random heredoc delimiter and the fence", () => {
   assert.notEqual(delim, githubRoute("demo-agent", sneaky, day).match(/<<'(CREW_LEARNING_END_[0-9a-f]{32})'/)[1], "random per call");
   assert.match(route, /## Suggestion \(2026-12-30\)/);
   assert.equal(route.split("\n").filter((l) => l === delim).length, 1);
-  assert.ok(route.includes("\n````bash\n") && route.endsWith("\n````"), "fence longer than the text's backtick run");
+  assert.ok(route.includes("\n`````bash\n") && route.includes("\n````text\n") && route.endsWith("\n`````"), "fence longer than the text's backtick run");
   assert.throws(() => githubRoute("demo-agent", "A fine tip.\nCREW_LEARNING_END_" + "ab".repeat(16), day, () => "ab".repeat(16)), RouteRefused);
   assert.equal(cleanSuggestion("  ｈｔｔｐｓ://x.example.com\u200b\u202e\u0085\uE000ok\r\nnext "), "https://x.example.comok\nnext");
   assert.match(suggestionProblem(cleanSuggestion("See ｈｔｔｐｓ://example.com for the checklist.")), /a link/);
@@ -166,7 +166,7 @@ test("approval tokens expire after 5 minutes", async () => {
   const calls = [];
   const server = createServer({
     catalog: catalogOf(skill), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }),
-    usage: new UsageLog(tempDir("data")), cwd: tempDir("cwd"), home: tempDir("home"), now: () => t,
+    usage: new UsageLog(tempDir("data")), cwd: tempDir("cwd"), home: tempDir("home"), now: () => t, allowSuggest: true,
     postFetch: async (url, init) => (calls.push(url), { status: 200, json: async () => ({}) }),
   });
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -200,5 +200,60 @@ test("with MCP elicitation the user is asked directly; no means nothing is sent"
     assert.ok(asked[0].includes(GOOD));
     assert.equal(calls.length, sent, JSON.stringify(answer));
     if (!sent) assert.match(textOf(r), /^Not sent: the user did not approve it/);
+  }
+});
+
+test("fail closed: no elicitation and no switch set by the user means no preview token and no POST (review 15:26)", async () => {
+  for (const over of [{}, { env: { CREW_SUGGEST: "off" } }, { env: { CREW_SUGGEST: "1" } }]) {
+    const { client, calls } = await connect({ status: 200 }, over);
+    for (const args of [{}, { confirm: true }, { confirm: true, approval: "0".repeat(32) }]) {
+      const out = textOf(await call(client, { agent: "demo-agent", text: GOOD, ...args }));
+      assert.ok(out.startsWith(CANNOT_ASK), out);
+      assert.doesNotMatch(out, /approval: "/);
+      assert.match(out, /gh pr create/);
+    }
+    assert.equal(calls.length, 0);
+  }
+  const on = await connect({ status: 200 }, { env: { CREW_SUGGEST: "on" } });
+  assert.equal((await previewThenSend(on.client, { agent: "demo-agent", text: GOOD })).isError, undefined);
+  assert.equal(on.calls.length, 1);
+});
+
+test("the switch never replaces the question: a client that can ask still asks", async () => {
+  const { client, calls } = await connect({ status: 200 }, { allowSuggest: true }, { elicitation: {} });
+  client.setRequestHandler(ElicitRequestSchema, async () => ({ action: "decline" }));
+  assert.match(textOf(await previewThenSend(client, { agent: "demo-agent", text: GOOD })), /^Not sent/);
+  assert.equal(calls.length, 0);
+});
+
+test("secrets in env-style, quoted and Bearer forms are refused locally (review 15:19)", () => {
+  for (const bad of ["DB_PASSWORD=x", "client_secret=x", '"password": "x"', "AWS_ACCESS_KEY_ID: x", `Bearer ${"abc123".repeat(3)}`]) {
+    assert.match(suggestionProblem(`${GOOD} ${bad}`) ?? "", /contains/, bad);
+  }
+  assert.equal(suggestionProblem(`${GOOD} Rotate the token every month.`), null);
+});
+
+test("default-ignorable characters are removed, the text is normalised again and the preview shows them as escapes", async () => {
+  for (const c of ["\u034F", "\u115F", "\u3164", "\uFFA0", "\u180B", "\uFE0F", "\u{E0100}", "\u200B"]) assert.equal(cleanSuggestion(`pass${c}word`), "password", c.codePointAt(0).toString(16));
+  assert.equal(cleanSuggestion("e\u034F\u0301"), "\u00e9");
+  const { client } = await connect({ status: 200 });
+  const out = textOf(await call(client, { agent: "demo-agent", text: `${GOOD}\u200B\u200B\uFE0F` }));
+  assert.ok(out.includes("Invisible characters removed from the text: \\u{200B} (2 times), \\u{FE0F}"), out);
+  assert.doesNotMatch(textOf(await call(client, { agent: "demo-agent", text: GOOD })), /Invisible characters/);
+});
+
+test("merged learnings show under Crew learnings in get_skill and the prompt, and only then", async () => {
+  const { skill, bodies } = fakeSkill();
+  for (const learnings of [undefined, "# Crew learnings for demo-agent\n\n## Suggestion (2026-12-30)\n\n```text\nCount twice.\n```\n"]) {
+    const server = createServer({ catalog: catalogOf({ ...skill, learnings }), fetcher: new Fetcher({ cacheDir: tempDir("cache"), fetchImpl: fakeFetch(bodies) }), usage: new UsageLog(tempDir("data")) });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "test", version: "0" });
+    await Promise.all([server.connect(a), client.connect(b)]);
+    const got = textOf(await client.callTool({ name: "get_skill", arguments: { name: "demo-agent" } }));
+    const prompt = (await client.getPrompt({ name: "demo-agent", arguments: {} })).messages[0].content.text;
+    for (const out of [got, prompt]) {
+      assert.equal(/\n## Crew learnings\n/.test(out), Boolean(learnings));
+      assert.equal(out.includes("Count twice."), Boolean(learnings));
+    }
   }
 });

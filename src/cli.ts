@@ -20,6 +20,8 @@ const HELP = `bhaweshtibrewal-crew ${VERSION}
 Usage:
   bhaweshtibrewal-crew                    start the MCP server on stdio (what your agent runs)
   bhaweshtibrewal-crew --only <a>[,<b>]   offer only those crew members (tools, prompts, resources)
+  bhaweshtibrewal-crew --allow-suggest    let suggest_improvement send after you approve the text in chat, for AI tools
+                                          that cannot ask you directly (off by default)
   bhaweshtibrewal-crew dashboard          show your local usage at a 127.0.0.1 link
   bhaweshtibrewal-crew dashboard --open   the same, and open the link in your browser
   bhaweshtibrewal-crew join               get new AI agents first: asks for your email, shows what it sends, sends only on "yes"
@@ -28,6 +30,7 @@ Usage:
 
 Environment:
   CREW_ONLY=<a>[,<b>]   same as --only (the flag wins when both are set)
+  CREW_SUGGEST=on       same as --allow-suggest
   CREW_OFFLINE=1        never use the network, read the cache only
   CREW_HOME=<dir>       keep the cache and the usage log under <dir>
   CREW_NO_TIPS=1        never show the one-time sign-up tip
@@ -83,7 +86,7 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
   const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: process.env.CREW_OFFLINE === "1" });
-  const server = createServer({ catalog, fetcher, usage, tipDir: dirs.data });
+  const server = createServer({ catalog, fetcher, usage, tipDir: dirs.data, allowSuggest: args.allowSuggest });
   await server.connect(new StdioServerTransport());
 }
 
