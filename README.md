@@ -124,7 +124,7 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by
   hash in your cache folder and checked again on every read.
 - After the first read a skill works offline. Set `CREW_OFFLINE=1` to never use the network.
-- A skill that also adds hooks (Frontier Mode, the crew lead) is never written by `install_skill`. It answers with the
+- A skill that also adds hooks (Frontier Mode, the operating mode any agent can run in) is never written by `install_skill`. It answers with the
   two Claude Code lines that install the whole plugin: `/plugin marketplace add bhaweshtibrewal/frontier-mode`, then
   `/plugin install frontier-mode@frontier-mode`. Read what it changes first.
 
