@@ -37,6 +37,13 @@ export function catalogOf(...skills) {
   return { pin: { hub: "h", tag: "catalog-v1", commit: "b".repeat(40), manifest_sha256: "" }, skills, byName: new Map(skills.map((s) => [s.name, s])) };
 }
 
+/** Installs the way an AI tool has to: a dry run, then the same call with its one-time code. */
+export async function installTwice(call, args) {
+  const dry = await call("install_skill", args);
+  const text = dry.text ?? dry.content[0].text;
+  return call("install_skill", { ...args, confirm: true, approval: codeIn(text) });
+}
+
 /** The one-time code a dry run hands out. */
 export function codeIn(text) {
   return /approval: "([0-9a-f]{32})"/.exec(text)?.[1];

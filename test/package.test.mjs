@@ -19,6 +19,7 @@ test("registry file, package and server agree on name and version", () => {
 
 test("the fixed-version command in the README is this version", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  assert.equal(/^claude mcp add .*$/m.exec(readme)[0], `claude mcp add crew -- npx -y bhaweshtibrewal-crew@${pkg.version} --read-only --pack founder`, "the first install command: fixed version, read-only, the founder pack");
   assert.deepEqual([...readme.matchAll(/bhaweshtibrewal-crew@([\d.]+\d)/g)].map((m) => m[1]), [pkg.version]);
 });
 
@@ -35,6 +36,10 @@ test("the tool table in the README holds exactly the tools in the code", () => {
   const registered = [...read("src/server.ts").matchAll(/registerTool\(\s*"(\w+)"/g)].map((m) => m[1]);
   assert.ok(registered.length > 0);
   assert.deepEqual(listed.sort(), registered.sort());
+});
+
+test("NOTICE carries the product's own name", () => {
+  assert.match(readFileSync(new URL("../NOTICE", import.meta.url), "utf8"), /^Bhawesh Tibrewal's AI Crew MCP, Copyright 2026 Bhawesh Tibrewal\.\n/);
 });
 
 test("glama.json names the maintainer", () => {

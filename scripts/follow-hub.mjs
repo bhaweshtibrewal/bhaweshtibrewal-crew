@@ -146,7 +146,7 @@ export function bundleLearnings(files) {
 }
 
 async function checkFiles(members, file) {
-  const jobs = members.flatMap((m) => m.files.map((f) => [m, f]));
+  const jobs = members.flatMap((m) => [...m.files, ...(m.helpers ?? [])].map((f) => [m, f]));
   const worker = async () => {
     for (let j = jobs.pop(); j; j = jobs.pop()) {
       const [m, f] = j, data = await file(m.repo, m.ref, f.path);
@@ -216,7 +216,8 @@ export async function plan(root, hub, net = network) {
   const oldCrew = JSON.parse(here("catalog/crew.json"));
   const crew = fresh ? crewFrom(skillsJson, next) : oldCrew;
   const added = [...next.keys()].filter((n) => !old.has(n)), left = [...old.keys()].filter((n) => !next.has(n));
-  const moved = [...next.keys()].filter((n) => old.has(n) && JSON.stringify(old.get(n)) !== JSON.stringify(next.get(n)));
+  const print = (m) => JSON.stringify({ ...m, helpers: m.helpers ?? [] }); // no list yet is the same as an empty one
+  const moved = [...next.keys()].filter((n) => old.has(n) && print(old.get(n)) !== print(next.get(n)));
   await checkFiles([...added, ...moved].map((n) => next.get(n)), net.file);
   if (added.length + moved.length) notes.push(`${added.length + moved.length} new or updated members: every file at its pinned commit has the manifest's sha256 and size.`);
 
@@ -263,15 +264,17 @@ export async function plan(root, hub, net = network) {
     [/(at tag `)catalog-v\d+(?=`)/, hub.tag],
     [/(\[!\[Version )\d+\.\d+\.\d+(?=\])/, version],
     [/(badge\/version-)\d+\.\d+\.\d+(?=-)/, version],
-    [/(npx -y bhaweshtibrewal-crew@)\d+\.\d+\.\d+(?=`)/, version]));
+    [/(npx -y bhaweshtibrewal-crew@)\d+\.\d+\.\d+(?= --read-only --pack founder\n)/, version]));
 
   const titles = new Map([...oldCrew.skills, ...crew.skills].map((s) => [s.name, s.title]));
-  const upgraded = moved.filter((n) => old.get(n).version !== next.get(n).version), same = moved.filter((n) => old.get(n).version === next.get(n).version);
+  const upgraded = moved.filter((n) => old.get(n).version !== next.get(n).version), still = moved.filter((n) => old.get(n).version === next.get(n).version);
+  const same = still.filter((n) => old.get(n).ref !== next.get(n).ref), listed = still.length - same.length;
   let entry = `## ${version}\n\n`;
   if (fresh) entry += bullet(`New crew catalogue (\`${hub.tag}\`): ${size} agents.`);
   if (added.length) entry += bullet(`New members: ${names(added, titles)}.`);
   if (upgraded.length) entry += bullet(upgraded.length > 25 ? `${upgraded.length} members updated.` : `Updated members (${upgraded.length}): ${names(upgraded, titles)}.`);
   if (same.length) entry += bullet(`Same version, newer commit: ${same.length > 25 ? `${same.length} members` : names(same, titles)}.`);
+  if (listed) entry += bullet(`Helper scripts and tables are now listed with their sha256 for ${listed} member${listed === 1 ? "" : "s"}.`);
   if (left.length) entry += bullet(`No longer in the crew: ${names(left, titles)}.`);
   if (taught.length) entry += bullet(`Crew learnings updated for: ${names(taught, titles)}.`);
   if (!here("CHANGELOG.md").startsWith("# Changelog\n\n## ")) stop("CHANGELOG.md does not start with a version entry");

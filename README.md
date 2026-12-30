@@ -14,13 +14,15 @@ against a pinned sha256 before use. Nothing is hosted, there is no sign-in and y
 
 **Free for commercial use (Apache-2.0).**
 
-A founder? Start with seven agents: positioning, homepage, launch, sales, support, product and finance. In Claude Code:
+New here? Start with the careful version: a fixed version that only reads, with seven agents for a founder (positioning, homepage,
+launch, sales, support, product and finance). In Claude Code:
 
 ```bash
-claude mcp add crew -- npx -y bhaweshtibrewal-crew --pack founder
+claude mcp add crew -- npx -y bhaweshtibrewal-crew@0.4.0 --read-only --pack founder
 ```
 
-Want the whole crew? Leave out `--pack founder`. Want a fixed version? Use `npx -y bhaweshtibrewal-crew@0.4.0`.
+`--read-only` leaves out every tool that installs, removes, writes or sends. Happy with it? Take out `--read-only` to install agents
+too, `--pack founder` for the whole crew and the version number to follow new versions.
 
 Published from GitHub Actions with npm provenance. Check it: `npm install bhaweshtibrewal-crew && npm audit signatures`.
 
@@ -89,21 +91,30 @@ In a container `install_skill` writes inside the container, so use `get_skill` t
 | `search_crew` | You know a word or a part of a name, for example "seo" or "invoice". It ranks the matches. Rare words count more than common ones. |
 | `list_crew` | Browse one area (marketing, engineering, sales and the rest) or everyone, the founder starter pack first. |
 | `get_skill` | Returns a crew member's `SKILL.md`, or one of its reference files when you pass `reference`. Improvements from users that the maker merged appear under "Crew learnings". |
-| `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). Dry run by default: it lists the files. It writes only with `confirm: true`, and replaces an existing folder only with `overwrite: true`. |
+| `install_skill` | Writes a skill folder into `./.claude/skills/` (`target: "project"`) or `~/.claude/skills/` (`target: "user"`). The first call writes nothing: it lists the files and the folder. Then it needs your yes. Helper scripts and tables are listed apart with their sha256 and never run. They are written only with `include_scripts: true`. It replaces an existing folder only with `overwrite: true` and keeps a backup. |
 | `installed_crew` | Shows which crew members are installed in this project and for you, which version each one is and whether its files were changed since. It only reads. |
 | `remove_skill` | Takes an installed crew member out again. It deletes nothing: the folder moves to `skills-backup/` beside the skills folder. First it lists the files that would go, then it needs your yes. It touches only folders this server installed. If you changed or added files it stops, unless you say `keep_changes: true`: then they go to the backup too. |
 | `company_card` | Shows or writes `COMPANY.md` in your project: what you sell, for whom, what they use instead, price, proof with its source, voice and what you never say. Every crew member is told to read it before asking you. It writes only after your yes to the exact text. To replace a card it also needs `overwrite: true` and keeps a backup. This server sends it nowhere. |
 | `suggest_improvement` | Sends one general improvement for a crew member back to its maker for review. Without `confirm: true` it only shows the exact text it would send (agent name and text, nothing else), a single-use approval token valid for 5 minutes, plus GitHub CLI commands to open a pull request yourself. It sends only with `confirm: true` and the token from the preview of that exact text; AI tools that support MCP elicitation also ask you directly. In a tool that cannot ask you, it sends nothing and shows only the GitHub commands, unless you start the server with `--allow-suggest` or set `CREW_SUGGEST=on`. Emails, links, keys and anything that looks like a password are refused before anything is sent. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/ |
 
-`remove_skill` and `company_card` work in two steps. The first call changes nothing and gives a one-time code for exactly what it showed.
-The second call needs that code, so nothing else can be moved or written with it. It is valid for 5 minutes. AI tools that support MCP
+`install_skill`, `remove_skill` and `company_card` work in two steps. The first call changes nothing and gives a one-time code for exactly what it showed.
+The second call needs that code, so nothing can be installed, moved or written on a first call and nothing else than what was shown. It is valid for 5 minutes. AI tools that support MCP
 elicitation also ask you directly.
+
+Some agents come with helper scripts or tables. `get_skill`, the prompts and the resources say so and that nothing was run: this
+server never runs one. When the catalogue in your version lists them with a sha256, `install_skill` can write them too.
 
 It also offers one MCP prompt per crew member (named after the skill, with an optional `task`) and a resource per
 skill at `crew://skill/<name>`. The old `xtarvrse://skill/<name>` addresses still answer in 0.4 and go away in 0.5.0.
 
 Try asking your agent: "Which crew member fits writing release notes?", then "Read that skill and follow it".
 Later: "Which crew members have I installed?" or "Take the launch planner out again".
+
+## Read-only: try it first
+
+Add `--read-only` (or set `CREW_READ_ONLY=1`). Your AI tool is then not offered `install_skill`, `remove_skill` or `suggest_improvement`,
+`company_card` only shows the card and no tip appears. You can still list, search and read every agent and see what is installed. The
+server keeps its cache of checked files and its usage log in its own data folder, as always.
 
 ## Start with a pack
 
@@ -149,10 +160,23 @@ npx -y bhaweshtibrewal-crew join
 ```
 
 `join` asks for your email (name and company are optional), prints exactly what it will send and where
-(https://signup.xtarvrse.com), and sends only after you type `yes`. You confirm by the link in one email; every email
+(https://signup.xtarvrse.com/join), and sends only after you type `yes`. You confirm by the link in one email; every email
 has an unsubscribe link. Privacy notice: https://bhaweshtibrewal.com/ai-agents/privacy/. The
 dashboard can show the same box. Nothing leaves your machine unless you submit it. The server shows a one-line tip about
 `join` once per machine; `CREW_NO_TIPS=1` turns it off.
+
+## What leaves your machine
+
+| Address | What is sent | When |
+|---|---|---|
+| `https://registry.npmjs.org/` | The package name and version you ask for. Sent by `npx`, not by this server | When `npx` starts the server and has to look up or download the package |
+| `https://raw.githubusercontent.com/` | A plain read of one public file. The address names the agent, the file and the pinned commit | The first time an agent's file is needed. After that it comes from the cache on your machine |
+| `https://signup.xtarvrse.com/join` | Your email, your name and company if you typed them, the word `mcp` as the source and your consent | Only when you type `yes` in `join` or press Send in the dashboard |
+| `https://signup.xtarvrse.com/suggest` | The agent's name and the exact text you saw | Only when `suggest_improvement` is called with the one-time code of the text you were shown, after your yes |
+
+Nothing else. There is no telemetry. As with any web request, these services see your IP address. The code refuses every other address and
+a test compares it with this table. `CREW_OFFLINE=1` closes everything this server can reach: agents come from the cache only, `join` and
+`suggest_improvement` say that nothing was sent. `npx` is its own program: `npx --offline` keeps it off the network once the package is there.
 
 ## How files are checked
 
@@ -161,7 +185,7 @@ dashboard can show the same box. Nothing leaves your machine unless you submit i
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by
   hash in your cache folder and checked again on every read.
-- After the first read a skill works offline. Set `CREW_OFFLINE=1` to never use the network.
+- After the first read a skill works offline.
 - A skill that also adds hooks (Frontier Mode, the operating mode any agent can run in) is never written by `install_skill`. It answers with the
   two Claude Code lines that install the whole plugin: `/plugin marketplace add bhaweshtibrewal/frontier-mode`, then
   `/plugin install frontier-mode@frontier-mode`. Read what it changes first.

@@ -1,6 +1,7 @@
-// Writes a skill folder into .claude/skills/ (project) or ~/.claude/skills/ (user), only when the call passes
-// confirm: true. Without it the call is a dry run that lists what would be written. Every file is fetched and
-// verified before the first one is written.
+// Writes a skill folder into .claude/skills/ (project) or ~/.claude/skills/ (user), only with confirm: true. Without it
+// this is a dry run that lists what would be written. server.ts passes confirm only after the one-time code of that dry
+// run came back. Every file is fetched and verified before the first one is written. Helper files (scripts, tables) are
+// written only with includeScripts, never as executables.
 //
 // Symlinks are refused: every existing path component from the trusted root (the working folder or the home
 // folder) down to each destination is checked with lstat, and the real path of the deepest existing folder must
@@ -12,9 +13,9 @@ import { lstat, mkdir, open, realpath, rename, unlink } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import type { Skill } from "./catalog.js";
+import { type HelperFile, INVISIBLE, type ManifestFile, type Skill } from "./catalog.js";
 import type { Fetcher } from "./fetcher.js";
-import { writeRecord } from "./records.js";
+import { filesInFolder, writeRecord } from "./records.js";
 
 export type Target = "project" | "user";
 
@@ -23,6 +24,8 @@ export interface InstallRequest {
   target: Target;
   confirm?: boolean;
   overwrite?: boolean;
+  /** Write the helper files too. */
+  includeScripts?: boolean;
   cwd?: string;
   home?: string;
   /** Where to note the install, so installed_crew and remove_skill know the folder later. */
@@ -34,9 +37,13 @@ export interface InstallResult {
   written: boolean;
   dryRun: boolean;
   folder: string;
-  files: { path: string; bytes: number }[];
+  /** What is written, helpers included when they were asked for. Paths inside the folder. */
+  files: ManifestFile[];
+  /** The helper files this member has, written or not. Undefined: the catalogue does not say. */
+  helpers?: HelperFile[];
+  /** A folder of this name is there already. */
+  present: boolean;
   backup?: string;
-  note: string;
 }
 
 export class InstallRefused extends Error {}
@@ -149,6 +156,15 @@ export async function backupPlace(root: string, folder: string, now: Date): Prom
   return place;
 }
 
+/** Text a person can check: UTF-8 without invisible characters. */
+function readable(data: Uint8Array): boolean {
+  try {
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(data).replaceAll("\r\n", "\n").search(INVISIBLE) < 0;
+  } catch {
+    return false;
+  }
+}
+
 export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promise<InstallResult> {
   const { skill } = req;
   if (skill.kind !== "instructions") {
@@ -163,8 +179,8 @@ export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promi
   }
   const root = trustedRoot(req.target, req.cwd, req.home);
   const folder = join(root, ...SKILLS_DIR, skill.name);
-  const prefix = `skills/${skill.name}/`;
-  const files = skill.files.map((f) => ({ path: f.path.slice(prefix.length), bytes: f.bytes }));
+  const helpers = skill.helpers && filesInFolder(skill, skill.helpers);
+  const files: ManifestFile[] = [...filesInFolder(skill, skill.files), ...(req.includeScripts ? (helpers ?? []) : [])];
   const dests = files.map((f) => {
     const dest = resolve(folder, f.path);
     if (!dest.startsWith(folder + sep)) throw new InstallRefused(`unsafe path ${f.path}`);
@@ -176,38 +192,28 @@ export async function installSkill(req: InstallRequest, fetcher: Fetcher): Promi
   for (const d of dests) await checkPath(root, d);
   const present = (await lstatOrNull(folder)) !== null;
 
-  if (!req.confirm) {
-    return {
-      written: false,
-      dryRun: true,
-      folder: realFolder,
-      files,
-      note:
-        `Dry run. Nothing was written. Call again with confirm: true to write ${files.length} files.` +
-        (present ? " The folder already exists: pass overwrite: true as well to move it aside and write a fresh copy." : ""),
-    };
-  }
+  if (!req.confirm) return { written: false, dryRun: true, folder: realFolder, files, helpers, present };
   if (present && !req.overwrite) {
     throw new InstallRefused(`${realFolder} already exists. Pass overwrite: true as well as confirm: true to replace it (the old folder is kept as a backup).`);
   }
-  const data = await fetcher.getAll(skill); // throws before any write if one file fails its check
+  const data = await fetcher.getAll(skill, req.includeScripts); // throws before any write if one file fails its check
+  const bodies = files.map((x) => data.get(`skills/${skill.name}/${x.path}`)!);
+  for (const [i, x] of files.entries()) {
+    if (i < skill.files.length) continue;
+    const helper = helpers![i - skill.files.length];
+    if (helper.kind === "data" && bodies[i].subarray(0, 2).toString() === "#!") throw new InstallRefused(`Refused: ${x.path} is listed as data but is a script. Nothing was written.`);
+    if (!readable(bodies[i])) {
+      throw new InstallRefused(`Refused: ${x.path} is not plain text or has characters nobody can see. Nothing was written. Without include_scripts the member installs without its helper files.`);
+    }
+  }
 
   let backup: string | undefined;
   if (present) {
     backup = await backupPlace(root, folder, req.now ?? new Date());
     await rename(folder, backup);
   }
-  for (const [i, f] of skill.files.entries()) await writeSafely(root, dests[i], data.get(f.path)!);
+  for (const [i, body] of bodies.entries()) await writeSafely(root, dests[i], body);
   // Without the note the folder is still known by the sha256 of its files, so a failed note never fails the install.
-  if (req.dataDir) await writeRecord(req.dataDir, realFolder, skill).catch(() => {});
-  return {
-    written: true,
-    dryRun: false,
-    folder: realFolder,
-    files,
-    backup,
-    note:
-      `Wrote ${files.length} files. Restart or reload your agent to pick up the skill.` +
-      (backup ? ` The old folder was moved to ${backup}. Delete it once you are happy.` : ""),
-  };
+  if (req.dataDir) await writeRecord(req.dataDir, realFolder, skill, files).catch(() => {});
+  return { written: true, dryRun: false, folder: realFolder, files, helpers, present, backup };
 }

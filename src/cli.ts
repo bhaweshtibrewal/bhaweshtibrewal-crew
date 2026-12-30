@@ -2,6 +2,7 @@
 // npx bhaweshtibrewal-crew                       start the MCP server on stdio
 // npx bhaweshtibrewal-crew --only a,b            the same, limited to those crew members
 // npx bhaweshtibrewal-crew --pack founder        the same, limited to a starter pack
+// npx bhaweshtibrewal-crew --read-only           the same, without the tools that install, write, remove or send
 // npx bhaweshtibrewal-crew dashboard [--open]    show the local usage dashboard (prints a 127.0.0.1 link)
 // npx bhaweshtibrewal-crew join                  opt in to news about new agents (asks first, sends only on "yes")
 // stdout belongs to the MCP protocol, so every message from this file goes to stderr.
@@ -11,6 +12,7 @@ import { ArgsError, parseArgs } from "./args.js";
 import { CatalogError, loadCatalog, parseOnly, restrictCatalog } from "./catalog.js";
 import { startDashboard } from "./dashboard.js";
 import { Fetcher } from "./fetcher.js";
+import { isOffline, netFetch } from "./net.js";
 import { findPack, loadPacks, packCatalog } from "./packs.js";
 import { defaultDirs } from "./paths.js";
 import { createServer, VERSION } from "./server.js";
@@ -23,6 +25,8 @@ Usage:
   bhaweshtibrewal-crew                    start the MCP server on stdio (what your agent runs)
   bhaweshtibrewal-crew --only <a>[,<b>]   offer only those crew members (tools, prompts, resources)
   bhaweshtibrewal-crew --pack founder     offer only the founder starter pack: seven members for one person with a product
+  bhaweshtibrewal-crew --read-only        only read: no installing, no removing, no writing of the company card,
+                                          no suggestions and no tips (it beats --allow-suggest)
   bhaweshtibrewal-crew --allow-suggest    let suggest_improvement send after you approve the text in chat, for AI tools
                                           that cannot ask you directly (off by default)
   bhaweshtibrewal-crew dashboard          show your local usage at a 127.0.0.1 link
@@ -35,7 +39,8 @@ Environment:
   CREW_ONLY=<a>[,<b>]   same as --only (the flag wins when both are set)
   CREW_PACK=founder     same as --pack founder (a flag wins over both variables)
   CREW_SUGGEST=on       same as --allow-suggest
-  CREW_OFFLINE=1        never use the network, read the cache only
+  CREW_READ_ONLY=1      same as --read-only
+  CREW_OFFLINE=1        never use the network: agents come from the cache, join and suggestions send nothing
   CREW_HOME=<dir>       keep the cache, the usage log and the install records under <dir>
   CREW_NO_TIPS=1        never show the one-time sign-up tip
 `;
@@ -45,13 +50,15 @@ function welcome(count: number): string {
   return `Bhawesh Tibrewal's AI Crew: ${count} free, open-source AI agents, each one the lead for its own job.
 Made by Bhawesh Tibrewal. MCP server ${VERSION}.
 
-This command is started by your AI tool, not by hand. Connect it once:
+This command is started by your AI tool, not by hand. Connect it once.
 
+New here? This one is a fixed version that only reads, with seven agents for a founder:
+  claude mcp add crew -- npx -y bhaweshtibrewal-crew@${VERSION} --read-only --pack founder
+
+The whole crew, which can also install an agent after your yes:
   Claude Code      claude mcp add crew -- npx -y bhaweshtibrewal-crew
   Codex            codex mcp add crew -- npx -y bhaweshtibrewal-crew
   Other MCP apps   command: npx   arguments: -y bhaweshtibrewal-crew
-
-A founder? Start with seven: add --pack founder at the end of that line.
 
 Then ask your AI tool: "Which crew member should do this?"
 
@@ -96,7 +103,8 @@ async function main(argv: string[]): Promise<void> {
       input: process.stdin,
       output: process.stderr,
       isTTY: Boolean(process.stdin.isTTY),
-      fetch: (url, init) => fetch(url, init),
+      fetch: netFetch(),
+      offline: isOffline(),
     });
     return;
   }
@@ -108,7 +116,7 @@ async function main(argv: string[]): Promise<void> {
   const catalog = pack ? packCatalog(full, pack) : only ? restrictCatalog(full, only) : full;
   const usage = new UsageLog(dirs.data);
   if (args.cmd === "dashboard") {
-    const d = await startDashboard(full, usage);
+    const d = await startDashboard(full, usage, { offline: isOffline(), readOnly: args.readOnly });
     process.stderr.write(`Your crew usage: ${d.url}\nOnly this machine can open it. Press Ctrl+C to stop.\n`);
     if (args.open) openBrowser(d.url);
     return;
@@ -118,8 +126,8 @@ async function main(argv: string[]): Promise<void> {
     process.stderr.write(welcome(full.skills.length));
     return;
   }
-  const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: process.env.CREW_OFFLINE === "1" });
-  const server = createServer({ catalog, fetcher, usage, packs, pack, crewSize: full.skills.length, full, dataDir: dirs.data, tipDir: dirs.data, allowSuggest: args.allowSuggest });
+  const fetcher = new Fetcher({ cacheDir: dirs.cache, offline: isOffline() });
+  const server = createServer({ catalog, fetcher, usage, packs, pack, crewSize: full.skills.length, full, dataDir: dirs.data, tipDir: dirs.data, allowSuggest: args.allowSuggest, readOnly: args.readOnly });
   await server.connect(new StdioServerTransport());
   // An AI tool speaks at once. If nothing comes, something ran the bare command without a terminal: say whose server this is.
   const introduce = (tail: string) => process.stderr.write(`${welcome(full.skills.length)}\n${tail}\n`);

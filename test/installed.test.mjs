@@ -9,7 +9,7 @@ import { restrictCatalog } from "../dist/catalog.js";
 import { Fetcher } from "../dist/fetcher.js";
 import { createServer } from "../dist/server.js";
 import { UsageLog } from "../dist/usage.js";
-import { catalogOf, codeIn, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
+import { catalogOf, codeIn, installTwice, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
 
 const NAME = "demo-agent", links = { skip: process.platform === "win32" };
 
@@ -21,7 +21,10 @@ async function start({ install = true, answer, dataDir = tempDir("data"), cwd = 
     usage: new UsageLog(tempDir("log")), cwd, home, dataDir: dataDir ?? undefined,
   });
   const client = new Client({ name: "t", version: "1" }, answer ? { capabilities: { elicitation: {} } } : {}), asked = [];
-  if (answer) client.setRequestHandler(ElicitRequestSchema, async (req) => (asked.push(req.params.message), answer));
+  if (answer) client.setRequestHandler(ElicitRequestSchema, async (req) => {
+    if (req.params.message.startsWith("Install ")) return { action: "accept", content: { install: true } }; // start() installs first
+    return asked.push(req.params.message), answer;
+  });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);
   const call = async (name, args = {}) => {
@@ -29,7 +32,7 @@ async function start({ install = true, answer, dataDir = tempDir("data"), cwd = 
     return { error: r.isError === true, text: r.content[0].text };
   };
   const remove = (args = {}) => call("remove_skill", { name: NAME, target: "project", ...args });
-  if (install) assert.ok(!(await call("install_skill", { name: NAME, target: "project", confirm: true })).error);
+  if (install) assert.ok(!(await installTwice(call, { name: NAME, target: "project" })).error);
   return {
     cwd, home, dataDir, call, remove, asked, client,
     really: async (args = {}) => remove({ ...args, confirm: true, approval: codeIn((await remove(args)).text) }),
@@ -89,7 +92,7 @@ test("nothing moves without the one-time code of exactly this folder as it is no
   };
   await stays({});
   await stays({ approval: "0".repeat(32) });
-  await s.call("install_skill", { name: NAME, target: "user", confirm: true });
+  await installTwice(s.call, { name: NAME, target: "user" });
   await stays({ approval: codeIn((await s.remove({ target: "user" })).text) });
   await stays({ keep_changes: true, approval: codeIn((await s.remove()).text) });
   const early = codeIn((await s.remove({ keep_changes: true })).text);
@@ -97,7 +100,7 @@ test("nothing moves without the one-time code of exactly this folder as it is no
   await stays({ keep_changes: true, approval: early });
   const used = codeIn((await s.remove({ keep_changes: true })).text);
   assert.match((await s.remove({ keep_changes: true, confirm: true, approval: used })).text, /^Moved /);
-  await s.call("install_skill", { name: NAME, target: "project", confirm: true });
+  await installTwice(s.call, { name: NAME, target: "project" });
   await stays({ keep_changes: true, approval: used });
 });
 

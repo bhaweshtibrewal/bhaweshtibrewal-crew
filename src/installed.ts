@@ -73,10 +73,10 @@ async function sameContent(path: string, want: ManifestFile): Promise<boolean> {
   }
 }
 
-async function compare(folder: string, entries: Entry[], want: ManifestFile[]): Promise<Pick<Found, "files" | "missing" | "touched">> {
+async function compare(folder: string, entries: Entry[], want: ManifestFile[], optional: ManifestFile[] = []): Promise<Pick<Found, "files" | "missing" | "touched">> {
   const files: FoundFile[] = [];
   for (const e of entries) {
-    const w = want.find((f) => f.path === e.path);
+    const w = [...want, ...optional].find((f) => f.path === e.path);
     const state = !w ? "added" : w.bytes === e.bytes && (await sameContent(join(folder, e.path), w)) ? "same" : "changed";
     files.push({ path: e.path, bytes: e.bytes, state });
   }
@@ -102,7 +102,7 @@ export async function inspectSkill(at: Place, name: string): Promise<Found | nul
   let from: { version: string; bundle_sha256: string } | undefined = record;
   let known: Found["known"] = record && "record";
   if (skill && (!record || seen.touched)) {
-    const c = await compare(folder, entries, filesInFolder(skill));
+    const c = await compare(folder, entries, filesInFolder(skill, skill.files), filesInFolder(skill, skill.helpers ?? [])); // helpers are there only when asked for
     // With a record, the catalogue has to match in full to win. Without one, a single file of the skill shows where the folder is from.
     if (record ? !c.touched : c.files.some((f) => f.state === "same" && f.bytes > 0)) [seen, from, known] = [c, skill, "catalogue"];
   }

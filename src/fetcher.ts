@@ -4,6 +4,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
+import { FILES_URL, netFetch } from "./net.js";
 import { type ManifestFile, type Skill, MAX_FILE_BYTES, isSafeSkillPath, sha256Hex } from "./catalog.js";
 
 export type FetchLike = (url: string, init?: { signal?: AbortSignal; headers?: Record<string, string> }) => Promise<{
@@ -25,7 +26,7 @@ export class UnavailableError extends Error {}
 export function rawUrl(skill: Skill, file: ManifestFile): string {
   if (!isSafeSkillPath(skill.name, file.path)) throw new IntegrityError(`unsafe path for ${skill.name}`);
   const path = file.path.split("/").map(encodeURIComponent).join("/");
-  return `https://raw.githubusercontent.com/${skill.repo}/${skill.ref}/${path}`;
+  return `${FILES_URL}${skill.repo}/${skill.ref}/${path}`;
 }
 
 function matches(file: ManifestFile, data: Uint8Array): boolean {
@@ -41,7 +42,7 @@ export class Fetcher {
   constructor(opts: FetcherOptions) {
     this.dir = join(opts.cacheDir, "files");
     this.offline = Boolean(opts.offline);
-    this.fetchImpl = opts.fetchImpl ?? (globalThis.fetch as unknown as FetchLike);
+    this.fetchImpl = opts.fetchImpl ?? netFetch();
     this.timeoutMs = opts.timeoutMs ?? 15000;
   }
 
@@ -60,12 +61,12 @@ export class Fetcher {
 
   /** Returns the verified bytes of one manifest file, or throws IntegrityError / UnavailableError. */
   async get(skill: Skill, file: ManifestFile): Promise<Buffer> {
-    if (!skill.files.some((f) => f.path === file.path && f.sha256 === file.sha256)) {
+    if (![...skill.files, ...(skill.helpers ?? [])].some((f) => f.path === file.path && f.sha256 === file.sha256)) {
       throw new IntegrityError(`${file.path} is not in the manifest for ${skill.name}`);
     }
     const cached = await this.fromCache(file);
     if (cached) return cached;
-    if (this.offline) throw new UnavailableError(`${file.path} is not cached yet and offline mode is on`);
+    if (this.offline) throw new UnavailableError(`${file.path} is not cached yet and offline mode is on (CREW_OFFLINE=1)`);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.timeoutMs);
     let data: Buffer;
@@ -95,10 +96,10 @@ export class Fetcher {
     return (await this.get(skill, file)).toString("utf8");
   }
 
-  /** Fetches and verifies every file of a skill before returning any of them. */
-  async getAll(skill: Skill): Promise<Map<string, Buffer>> {
+  /** Fetches and verifies every file of a skill, its helpers only when asked, before returning any of them. */
+  async getAll(skill: Skill, helpers = false): Promise<Map<string, Buffer>> {
     const out = new Map<string, Buffer>();
-    for (const f of skill.files) out.set(f.path, await this.get(skill, f));
+    for (const f of [...skill.files, ...(helpers ? (skill.helpers ?? []) : [])]) out.set(f.path, await this.get(skill, f));
     return out;
   }
 }

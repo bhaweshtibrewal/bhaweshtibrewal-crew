@@ -11,7 +11,15 @@
 - New tool `installed_crew`: which crew members are installed, which version each one is and whether its files were changed.
 - New tool `remove_skill`: takes an installed crew member out again. It shows the files first, needs your yes and moves the folder to a backup.
   Nothing is deleted. It leaves alone every folder this server did not install and stops when you changed files, unless you want those in the backup too.
-- `remove_skill` and `company_card` need a one-time code that stands for exactly what was shown, so nothing else can be moved or written.
+- `install_skill`, `remove_skill` and `company_card` need a one-time code that stands for exactly what was shown, so nothing else can be
+  installed, moved or written. No AI tool can install on its first call any more: that call lists the files and the folder.
+- `--read-only` (or `CREW_READ_ONLY=1`) leaves out everything that installs, removes, writes a card or sends. The README starts with it.
+- `CREW_OFFLINE=1` now stops all network use, `join`, the dashboard's sign-up box and `suggest_improvement` included. Each says so. Any value
+  but `0`, `no`, `false` or `off` turns it on.
+- README and SECURITY list every address the server can reach, what is sent and when. The code refuses any other address. Before this,
+  SECURITY.md said that GitHub was the only one, which left out sign-up and suggestions.
+- Helper scripts and tables: `get_skill`, the prompts and the resources say which ones an agent has and that nothing was run. When the
+  catalogue lists them with a sha256, `install_skill` shows them apart and writes them only with `include_scripts: true`.
 - `suggest_crew`, `search_crew` and `list_crew` now say when to use which: a task, a word you know or a look around.
 - "A customer wants a refund" and other refund or complaint requests now find the customer support agent. Questions about what refunds cost
   still go to the chief financial officer agent.

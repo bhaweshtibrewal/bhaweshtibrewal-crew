@@ -6,7 +6,7 @@ import { createServer } from "../dist/server.js";
 import { Fetcher } from "../dist/fetcher.js";
 import { UsageLog } from "../dist/usage.js";
 import { restrictCatalog } from "../dist/catalog.js";
-import { catalogOf, fakeFetch, fakeSkill, tempDir } from "./helpers.mjs";
+import { catalogOf, fakeFetch, fakeSkill, installTwice, tempDir } from "./helpers.mjs";
 
 async function connect(only) {
   const { skill, bodies } = fakeSkill();
@@ -67,7 +67,7 @@ test("install_skill is a dry run until confirm and refuses skills with hooks", a
   const { client } = await connect();
   const dry = await client.callTool({ name: "install_skill", arguments: { name: "demo-agent", target: "project" } });
   assert.match(textOf(dry), /^Dry run/);
-  const done = await client.callTool({ name: "install_skill", arguments: { name: "demo-agent", target: "project", confirm: true } });
+  const done = await installTwice((name, args) => client.callTool({ name, arguments: args }), { name: "demo-agent", target: "project" });
   assert.match(textOf(done), /^Wrote 2 files/);
   const hooked = await client.callTool({ name: "install_skill", arguments: { name: "hooked-mode", target: "user", confirm: true } });
   assert.equal(hooked.isError, true);
@@ -105,12 +105,13 @@ test("install_skill is marked destructive and not idempotent; overwrite needs bo
   const t = (await client.listTools()).tools.find((x) => x.name === "install_skill");
   assert.equal(t.annotations.destructiveHint, true);
   assert.equal(t.annotations.idempotentHint, false);
-  await client.callTool({ name: "install_skill", arguments: { name: "demo-agent", target: "project", confirm: true } });
+  const twice = (args) => installTwice((name, a) => client.callTool({ name, arguments: a }), { name: "demo-agent", target: "project", ...args });
+  await twice();
   const again = await client.callTool({ name: "install_skill", arguments: { name: "demo-agent", target: "project", confirm: true } });
   assert.equal(again.isError, true);
   const noConfirm = await client.callTool({ name: "install_skill", arguments: { name: "demo-agent", target: "project", overwrite: true } });
   assert.match(textOf(noConfirm), /^Dry run/);
-  const ok = await client.callTool({ name: "install_skill", arguments: { name: "demo-agent", target: "project", confirm: true, overwrite: true } });
+  const ok = await twice({ overwrite: true });
   assert.match(textOf(ok), /moved to .*demo-agent\.bak-/);
 });
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -20,6 +20,8 @@ test("run with nothing connected, it says whose crew it is on stderr and keeps s
   await new Promise((r) => p.on("close", r));
   assert.match(err.text, /^Bhawesh Tibrewal's AI Crew: \d+ free, open-source AI agents/);
   assert.match(err.text, /claude mcp add crew -- npx -y bhaweshtibrewal-crew/);
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(/claude mcp add .*/.exec(err.text)[0], `claude mcp add crew -- npx -y bhaweshtibrewal-crew@${version} --read-only --pack founder`, "the first command shown is the careful one");
   assert.match(err.text, /https:\/\/bhaweshtibrewal\.com\/ai-agents\//);
   assert.equal(out.text, "");
 });

@@ -16,13 +16,13 @@ export interface InstallRecord {
 
 const fileFor = (dataDir: string, folder: string): string => join(dataDir, "installed", `${sha256Hex(folder)}.json`);
 
-/** A skill's files with paths inside its own folder. */
-export function filesInFolder(skill: Skill): ManifestFile[] {
-  return skill.files.map((f) => ({ ...f, path: f.path.slice(`skills/${skill.name}/`.length) }));
+/** Files with paths inside the skill's own folder. */
+export function filesInFolder<T extends ManifestFile>(skill: Skill, files: T[]): T[] {
+  return files.map((f) => ({ ...f, path: f.path.slice(`skills/${skill.name}/`.length) }));
 }
 
-export async function writeRecord(dataDir: string, folder: string, skill: Skill): Promise<void> {
-  const record: InstallRecord = { folder, name: skill.name, version: skill.version, bundle_sha256: skill.bundle_sha256, files: filesInFolder(skill) };
+export async function writeRecord(dataDir: string, folder: string, skill: Skill, files: ManifestFile[]): Promise<void> {
+  const record: InstallRecord = { folder, name: skill.name, version: skill.version, bundle_sha256: skill.bundle_sha256, files };
   const file = fileFor(dataDir, folder);
   const tmp = `${file}.${randomBytes(6).toString("hex")}.tmp`;
   await mkdir(join(dataDir, "installed"), { recursive: true, mode: 0o700 });

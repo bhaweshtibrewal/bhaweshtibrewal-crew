@@ -21,6 +21,11 @@ const REF_RE = /^[0-9a-f]{40}$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
 const SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
 
+/** The hub's rule for helper files, checked here again: only these plain endings are data, anything else is a script.
+ * A Markdown file is never a helper, however its ending is written: it would skip the checks on .md files. */
+const DATA_ENDING = /\.(csv|tsv|json|txt|yaml|yml)$/i;
+const MARKDOWN_ENDING = /\.(md|mdx|markdown|mdown|mkdn?)$/i;
+
 /** A crew member's name: small letters, digits and hyphens, so never a path. */
 export function isName(name: string): boolean {
   return NAME_RE.test(name);
@@ -30,6 +35,11 @@ export interface ManifestFile {
   path: string;
   sha256: string;
   bytes: number;
+}
+
+/** A script, table or template beside the .md files. Listed and checked, never run and never part of an answer. */
+export interface HelperFile extends ManifestFile {
+  kind: "script" | "data";
 }
 
 export interface Skill {
@@ -48,6 +58,8 @@ export interface Skill {
   kind: string;
   bundle_sha256: string;
   files: ManifestFile[];
+  /** Undefined when the bundled catalogue is from before helpers were listed: not known, not none. */
+  helpers?: HelperFile[];
   /** Merged learnings/<name>.md from the hub, when there is one. */
   learnings?: string;
 }
@@ -108,10 +120,11 @@ export function parseManifest(text: string): Map<string, Omit<Skill, "title" | "
     if (!repo.startsWith(`${OWNER}/`) || !NAME_RE.test(repo.slice(OWNER.length + 1))) throw new CatalogError(`bad repo for ${name}`);
     const ref = String(raw.ref ?? "");
     if (!REF_RE.test(ref)) throw new CatalogError(`bad ref for ${name}`);
-    if (!Array.isArray(raw.files) || raw.files.length === 0 || raw.files.length > MAX_SKILL_FILES) throw new CatalogError(`bad file list for ${name}`);
+    const listed = raw.helpers === undefined ? [] : raw.helpers;
+    if (!Array.isArray(raw.files) || raw.files.length === 0 || !Array.isArray(listed) || raw.files.length + listed.length > MAX_SKILL_FILES) throw new CatalogError(`bad file list for ${name}`);
     let total = 0;
     const seen = new Set<string>();
-    const files: ManifestFile[] = (raw.files as Record<string, unknown>[]).map((f) => {
+    const readFile = (f: Record<string, unknown>): ManifestFile => {
       const path = String(f.path ?? "");
       const sha = String(f.sha256 ?? "");
       const bytes = Number(f.bytes);
@@ -122,12 +135,19 @@ export function parseManifest(text: string): Map<string, Omit<Skill, "title" | "
       seen.add(path.toLowerCase());
       total += bytes;
       return { path, sha256: sha, bytes };
+    };
+    const files = (raw.files as Record<string, unknown>[]).map(readFile);
+    if (!files.every((f) => f.path.endsWith(".md"))) throw new CatalogError(`a file that is not .md in the file list of ${name}`);
+    const helpers = (listed as Record<string, unknown>[]).map((h): HelperFile => {
+      const path = String(h.path ?? "");
+      if (MARKDOWN_ENDING.test(path) || (h.kind !== "script" && !(h.kind === "data" && DATA_ENDING.test(path)))) throw new CatalogError(`bad helper file in ${name}`);
+      return { ...readFile(h), kind: h.kind as HelperFile["kind"] };
     });
     if (total > MAX_SKILL_BYTES) throw new CatalogError(`skill too large: ${name}`);
     if (!files.some((f) => f.path === `skills/${name}/SKILL.md`)) throw new CatalogError(`no SKILL.md for ${name}`);
     const bundle = String(raw.bundle_sha256 ?? "");
     if (bundleSha256(files) !== bundle) throw new CatalogError(`bundle_sha256 does not match the file list for ${name}`);
-    out.set(name, { name, repo, ref, version: String(raw.version ?? ""), kind: String(raw.kind ?? ""), bundle_sha256: bundle, files });
+    out.set(name, { name, repo, ref, version: String(raw.version ?? ""), kind: String(raw.kind ?? ""), bundle_sha256: bundle, files, ...(raw.helpers !== undefined && { helpers }) });
   }
   return out;
 }

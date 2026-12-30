@@ -20,7 +20,7 @@
     { "name": "search_crew", "description": "Look a crew member up by a word or a name you know." },
     { "name": "suggest_crew", "description": "Start here: say your task and see who fits." },
     { "name": "get_skill", "description": "Load a crew member's instructions or one of its reference files." },
-    { "name": "install_skill", "description": "Write a skill folder to your machine. Lists the files first and writes only when you confirm." },
+    { "name": "install_skill", "description": "Write a skill folder to your machine. Lists the files first, writes only when you confirm and never runs a script." },
     { "name": "installed_crew", "description": "Show which crew members are installed, which version and whether their files were changed." },
     { "name": "remove_skill", "description": "Take an installed crew member out. Shows the files first, moves the folder to a backup when you confirm and deletes nothing." },
     { "name": "company_card", "description": "Show or write COMPANY.md, one page about your company that every crew member reads. Writes only when you confirm." },

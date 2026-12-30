@@ -32,6 +32,12 @@ test("--pack and CREW_PACK: a flag beats the environment, two choices at once ar
   assert.throws(() => parseArgs([], { CREW_PACK: "founder", CREW_ONLY: "a" }), ArgsError);
 });
 
+test("--read-only and CREW_READ_ONLY: only a clear no leaves it off", () => {
+  assert.equal(parseArgs(["--read-only"], {}).readOnly, true);
+  for (const v of ["1", "true", "yes", "on"]) assert.equal(parseArgs([], { CREW_READ_ONLY: v }).readOnly, true, v);
+  for (const v of ["", " ", "0", "false", "No", "off"]) assert.equal(parseArgs([], { CREW_READ_ONLY: v }).readOnly, undefined, v);
+});
+
 test("parseOnly cleans names and refuses an empty list", () => {
   assert.deepEqual(parseOnly(" Demo-Agent , other-agent,demo-agent,"), ["demo-agent", "other-agent"]);
   assert.equal(parseOnly(undefined), undefined);

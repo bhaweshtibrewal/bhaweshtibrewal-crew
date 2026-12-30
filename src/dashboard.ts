@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { AddressInfo } from "node:net";
 import type { Catalog } from "./catalog.js";
+import { netFetch, OFFLINE } from "./net.js";
 import { summarize, type UsageLog } from "./usage.js";
 import { buildPayload, checkEmail, DEFAULT_SIGNUP, sendJoin, signupOpen, type SignupConfig } from "./signup.js";
 
@@ -152,17 +153,24 @@ export interface DashboardOptions {
   port?: number;
   signup?: SignupConfig;
   fetch?: FetchLike;
+  /** CREW_OFFLINE: no sign-up box, a line that says why. */
+  offline?: boolean;
+  /** --read-only: no sign-up box. */
+  readOnly?: boolean;
 }
 
 export function startDashboard(catalog: Catalog, log: UsageLog, opts: DashboardOptions = {}): Promise<Dashboard> {
   const token = randomBytes(32).toString("hex");
   const cfg = opts.signup ?? DEFAULT_SIGNUP;
-  const fetchFn: FetchLike = opts.fetch ?? ((url, init) => fetch(url, init));
+  const fetchFn: FetchLike = opts.fetch ?? netFetch();
+  const open = signupOpen(cfg) && !opts.offline && !opts.readOnly;
   let port = 0;
   // POST /join?t=<token>: the dashboard box. Same host and token checks as the page, plus a same-origin check, a size
   // cap and the consent tick. The dashboard forwards the fields once and shows the answer.
   const handleJoin = async (req: IncomingMessage, res: ServerResponse, query: URLSearchParams) => {
-    if (!signupOpen(cfg) || !sameToken(query.get("t") ?? "", token)) return plain(res, 404, "Not found\n");
+    if (!sameToken(query.get("t") ?? "", token)) return plain(res, 404, "Not found\n");
+    if (opts.offline) return smallPage(res, 503, "Not sent", OFFLINE, `/?t=${token}`);
+    if (!open) return plain(res, 404, "Not found\n");
     const origin = req.headers.origin ?? "";
     if (origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) return plain(res, 403, "Forbidden\n");
     if (!/^application\/x-www-form-urlencoded\b/i.test(req.headers["content-type"] ?? "")) return plain(res, 415, "Unsupported media type\n");
@@ -197,10 +205,10 @@ export function startDashboard(catalog: Catalog, log: UsageLog, opts: DashboardO
       return plain(res, 400, "Bad request\n");
     }
     if (target.path !== "/" || !sameToken(target.query.get("t") ?? "", token)) return plain(res, 404, "Not found\n");
-    const box = joinBox(cfg, token);
+    const box = open ? joinBox(cfg, token) : opts.offline ? `<p class="lede">Offline mode is on (CREW_OFFLINE=1): sign-up is closed and nothing can be sent.</p>` : "";
     const page = renderPage(catalog, log, new Date(), box);
     res
-      .writeHead(200, { ...HEADERS, "Content-Security-Policy": box ? CSP_FORM : CSP_CLOSED, "Content-Type": "text/html; charset=utf-8" })
+      .writeHead(200, { ...HEADERS, "Content-Security-Policy": open ? CSP_FORM : CSP_CLOSED, "Content-Type": "text/html; charset=utf-8" })
       .end(req.method === "HEAD" ? undefined : page);
   };
   // One bad request must never end the process: anything thrown becomes a 500, logged on this machine only.

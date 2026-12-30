@@ -4,9 +4,9 @@
 import { createInterface } from "node:readline";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { OFFLINE, SIGNUP_URL } from "./net.js";
 
-/** The sign-up endpoint (opened 30 Dec 2026). Empty would close sign-up again. */
-export const SIGNUP_URL = "https://signup.xtarvrse.com";
+export { SIGNUP_URL };
 /** The privacy notice the consent text points at. */
 export const PRIVACY_URL = "https://bhaweshtibrewal.com/ai-agents/privacy/";
 
@@ -86,12 +86,18 @@ export interface JoinIo {
   isTTY: boolean;
   fetch: FetchLike;
   cfg?: SignupConfig;
+  /** CREW_OFFLINE: say so and ask nothing. */
+  offline?: boolean;
 }
 
 /** `npx bhaweshtibrewal-crew join`. Returns the process exit code. */
 export async function runJoin(io: JoinIo): Promise<number> {
   const cfg = io.cfg ?? DEFAULT_SIGNUP;
   const say = (s: string) => io.output.write(s);
+  if (io.offline) {
+    say(`${OFFLINE}\n`);
+    return 1;
+  }
   if (!signupOpen(cfg)) {
     say("Sign-up is not open yet. Nothing was sent. Watch the repo for news: https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew\n");
     return 0;

@@ -3,7 +3,8 @@
 // exact text. The server never runs a shell: the GitHub route is printed for the person to run themselves.
 import { randomBytes } from "node:crypto";
 import { HUB, INVISIBLE } from "./catalog.js";
-import { PRIVACY_URL, SIGNUP_URL } from "./signup.js";
+import { SIGNUP_URL } from "./net.js";
+import { PRIVACY_URL } from "./signup.js";
 
 /** Where suggestions go. A 404 or 503 means suggestions are not open yet. */
 export const SUGGEST_URL = SIGNUP_URL.replace(/\/+$/, "") + "/suggest";

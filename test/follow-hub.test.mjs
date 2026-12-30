@@ -89,7 +89,7 @@ test("a new member: catalogue, pin, size and version move together, and a second
   assert.ok(!read("catalog/crew.json").includes("not bundled"));
   assert.match(read("README.md"), /AI Crew MCP: 3 free AI agents/);
   assert.match(read("README.md"), /at tag `catalog-v6`/);
-  assert.ok(read("README.md").includes(`npx -y bhaweshtibrewal-crew@${NEXT}\``));
+  assert.ok(read("README.md").includes(`npx -y bhaweshtibrewal-crew@${NEXT} --read-only --pack founder\n`));
   assert.match(read("package.json"), /AI Crew: 3 AI agents/);
   assert.match(read("server.json"), /"3 AI agents: list/);
   assert.match(read("src/server.ts"), new RegExp(`VERSION = "${NEXT}"`));
@@ -115,6 +115,22 @@ test("an updated member is fetched and must be the file the manifest names", asy
   assert.match(p.files.get("CHANGELOG.md"), /Updated members \(1\): BETA Agent\./);
   await assert.rejects(w.look({ file: async () => Buffer.from("# something else\n") }), /beta-agent: .*sha256 or size differs/);
   await assert.rejects(w.look({ file: async () => null }), /not in its repo/);
+});
+
+test("helper files: a first empty list is no news, a real one is checked file by file and told as what it is", async (t) => {
+  const w = world(t), body = Buffer.from("print(1)\n"), path = "skills/beta-agent/scripts/x.py", { row } = w.members[1];
+  const release = (tag, helpers) => w.release(tag, [{ ...w.members[0], row: { ...w.members[0].row, helpers: [] } }, { ...w.members[1], row: { ...row, helpers } }]);
+  release("catalog-v6", []);
+  assert.doesNotMatch((await w.look()).files.get("CHANGELOG.md").split("## ")[1], /Same version|Helper|Updated/);
+  release("catalog-v7", [{ path, sha256: sha256Hex(body), bytes: body.length, kind: "script" }]);
+  await assert.rejects(w.look(), /beta-agent: .*x\.py is not in its repo/);
+  blobs.set(`${row.repo}/${row.ref}/${path}`, body);
+  const p = await w.look();
+  assert.match(p.files.get("CHANGELOG.md"), /- Helper scripts and tables are now listed with their sha256 for 1 member\.\n/);
+  w.write(p);
+  assert.equal(loadCatalog(join(w.pkg, "catalog")).byName.get("beta-agent").helpers[0].kind, "script");
+  release("catalog-v8", [{ path, sha256: sha256Hex(body), bytes: body.length, kind: "data" }]);
+  await assert.rejects(w.look(), /manifest was refused: bad helper file/);
 });
 
 test("a tampered manifest is refused", async (t) => {
