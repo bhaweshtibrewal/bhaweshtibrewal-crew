@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- New crew catalogue (`catalog-v9`): 116 agents.
+- 108 members updated.
+
 ## 0.4.0
 
 - `--pack founder` (or `CREW_PACK=founder`) loads seven crew members for one person with a product: positioning, homepage, launch,
