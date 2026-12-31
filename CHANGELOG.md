@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4
+
+- New crew catalogue (`catalog-v16`): 116 agents.
+- Updated members (3): Contracts Manager Agent, Finance Manager Agent, Pricing Analyst Agent.
+
 ## 0.4.3
 
 - New crew catalogue (`catalog-v15`): 116 agents.

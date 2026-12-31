@@ -1987,15 +1987,20 @@
     {
       "name": "contracts-manager-agent",
       "repo": "bhaweshtibrewal/contracts-manager-agent",
-      "version": "0.6.0",
-      "ref": "4feae6a01ae4c1ed840be7807ca7afaacf504443",
+      "version": "0.8.0",
+      "ref": "b094d9530d4963eabd3f6364118b3fe79bf41d88",
       "kind": "instructions",
-      "bundle_sha256": "71d1982f68e60af86fac675aff4c6f80ed18f7b292fcbdd190ed87cb21dccd3d",
+      "bundle_sha256": "47e43eaca20d1be381f39da5c238df126ec46e0be244d7b4dc1646c578821b9f",
       "files": [
         {
           "path": "skills/contracts-manager-agent/SKILL.md",
-          "sha256": "3cd5284c8a028dd3fd4453e19b3a2b3fb9116b3d51c5bbe395017d66267f96d3",
-          "bytes": 5560
+          "sha256": "94988b75f57340303e7b9daf730c4758888899308dd093944e50f5388b7aae96",
+          "bytes": 5558
+        },
+        {
+          "path": "skills/contracts-manager-agent/references/contract-kinds.md",
+          "sha256": "1232f9c6f6e8fdd602a908ee12690f71ab847e9acea6b4f4d94e73bfa68e8693",
+          "bytes": 7158
         },
         {
           "path": "skills/contracts-manager-agent/references/contract-register-template.md",
@@ -2047,8 +2052,8 @@
         },
         {
           "path": "skills/contracts-manager-agent/scripts/clause_check.py",
-          "sha256": "fb1216e20cfa51f6222c9cc2db13a779de77106eca1ec41cf9275b77d19233b2",
-          "bytes": 53770,
+          "sha256": "d2e72cca1563d72171e9b208716127f50a54c8d79bbc3c16578106599bbff528",
+          "bytes": 115566,
           "kind": "script"
         },
         {
@@ -3163,14 +3168,14 @@
     {
       "name": "finance-manager-agent",
       "repo": "bhaweshtibrewal/finance-manager-agent",
-      "version": "0.7.0",
-      "ref": "6a710a17c2d806d62cda40927325bc09e6a57d59",
+      "version": "0.8.0",
+      "ref": "e69c0fec85179e63dd4ac1017049665258a7d7da",
       "kind": "instructions",
-      "bundle_sha256": "1dd6c315d804bb593174042fceabdc4b09809fe8ef235c20754e1258d52f2c54",
+      "bundle_sha256": "b8a88c3eb68bacbc2a95cd3aa45e7e3064ccccc1858674dbb8c9795ed3c03bce",
       "files": [
         {
           "path": "skills/finance-manager-agent/SKILL.md",
-          "sha256": "2842a8bb061d9f0c44841bc6023ae0a413960b22499ebf39aa4761a3f13027fa",
+          "sha256": "9081d15e009c03befc91cabdb023264fe60189816d583352fc3f90adf69dd4c3",
           "bytes": 9544
         },
         {
@@ -3220,8 +3225,8 @@
         },
         {
           "path": "skills/finance-manager-agent/scripts/who_owes_me.py",
-          "sha256": "8f65afa10a752d7c7a844b0f42f4ba4da0a91d02c3bb7f70e3b644a6d4e527ac",
-          "bytes": 44607,
+          "sha256": "8c29c719352c900d2ee61913a9823fb3fb52e6c42a32eef9f1a00b8d2d51f318",
+          "bytes": 44668,
           "kind": "script"
         }
       ]
@@ -5143,15 +5148,15 @@
     {
       "name": "pricing-analyst-agent",
       "repo": "bhaweshtibrewal/pricing-analyst-agent",
-      "version": "0.4.1",
-      "ref": "3022b2e1e3a52f28bcba91e3e3085dd97676067e",
+      "version": "0.5.0",
+      "ref": "fe3072735f409e9164a441ab424c819a3b431119",
       "kind": "instructions",
-      "bundle_sha256": "7bc5346ffc4bd8b69c4b41d15a2395fb607498d0eb94e2fb7b463a8e5e8ba0ea",
+      "bundle_sha256": "d73494a02f251e8bceaaad0e5cde3405d6428a12bc69e0d7607586f55b1b3158",
       "files": [
         {
           "path": "skills/pricing-analyst-agent/SKILL.md",
-          "sha256": "f730d086fce6790804d306dd180d808d06832f6fb3a2790d4279791cfd2e5dc9",
-          "bytes": 14945
+          "sha256": "9d9a5e7bbdd82db0d493cd6931b7a2a3545c875a1940c816e9132033f3339b10",
+          "bytes": 15337
         },
         {
           "path": "skills/pricing-analyst-agent/references/consistency-and-allowance-review.md",
@@ -5185,6 +5190,12 @@
         }
       ],
       "helpers": [
+        {
+          "path": "skills/pricing-analyst-agent/scripts/price_check.py",
+          "sha256": "a474587f0216fc35d4819986c7ef0dcd1a29a8b78322e080a9a6b75863f67897",
+          "bytes": 38272,
+          "kind": "script"
+        },
         {
           "path": "skills/pricing-analyst-agent/scripts/price_scenarios.py",
           "sha256": "0eb429dac1a2801f9c89ffd55f65b968fcd61ea5f9daa0a03bc2b782627b83fb",
