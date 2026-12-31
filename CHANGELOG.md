@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.2
+
+- Finding a crew member takes any sentence: typos, half sentences and problems in place of job names. It uses the same search as the website.
+  In 80 sentences written by somebody who did not build it, the right member came first 71 times and stood in the first three 77 times.
+  2 answers were wrong and sounded sure.
+- When two jobs stand in one sentence it names both. When nothing fits it says so and shows the three nearest.
+- `list_crew` shows "Which one?" lines for areas with many similar members.
+- New crew catalogue (`catalog-v10`): 116 agents.
+- Updated members (9): Backend Engineer Agent, Chief Technology Officer Agent, Context Engineer Agent, Contracts
+  Manager Agent, Core Product Manager Agent, Developer Relations Lead Agent, Head of SEO Agent, Marketing Measurement
+  Engineer Agent, Sales Engineer Agent.
+
 ## 0.4.1
 
 - New crew catalogue (`catalog-v9`): 116 agents.
