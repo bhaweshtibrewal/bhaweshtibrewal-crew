@@ -11,11 +11,14 @@ import { ChangedSince, checkPath, InstallRefused, type InstallResult, installSki
 import { type Found, inspectSkill, listInstalled, type Place, removeSkill } from "./installed.js";
 import { isOffline, isYes, netFetch, OFFLINE } from "./net.js";
 import { type Pack, packMembers } from "./packs.js";
-import { type Ranked, LOOSE_SHARE, rank } from "./search.js";
+import { type Ranked, LOOSE_SHARE, find as findCrew, rank, whichOne } from "./search.js";
 import { inQuotes, quoted, visible } from "./show.js";
 import { DEFAULT_SIGNUP, type SignupConfig, tipOnce } from "./signup.js";
 import { CANNOT_ASK, cleanSuggestion, githubRoute, type PostFetch, previewText, removedCharacters, RouteRefused, suggestAllowed, sendSuggestion, suggestionProblem, SUGGEST_URL } from "./suggest.js";
 import type { UsageLog } from "./usage.js";
+
+/** An area with this many members gets the "Which one?" lines. The agents page has the same number. */
+const WHICH_FROM = 10;
 
 export const VERSION = "0.4.0";
 /** How long a one-time approval code is valid. */
@@ -236,7 +239,10 @@ export function createServer(deps: ServerDeps): McpServer {
           return tipped(`${list.length} crew members.\n\n${heads.join("\n\n")}\n\nEveryone else:\n${rest.map(line).join("\n")}`);
         }
       }
-      return tipped(`${list.length} crew member${list.length === 1 ? "" : "s"}${a ? ` in ${a}` : ""}:\n${list.map(line).join("\n")}`);
+      // many members side by side: say which one, from their own "Not for" lines
+      const which = a && list.length >= WHICH_FROM ? whichOne(catalog.skills, a) : [];
+      const table = which.length > 2 ? `\n\nWhich one?\n${which.map((w) => `- ${w.need}: ${w.take.name}, not ${w.not.name}`).join("\n")}` : "";
+      return tipped(`${list.length} crew member${list.length === 1 ? "" : "s"}${a ? ` in ${a}` : ""}:\n${list.map(line).join("\n")}${table}`);
     },
   );
 
@@ -254,7 +260,10 @@ export function createServer(deps: ServerDeps): McpServer {
     async ({ query, limit }) => {
       usage.record("search_crew");
       const hits = rank(catalog.skills, query, limit ?? 10);
-      if (hits.length === 0) return text(`No crew member matches ${inQuotes(query)} well. Try other words. ${offerList}${more}`);
+      if (hits.length === 0) {
+        const near = findCrew(catalog.skills, query, 3).hits.filter((h) => h.matched.length);
+        return text(`No crew member matches ${inQuotes(query)} well. Try other words. ${offerList}${more}${near.length ? `\n\nThe nearest, though none is a clear fit:\n${near.map((h) => line(h.skill)).join("\n")}` : ""}`);
+      }
       return tipped(hits.map((h) => `${line(h.skill)} [score ${h.score}]`).join("\n"));
     },
   );
@@ -273,15 +282,14 @@ export function createServer(deps: ServerDeps): McpServer {
     },
     async ({ task, limit }) => {
       usage.record("suggest_crew");
-      const hits = rank(catalog.skills, task, limit ?? 3);
+      const { close, note, hits } = findCrew(catalog.skills, task, limit ?? 3);
       const chosen = namedInFull(hits[0]);
-      const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}. Matched: ${h.matched.join(", ")}.`);
+      const out = hits.map((h, i) => `${i + 1}. ${h.skill.title} (${h.skill.name}): ${h.skill.tagline}.${h.matched.length ? ` Matched: ${h.matched.join(", ")}.` : ""}`);
       const next = "Next: call get_skill with the name to read its SKILL.md.";
       if (chosen) return tipped(`${out.join("\n")}\n\n${next}`);
-      const loose = hits.length > 0 && hits[0].share < LOOSE_SHARE;
-      const head = !hits.length
-        ? `No crew member clearly fits by words alone.${inEnglish(task)}`
-        : `${loose ? "No clear fit. These match only a small part of the request" : "Word match only, so treat it as a hint"}:\n${out.join("\n")}`;
+      const head = !hits.length || hits[0].share < LOOSE_SHARE
+        ? `No crew member clearly fits by words alone.${inEnglish(task)}${out.length ? `\nThe nearest names:\n${out.join("\n")}` : ""}`
+        : `${close ? "No clear fit. These are the closest matches" : "Word match only, so treat it as a hint"}:\n${out.join("\n")}${note && !close ? `\n${note}` : ""}`;
       return tipped(`${head}\n\nYou understand the task and this search does not: pick the member whose job it is from the whole crew, even when it is not above. If none fits, say so.${more}\n\n${roster}\n\n${next}`);
     },
   );
