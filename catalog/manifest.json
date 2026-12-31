@@ -3125,15 +3125,20 @@
     {
       "name": "fact-checker-agent",
       "repo": "bhaweshtibrewal/fact-checker-agent",
-      "version": "0.4.2",
-      "ref": "5623efe021a011f1fe191087c5bf689822512735",
+      "version": "0.5.0",
+      "ref": "bca91fe981212dca9217b0b23ed6bc5b52b0c3c4",
       "kind": "instructions",
-      "bundle_sha256": "3356e44bbea1c9b97f6f830561d2cba7039706f556748cc42145d27e2994716e",
+      "bundle_sha256": "161a878549d3930fbc10db42cf2ead64f2b42fe83154d38ac6e21146b5e4c77d",
       "files": [
         {
           "path": "skills/fact-checker-agent/SKILL.md",
-          "sha256": "58bb88964b1a03cb7961595739c735f8c2b4f3491401538f0fd8795b41f6a75c",
-          "bytes": 11863
+          "sha256": "a70d53041770001d07e44c89564db4a8b57bd0d65e500802ca432565015bae75",
+          "bytes": 3150
+        },
+        {
+          "path": "skills/fact-checker-agent/references/crew.md",
+          "sha256": "dd9b4a5337cc6f66c9cabb1390eafcb7da7fcfb17495194c0fd6ffb94809918f",
+          "bytes": 3321
         },
         {
           "path": "skills/fact-checker-agent/references/intelligence-check.md",
@@ -3157,6 +3162,12 @@
         }
       ],
       "helpers": [
+        {
+          "path": "skills/fact-checker-agent/scripts/check_draft.py",
+          "sha256": "1a764861f62b13f50474d75cd5937e8b15a6ef10545671b1a5dd5aa63b5bcaa2",
+          "bytes": 36367,
+          "kind": "script"
+        },
         {
           "path": "skills/fact-checker-agent/scripts/claim_ledger.py",
           "sha256": "b5f56a05afb8aca8a55eaf75948910686374592d850f8cfff9afd0f557d3b4c6",
@@ -5748,15 +5759,15 @@
     {
       "name": "sales-development-representative-agent",
       "repo": "bhaweshtibrewal/sales-development-representative-agent",
-      "version": "0.5.1",
-      "ref": "fa7db5838883adc1c4fccc6b9ae37eb2aba336aa",
+      "version": "0.6.0",
+      "ref": "80248461594c0e662f3bf366beda43a8b88a1738",
       "kind": "instructions",
-      "bundle_sha256": "d246daf3783d9fc2775010fd558915483827936e3c9eef354163f71c8c1f7ca4",
+      "bundle_sha256": "8ed1ed3a7a3f684b5098921c679d1358b0f98aba90efe686300fbd12d62e27b6",
       "files": [
         {
           "path": "skills/sales-development-representative-agent/SKILL.md",
-          "sha256": "228015d283b26e75093cbde8436043c0e28e28fc9190da17d6a6088dfd61e117",
-          "bytes": 9223
+          "sha256": "b61b770bb951f92415f3032ec5a5abd5dc1c190ca1969f5ca62c7b8d829ed2ac",
+          "bytes": 3767
         },
         {
           "path": "skills/sales-development-representative-agent/references/cold-copy-craft.md",
@@ -5772,6 +5783,11 @@
           "path": "skills/sales-development-representative-agent/references/compliance-basics.md",
           "sha256": "b89c3da768ed3711fc13a1b0285b11186e558e21f1154de59f8b9e136bbe597d",
           "bytes": 1360
+        },
+        {
+          "path": "skills/sales-development-representative-agent/references/crew.md",
+          "sha256": "dd9b4a5337cc6f66c9cabb1390eafcb7da7fcfb17495194c0fd6ffb94809918f",
+          "bytes": 3321
         },
         {
           "path": "skills/sales-development-representative-agent/references/first-message.md",
@@ -5805,6 +5821,12 @@
         }
       ],
       "helpers": [
+        {
+          "path": "skills/sales-development-representative-agent/scripts/check_draft.py",
+          "sha256": "1a764861f62b13f50474d75cd5937e8b15a6ef10545671b1a5dd5aa63b5bcaa2",
+          "bytes": 36367,
+          "kind": "script"
+        },
         {
           "path": "skills/sales-development-representative-agent/scripts/job_signals.py",
           "sha256": "3f11eaee2912d0a1a193fe5c1afee5d9e6a252ec03ea31604705ada30e4f2545",

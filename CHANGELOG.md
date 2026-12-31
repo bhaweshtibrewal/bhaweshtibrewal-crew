@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.8
+
+- New crew catalogue (`catalog-v20`): 116 agents.
+- Updated members (2): Fact Checker Agent, Sales Development Representative Agent.
+
 ## 0.4.7
 
 - New crew catalogue (`catalog-v19`): 116 agents.
