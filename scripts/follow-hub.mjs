@@ -235,6 +235,9 @@ export async function plan(root, hub, net = network) {
   const now = parseLearnings(learningsText);
   const taught = [...new Set([...now.keys(), ...bundled.keys()])].filter((n) => next.has(n) && now.get(n) !== bundled.get(n));
 
+  // A new tag can stand for new pages of the hub only. Nothing in it changes this package, so there is no new version of it.
+  if (fresh && sha256Hex(manifestText) === pin.manifest_sha256 && JSON.stringify(crew) === JSON.stringify(oldCrew) && sha256Hex(learningsText) === pin.learnings_sha256)
+    return { state: "nothing", tag: hub.tag, notes: [`Nothing new for this package: ${hub.tag} has the same agents as ${pin.tag}.`], files: new Map() };
   if (!fresh && sha256Hex(learningsText) === pin.learnings_sha256) return { state: "nothing", tag: hub.tag, notes: [`Nothing new: ${hub.tag} is bundled.`, ...notes], files: new Map() };
 
   const pkg = JSON.parse(here("package.json")), version = bump(pkg.version), size = crew.skills.length;

@@ -76,6 +76,15 @@ test("nothing new: no file changes", async (t) => {
   assert.equal(p.files.size, 0);
 });
 
+test("a new tag with the same agents makes no new version", async (t) => {
+  const w = world(t), crew = [...w.members, member("gamma-agent")];
+  w.release("catalog-v6", crew);
+  w.write(await w.look());
+  w.release("catalog-v7", crew);
+  const p = await w.look();
+  assert.deepEqual([p.state, p.tag, p.files.size], ["nothing", "catalog-v7", 0]);
+});
+
 test("a new member: catalogue, pin, size and version move together, and a second look finds nothing", async (t) => {
   const w = world(t), commit = w.release("catalog-v6", [...w.members, member("gamma-agent")]);
   w.release("catalog-v6-draft", w.members); // not a catalog-vN tag: ignored
