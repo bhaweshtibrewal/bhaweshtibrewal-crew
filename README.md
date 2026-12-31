@@ -7,6 +7,9 @@
 
 # Bhawesh Tibrewal's AI Crew MCP: 116 free AI agents as a local MCP server
 
+> **This is the installer, not the agents.** The 116 agents live in [ai-agents](https://github.com/bhaweshtibrewal/ai-agents) and most people
+> only need [the website](https://bhaweshtibrewal.com/ai-agents/): one click, nothing to install. This one is for developers who want them inside their AI tool.
+
 **The AI Crew MCP** is a free, open-source MCP server that runs on your own machine. It gives your AI agent the
 whole [AI crew](https://github.com/bhaweshtibrewal/ai-agents) of open Agent Skills: list them, search them,
 get a suggestion for a task, read any `SKILL.md` and install a skill folder when you say so. Every file is checked
