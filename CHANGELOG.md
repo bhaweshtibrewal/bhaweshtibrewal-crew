@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.5
+
+- New crew catalogue (`catalog-v17`): 116 agents.
+- Updated members (2): Launch Planner Agent, Pricing Analyst Agent.
+
 ## 0.4.4
 
 - New crew catalogue (`catalog-v16`): 116 agents.

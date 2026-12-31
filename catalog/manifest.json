@@ -4229,15 +4229,15 @@
     {
       "name": "launch-planner-agent",
       "repo": "bhaweshtibrewal/launch-planner-agent",
-      "version": "0.4.2",
-      "ref": "802e9944a706694cbebd399c8042e3fe457f25bc",
+      "version": "0.5.0",
+      "ref": "6a23d53680483df88ea1116c1d26889aa5563e85",
       "kind": "instructions",
-      "bundle_sha256": "58a032dfad9dedbd461cad083f329c3077860c0ebcdfc50cc1fe2ddfa28cd837",
+      "bundle_sha256": "0aea993634901615f87d95c92ab8f2a9ece31547ecdb85d5cc971c7cdb136cf9",
       "files": [
         {
           "path": "skills/launch-planner-agent/SKILL.md",
-          "sha256": "f806e2ac0a9c6368afd7c1621b0af27848bc56cc024731a2bc40ecf7939fbed7",
-          "bytes": 14165
+          "sha256": "ba4b005a0079d63543f14b58f287df0ec437192d1497931b9efcc4cd7fa76a05",
+          "bytes": 14608
         },
         {
           "path": "skills/launch-planner-agent/references/launch-day-run-of-show.md",
@@ -4266,6 +4266,12 @@
         }
       ],
       "helpers": [
+        {
+          "path": "skills/launch-planner-agent/scripts/cash_days.py",
+          "sha256": "8239460ab35f09d0134b74db487c7e3220449e8c3a764beaf79d830b823ea50e",
+          "bytes": 37133,
+          "kind": "script"
+        },
         {
           "path": "skills/launch-planner-agent/scripts/ladder.py",
           "sha256": "15b1afd48915410cefd776877da4eb2653a87f9f559157ed59214c37e66945d7",
@@ -5148,15 +5154,15 @@
     {
       "name": "pricing-analyst-agent",
       "repo": "bhaweshtibrewal/pricing-analyst-agent",
-      "version": "0.5.0",
-      "ref": "fe3072735f409e9164a441ab424c819a3b431119",
+      "version": "0.6.0",
+      "ref": "6d8a4a24eb3288bd98264a0be68a790d20f80856",
       "kind": "instructions",
-      "bundle_sha256": "d73494a02f251e8bceaaad0e5cde3405d6428a12bc69e0d7607586f55b1b3158",
+      "bundle_sha256": "99655a396147249776d5f016e83ca6fd787e40523347697806f34814b8c75839",
       "files": [
         {
           "path": "skills/pricing-analyst-agent/SKILL.md",
-          "sha256": "9d9a5e7bbdd82db0d493cd6931b7a2a3545c875a1940c816e9132033f3339b10",
-          "bytes": 15337
+          "sha256": "a81b1fab520411c0ab3d1eb891cd7172d9b0479f20c462203e777ffab5cf6dca",
+          "bytes": 15416
         },
         {
           "path": "skills/pricing-analyst-agent/references/consistency-and-allowance-review.md",
@@ -5192,8 +5198,8 @@
       "helpers": [
         {
           "path": "skills/pricing-analyst-agent/scripts/price_check.py",
-          "sha256": "a474587f0216fc35d4819986c7ef0dcd1a29a8b78322e080a9a6b75863f67897",
-          "bytes": 38272,
+          "sha256": "1b4390fa40f3673b2da2beea4a5d6122bf858aa74ce169cdc4cbcfc63fbee84d",
+          "bytes": 44092,
           "kind": "script"
         },
         {
