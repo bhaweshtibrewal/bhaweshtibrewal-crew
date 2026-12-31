@@ -234,6 +234,14 @@ Each version is published by `.github/workflows/release.yml`: npm, the registry 
 On the [Glama listing](https://glama.ai/mcp/servers/bhaweshtibrewal/bhaweshtibrewal-crew) you can browse the server's tools, check its quality
 score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install it.
 
+## Make it better
+
+- **Something is broken:** [open the form](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/issues/new?template=bug.yml).
+- **Something is missing:** [write the idea down](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew/issues/new).
+- **Fix it yourself: the four commands under Develop are all you need. An agent that answers badly has its own repository, its page has a link to the text.**
+
+Every issue gets an answer or a fix within 15 days. [How it works](https://github.com/bhaweshtibrewal/.github/blob/main/CONTRIBUTING.md).
+
 ## About the maker
 
 Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
