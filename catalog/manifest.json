@@ -3168,20 +3168,20 @@
     {
       "name": "finance-manager-agent",
       "repo": "bhaweshtibrewal/finance-manager-agent",
-      "version": "0.8.0",
-      "ref": "e69c0fec85179e63dd4ac1017049665258a7d7da",
+      "version": "0.9.0",
+      "ref": "e0cb918c5b3ecb33c493994a8f338f43550081de",
       "kind": "instructions",
-      "bundle_sha256": "b8a88c3eb68bacbc2a95cd3aa45e7e3064ccccc1858674dbb8c9795ed3c03bce",
+      "bundle_sha256": "b749e623b62256229d3223c6864680ce6586137f22c9f4d9f44b8c8555c29745",
       "files": [
         {
           "path": "skills/finance-manager-agent/SKILL.md",
-          "sha256": "9081d15e009c03befc91cabdb023264fe60189816d583352fc3f90adf69dd4c3",
-          "bytes": 9544
+          "sha256": "3469f39f189efafd1347b0e5f2e65c9b3c4324eb53cf63ebb24efc44fcdccd14",
+          "bytes": 9719
         },
         {
           "path": "skills/finance-manager-agent/references/get-paid.md",
-          "sha256": "0cd931244db5794dce23b1372dd84de3a556ed06d474db077bbb97f4a89bde87",
-          "bytes": 5652
+          "sha256": "ecd3440e0935a69c1fd49c39e0cfb55ebaa9f26ea0eb9060112f09b33cd419ee",
+          "bytes": 5710
         },
         {
           "path": "skills/finance-manager-agent/references/ledger-template.md",
@@ -3200,8 +3200,8 @@
         },
         {
           "path": "skills/finance-manager-agent/references/worked-example.md",
-          "sha256": "7489ea06ed4fb31aeea9f9bc18d0981102daa4036d3d7f9d838822af67c83837",
-          "bytes": 4100
+          "sha256": "6fc5b9ba9e25c6772049afe364c0a68cb657008b88eb25dba48069971d9b56da",
+          "bytes": 4176
         }
       ],
       "helpers": [
@@ -3225,8 +3225,8 @@
         },
         {
           "path": "skills/finance-manager-agent/scripts/who_owes_me.py",
-          "sha256": "8c29c719352c900d2ee61913a9823fb3fb52e6c42a32eef9f1a00b8d2d51f318",
-          "bytes": 44668,
+          "sha256": "739c4859e58acf607a3eeb0fb50f8f297725c92caee124a2d5b82dd84b0c6cbb",
+          "bytes": 78459,
           "kind": "script"
         }
       ]
