@@ -1,7 +1,7 @@
 {
   "note": "Sentences people type and the agent that fits: [sentence, best agent, other fine agents]. An empty name means no agent fits and the search must say so. own: written before the search code was read, by the person who then wrote the word list. blind: written by someone who saw only the agents' descriptions. The two locked sets were scored once, on 31 December 2026, before anything was fixed from them: right agent first 73 and 72 of 80, in the first three 80 and 77, wrong and confident 1 and 2. Misses were fixed after that, so today's scores are higher and prove only that nothing got worse. A new claim needs new sentences. The hub and the installer carry this same file, engine and words are the sha256 of the search and its word list in both.",
   "engine": "d339f2767d99be0deb0af876ac38370a1ff2dbc0a974fa260575364f98818822",
-  "words": "d49ccc1f88c8d52017348a6632b294e18c917350d35e8f4f3998a34355b9852d",
+  "words": "263b320c83425b7118ddc77e7b476aa496935116d80fb736cea6f9974c2ed69f",
   "own-work": [
     ["claude keeps forgetting what we were doing after it compacts", "frontier-mode"],
     ["buyer went quiet after the demo what do i send", "account-executive-agent"],
