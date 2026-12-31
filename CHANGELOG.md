@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3
+
+- New crew catalogue (`catalog-v15`): 116 agents.
+- Updated members (4): Contracts Manager Agent, Customer Support Agent, Finance Manager Agent, Homepage Messaging
+  Strategist Agent.
+
 ## 0.4.2
 
 - Finding a crew member takes any sentence: typos, half sentences and problems in place of job names. It uses the same search as the website.
