@@ -1291,7 +1291,7 @@
         "open-source AI agent"
       ],
       "type": "crew",
-      "skill_description": "Use when you launch on a date and need to know where and when to post, want to choose between Product Hunt and Hacker News, need a Show HN or Reddit story post, want launch day planned hour by hour with who answers where or need a follow-up plan because your launch spiked for a day and then died. Also for listing the directories and review sites you should be on and for launching again after a big new version. Turns the date into a dated ladder of your own channels, communities, launch sites and directories with each place's rules, draft posts and tracking links. Not for the one-liner and claims (use product-marketing-manager-agent) or for filming the launch video (use launch-video-agent)."
+      "skill_description": "Use when you launch on a date and need to know where and when to post, ask if your money lasts until it pays, want to choose between Product Hunt and Hacker News, need a Show HN or Reddit story post, want launch day planned hour by hour with who answers where or need a follow-up plan because your launch spiked for a day and then died. Also for listing the directories and review sites you should be on and for launching again after a big new version. Turns the date into a dated ladder of your own channels, communities, launch sites and directories with each place's rules, draft posts and tracking links. Not for the one-liner and claims (use product-marketing-manager-agent) or for filming the launch video (use launch-video-agent)."
     },
     {
       "name": "launch-video-agent",
@@ -1560,7 +1560,7 @@
         "Claude Code skill for pricing"
       ],
       "type": "crew",
-      "skill_description": "Use when you must set a price, change one or decide what a plan includes. Works out the cost per unit as measured, planned and worst case, gives a dated market range and two or three options with the arithmetic, labelled scenarios and one recommendation. Also for checking a plan table and an allowance, working out how card fees hit small packs, planning how to learn what buyers will pay and changing a price safely for existing customers. Prints the scenario and fee tables with a script. Not for finding the unlisted subscriptions you pay (use finance-manager-agent) or for naming and positioning (use positioning-strategist-agent)."
+      "skill_description": "Use when you must set a price, change one or decide what a plan includes, for software, goods, hours or a service. Works out the cost per unit as measured, planned and worst case, gives a dated market range and two or three options with the arithmetic, labelled scenarios and one recommendation. Also for checking a plan table and an allowance, working out how card fees hit small packs, planning how to learn what buyers will pay and changing a price safely for existing customers. Prints the scenario and fee tables with a script. Not for finding the unlisted subscriptions you pay (use finance-manager-agent) or for naming and positioning (use positioning-strategist-agent)."
     },
     {
       "name": "product-analyst-agent",

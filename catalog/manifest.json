@@ -1987,15 +1987,15 @@
     {
       "name": "contracts-manager-agent",
       "repo": "bhaweshtibrewal/contracts-manager-agent",
-      "version": "0.8.0",
-      "ref": "b094d9530d4963eabd3f6364118b3fe79bf41d88",
+      "version": "0.9.0",
+      "ref": "ef1d8360cc355d87944e7bfa6d8a07926432aac6",
       "kind": "instructions",
-      "bundle_sha256": "47e43eaca20d1be381f39da5c238df126ec46e0be244d7b4dc1646c578821b9f",
+      "bundle_sha256": "0e741e68215ed7c0f4c3e8236801fbe7bc9f815e9adeaea6b5ca03e4eb592c9f",
       "files": [
         {
           "path": "skills/contracts-manager-agent/SKILL.md",
-          "sha256": "94988b75f57340303e7b9daf730c4758888899308dd093944e50f5388b7aae96",
-          "bytes": 5558
+          "sha256": "25add5e00340a6ad1bdb7e545d91da2edfe43d880aceb426895d4a4d986978da",
+          "bytes": 5721
         },
         {
           "path": "skills/contracts-manager-agent/references/contract-kinds.md",
@@ -3168,15 +3168,15 @@
     {
       "name": "finance-manager-agent",
       "repo": "bhaweshtibrewal/finance-manager-agent",
-      "version": "0.9.0",
-      "ref": "e0cb918c5b3ecb33c493994a8f338f43550081de",
+      "version": "0.10.0",
+      "ref": "88b9e1d12bb397b3f03f553b4d104497a190c570",
       "kind": "instructions",
-      "bundle_sha256": "b749e623b62256229d3223c6864680ce6586137f22c9f4d9f44b8c8555c29745",
+      "bundle_sha256": "07e1fe3887afa57b180785565abc8909ec04f8ab306cbd4f30455f0eac766eb0",
       "files": [
         {
           "path": "skills/finance-manager-agent/SKILL.md",
-          "sha256": "3469f39f189efafd1347b0e5f2e65c9b3c4324eb53cf63ebb24efc44fcdccd14",
-          "bytes": 9719
+          "sha256": "d96b000cd17b585214cef4c1c9e303b4821fbac1983344bc36bdacfa955e58ce",
+          "bytes": 9859
         },
         {
           "path": "skills/finance-manager-agent/references/get-paid.md",
@@ -4229,15 +4229,15 @@
     {
       "name": "launch-planner-agent",
       "repo": "bhaweshtibrewal/launch-planner-agent",
-      "version": "0.5.0",
-      "ref": "6a23d53680483df88ea1116c1d26889aa5563e85",
+      "version": "0.6.0",
+      "ref": "7d581d03e4b1cdda42a1176820101e8658ab6c23",
       "kind": "instructions",
-      "bundle_sha256": "0aea993634901615f87d95c92ab8f2a9ece31547ecdb85d5cc971c7cdb136cf9",
+      "bundle_sha256": "65d7b71394a941380ee126b1898d737759287a1c1b900fa1fef29640b77f4ce1",
       "files": [
         {
           "path": "skills/launch-planner-agent/SKILL.md",
-          "sha256": "ba4b005a0079d63543f14b58f287df0ec437192d1497931b9efcc4cd7fa76a05",
-          "bytes": 14608
+          "sha256": "0734c5c2e895cd37f7a1e707237dea3653e2006113239c830ad2763e35f18158",
+          "bytes": 15384
         },
         {
           "path": "skills/launch-planner-agent/references/launch-day-run-of-show.md",
@@ -5154,15 +5154,15 @@
     {
       "name": "pricing-analyst-agent",
       "repo": "bhaweshtibrewal/pricing-analyst-agent",
-      "version": "0.6.0",
-      "ref": "6d8a4a24eb3288bd98264a0be68a790d20f80856",
+      "version": "0.7.0",
+      "ref": "589cc39b39cc4e017667d0b7bbb288c8b5b56f42",
       "kind": "instructions",
-      "bundle_sha256": "99655a396147249776d5f016e83ca6fd787e40523347697806f34814b8c75839",
+      "bundle_sha256": "9889da6808c08706489fb075cf7e694bbcabb6ff1b33e0646c5c60474993a9c8",
       "files": [
         {
           "path": "skills/pricing-analyst-agent/SKILL.md",
-          "sha256": "a81b1fab520411c0ab3d1eb891cd7172d9b0479f20c462203e777ffab5cf6dca",
-          "bytes": 15416
+          "sha256": "9e6616d257809f3a054416ec4ff45d9a460c919d94f06d34d33ecf35eb80a605",
+          "bytes": 16291
         },
         {
           "path": "skills/pricing-analyst-agent/references/consistency-and-allowance-review.md",
