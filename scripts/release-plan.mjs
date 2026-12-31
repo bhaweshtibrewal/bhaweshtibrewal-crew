@@ -26,7 +26,7 @@ if (Object.keys(pkg.dependencies).sort().join() !== "@modelcontextprotocol/sdk,z
 if (process.argv.includes("--files")) {
   const { execFileSync } = await import("node:child_process");
   const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { encoding: "utf8" }))[0].files.map((f) => f.path);
-  const agreed = /^(package\.json|README\.md|LICENSE|NOTICE|SECURITY\.md|CHANGELOG\.md|catalog\/(crew|learnings|manifest|packs|pin)\.json|dist\/[a-z]+\.js)$/;
+  const agreed = /^(package\.json|README\.md|LICENSE|NOTICE|SECURITY\.md|CHANGELOG\.md|catalog\/(crew|learnings|manifest|packs|pin|search-words)\.json|dist\/[a-z]+\.js)$/;
   const odd = packed.filter((f) => !agreed.test(f));
   if (odd.length) stop(`files that do not belong in the package: ${odd.join(", ")}`);
   console.log(`${packed.length} files, all expected`);
