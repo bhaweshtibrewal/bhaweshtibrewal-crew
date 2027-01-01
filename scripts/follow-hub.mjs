@@ -81,6 +81,16 @@ async function get(url, headers = {}) {
     }
   }
 }
+/** green, red or waiting from a commit's check runs. Other workflows (the hourly auto-publish) add SKIPPED jobs with the
+ * same names (lint, ...) to the same commit: a skipped run is not check.yml's verdict, so it is ignored; of the rest, the
+ * newest run of each name counts. */
+export function hubChecksVerdict(checkRuns) {
+  const runs = (checkRuns ?? []).filter((c) => c.app?.slug === "github-actions" && c.conclusion !== "skipped");
+  const newest = (n) => runs.filter((c) => c.name === n).sort((a, b) => String(b.started_at ?? "").localeCompare(String(a.started_at ?? "")))[0];
+  const each = HUB_CHECKS.map(newest).map((c) => (c?.status !== "completed" ? "waiting" : c.conclusion === "success" ? "green" : "red"));
+  return each.includes("red") ? "red" : each.includes("waiting") ? "waiting" : "green";
+}
+
 export const network = {
   /** One agent file at its pinned commit. */
   file: async (repo, ref, path) => {
@@ -92,9 +102,7 @@ export const network = {
     const token = process.env.GITHUB_TOKEN;
     const r = await get(`https://api.github.com/repos/${HUB}/commits/${commit}/check-runs?per_page=100`, token ? { authorization: `Bearer ${token}` } : {});
     if (!r.ok) return "waiting";
-    const runs = (await r.json()).check_runs.filter((c) => c.app?.slug === "github-actions");
-    const each = HUB_CHECKS.map((n) => runs.find((c) => c.name === n)).map((c) => (c?.status !== "completed" ? "waiting" : c.conclusion === "success" ? "green" : "red"));
-    return each.includes("red") ? "red" : each.includes("waiting") ? "waiting" : "green";
+    return hubChecksVerdict((await r.json()).check_runs);
   },
   onNpm: async (name, version) => (await get(`https://registry.npmjs.org/${name}/${version}`)).ok,
 };

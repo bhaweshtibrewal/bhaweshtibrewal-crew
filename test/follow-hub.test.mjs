@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HUB, bundleSha256, loadCatalog, sha256Hex } from "../dist/catalog.js";
-import { bundleLearnings, crewFrom, openHub, plan } from "../scripts/follow-hub.mjs";
+import { bundleLearnings, crewFrom, hubChecksVerdict, openHub, plan } from "../scripts/follow-hub.mjs";
 import { cleanSuggestion } from "../dist/suggest.js";
 import { tempDir } from "./helpers.mjs";
 
@@ -220,4 +220,19 @@ test("learnings only: the catalogue stays, learnings, pin and version move", asy
   assert.equal((await w.look()).state, "nothing");
   w.learn("alpha-agent", "zero​width\n");
   await assert.rejects(w.look(), /invisible/);
+});
+
+test("hub checks: skipped same-name jobs from another workflow do not turn a green commit red", () => {
+  const gh = { slug: "github-actions" };
+  const run = (name, conclusion, started_at, status = "completed") => ({ name, conclusion, status, started_at, app: gh });
+  // what catalog-v23 showed: check.yml green, then the hourly auto-publish added a skipped "lint"
+  assert.equal(hubChecksVerdict([run("validate", "success", "2027-01-01T18:08:46Z"), run("lint", "success", "2027-01-01T18:08:46Z"), run("lint", "skipped", "2027-01-01T18:06:48Z"), run("build", "skipped", "2027-01-01T18:06:48Z")]), "green");
+  assert.equal(hubChecksVerdict([run("lint", "skipped", "2027-01-01T18:10:00Z"), run("lint", "success", "2027-01-01T18:08:46Z"), run("validate", "success", "2027-01-01T18:08:46Z")]), "green");
+  // a real failure still stops; only skipped runs = not finished
+  assert.equal(hubChecksVerdict([run("lint", "failure", "2027-01-01T18:08:46Z"), run("validate", "success", "2027-01-01T18:08:46Z")]), "red");
+  assert.equal(hubChecksVerdict([run("lint", "skipped", "2027-01-01T18:06:48Z"), run("validate", "skipped", "2027-01-01T18:06:48Z")]), "waiting");
+  // a re-run: the newest of the same name wins
+  assert.equal(hubChecksVerdict([run("lint", "failure", "2027-01-01T18:00:00Z"), run("lint", "success", "2027-01-01T18:30:00Z"), run("validate", "success", "2027-01-01T18:30:00Z")]), "green");
+  assert.equal(hubChecksVerdict([run("lint", "success", "2027-01-01T18:30:00Z", "in_progress"), run("validate", "success", "2027-01-01T18:30:00Z")]), "waiting");
+  assert.equal(hubChecksVerdict(undefined), "waiting");
 });
