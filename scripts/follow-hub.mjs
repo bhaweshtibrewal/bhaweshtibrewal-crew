@@ -82,12 +82,19 @@ async function get(url, headers = {}) {
   }
 }
 /** green, red or waiting from a commit's check runs. Other workflows (the hourly auto-publish) add SKIPPED jobs with the
- * same names (lint, ...) to the same commit: a skipped run is not check.yml's verdict, so it is ignored; of the rest, the
- * newest run of each name counts. */
+ * same names (lint, ...) to the same commit: a skipped run is not a verdict, so it is ignored. */
 export function hubChecksVerdict(checkRuns) {
-  const runs = (checkRuns ?? []).filter((c) => c.app?.slug === "github-actions" && c.conclusion !== "skipped");
-  const newest = (n) => runs.filter((c) => c.name === n).sort((a, b) => String(b.started_at ?? "").localeCompare(String(a.started_at ?? "")))[0];
-  const each = HUB_CHECKS.map(newest).map((c) => (c?.status !== "completed" ? "waiting" : c.conclusion === "success" ? "green" : "red"));
+  const real = (checkRuns ?? []).filter((c) => c.app?.slug === "github-actions" && c.conclusion !== "skipped");
+  // Fail closed: per workflow run (check suite) only its newest attempt of a name counts (a re-run replaces a flaky one),
+  // but EVERY suite that ran the name must be green, any unfinished run means waiting, and none at all means waiting.
+  const state = (n) => {
+    const mine = real.filter((c) => c.name === n);
+    if (!mine.length || mine.some((c) => c.status !== "completed")) return "waiting";
+    const bySuite = new Map();
+    for (const c of mine) { const k = c.check_suite?.id ?? "none"; if (!bySuite.has(k) || Number(c.id ?? 0) > Number(bySuite.get(k).id ?? 0)) bySuite.set(k, c); }
+    return [...bySuite.values()].every((c) => c.conclusion === "success") ? "green" : "red";
+  };
+  const each = HUB_CHECKS.map(state);
   return each.includes("red") ? "red" : each.includes("waiting") ? "waiting" : "green";
 }
 

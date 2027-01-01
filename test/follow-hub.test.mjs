@@ -222,17 +222,20 @@ test("learnings only: the catalogue stays, learnings, pin and version move", asy
   await assert.rejects(w.look(), /invisible/);
 });
 
-test("hub checks: skipped same-name jobs from another workflow do not turn a green commit red", () => {
+test("hub checks: skipped same-name jobs from another workflow do not turn a green commit red; the gate fails closed", () => {
   const gh = { slug: "github-actions" };
-  const run = (name, conclusion, started_at, status = "completed") => ({ name, conclusion, status, started_at, app: gh });
-  // what catalog-v23 showed: check.yml green, then the hourly auto-publish added a skipped "lint"
-  assert.equal(hubChecksVerdict([run("validate", "success", "2027-01-01T18:08:46Z"), run("lint", "success", "2027-01-01T18:08:46Z"), run("lint", "skipped", "2027-01-01T18:06:48Z"), run("build", "skipped", "2027-01-01T18:06:48Z")]), "green");
-  assert.equal(hubChecksVerdict([run("lint", "skipped", "2027-01-01T18:10:00Z"), run("lint", "success", "2027-01-01T18:08:46Z"), run("validate", "success", "2027-01-01T18:08:46Z")]), "green");
-  // a real failure still stops; only skipped runs = not finished
-  assert.equal(hubChecksVerdict([run("lint", "failure", "2027-01-01T18:08:46Z"), run("validate", "success", "2027-01-01T18:08:46Z")]), "red");
-  assert.equal(hubChecksVerdict([run("lint", "skipped", "2027-01-01T18:06:48Z"), run("validate", "skipped", "2027-01-01T18:06:48Z")]), "waiting");
-  // a re-run: the newest of the same name wins
-  assert.equal(hubChecksVerdict([run("lint", "failure", "2027-01-01T18:00:00Z"), run("lint", "success", "2027-01-01T18:30:00Z"), run("validate", "success", "2027-01-01T18:30:00Z")]), "green");
-  assert.equal(hubChecksVerdict([run("lint", "success", "2027-01-01T18:30:00Z", "in_progress"), run("validate", "success", "2027-01-01T18:30:00Z")]), "waiting");
+  const run = (id, suite, name, conclusion, status = "completed") => ({ id, name, conclusion, status, check_suite: { id: suite }, app: gh });
+  // what catalog-v23 showed: check.yml (suite 2) green, the hourly auto-publish (suite 1) added skipped jobs with the same names
+  assert.equal(hubChecksVerdict([run(5, 2, "validate", "success"), run(6, 2, "lint", "success"), run(3, 1, "lint", "skipped"), run(4, 1, "build", "skipped")]), "green");
+  // a failing same-name job in ANY suite blocks
+  assert.equal(hubChecksVerdict([run(5, 2, "validate", "success"), run(6, 2, "lint", "success"), run(7, 3, "lint", "failure")]), "red");
+  // a re-run inside one suite replaces the flaky attempt
+  assert.equal(hubChecksVerdict([run(1, 2, "lint", "failure"), run(9, 2, "lint", "success"), run(10, 2, "validate", "success")]), "green");
+  // any unfinished run waits, even with started_at missing
+  assert.equal(hubChecksVerdict([run(6, 2, "lint", "success"), run(8, 3, "lint", null, "queued"), run(5, 2, "validate", "success")]), "waiting");
+  // only skipped runs, or nothing: waiting, never green
+  assert.equal(hubChecksVerdict([run(3, 1, "lint", "skipped"), run(4, 1, "validate", "skipped")]), "waiting");
   assert.equal(hubChecksVerdict(undefined), "waiting");
+  // another app's run is ignored
+  assert.equal(hubChecksVerdict([{ ...run(6, 2, "lint", "success"), app: { slug: "other" } }, run(5, 2, "validate", "success")]), "waiting");
 });
