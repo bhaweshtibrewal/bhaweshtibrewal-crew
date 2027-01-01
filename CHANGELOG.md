@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.11
+
+- New crew catalogue (`catalog-v24`): 117 agents.
+- Updated members (1): Opinion Police Agent.
+
 ## 0.4.10
 
 - New crew catalogue (`catalog-v23`): 117 agents.

@@ -1,8 +1,8 @@
 {
   "hub": "bhaweshtibrewal/ai-agents",
-  "tag": "catalog-v23",
-  "commit": "b7c2ae9dcb9eff3c508e312ca4c534063139324b",
-  "manifest_sha256": "7a2b2bbb68f3ce1e056a1df68d3409303dd554730349affa14238a7a38cbd0b7",
-  "skills_json_sha256": "8f04c9df9b3936f26c8868f09f91e013a37d2e0667d9bd32087ff37cd46c0e4a",
+  "tag": "catalog-v24",
+  "commit": "9b9dceabeca9a5a66c29f02ce6dcb1fef09b40ed",
+  "manifest_sha256": "50dcf7b34a1a30fa25620cb1dfbd433ef0426afb083ddbd21f9ed334095fb4e8",
+  "skills_json_sha256": "56c2e5a2ae0deee9bfe7a84d7c14d6b364765144d2922c3afabde375acf2a074",
   "learnings_sha256": "3bf4c53f62b4873eeceb896f5cb4a3aa763be138cc9756a8c58bd98c914c2d89"
 }

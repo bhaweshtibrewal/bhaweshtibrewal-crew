@@ -1445,7 +1445,7 @@
         "Claude Code skill for reviews"
       ],
       "type": "crew",
-      "skill_description": "Use when you want an outside, no-flattery verdict on a plan, draft, answer, decision or another AI's output: it names the likely lean of the AI and of the asker, gives a straight Go, Conditional or No-Go with the strongest countercase and weakest assumption, runs a pre-mortem on plans and keeps Verified, Inferred and Unknown apart. Scripts catch flattery, unproven claims, options with no pick and a view that flips under pressure with no new fact. It cannot remove a model's training bias and never claims to be unbiased. Not for checking sources of claims (use fact-checker-agent) or reviewing code diffs (use code-reviewer-agent)."
+      "skill_description": "Use when you want an outside, no-flattery verdict on a plan, draft, answer, decision or another AI's output. It answers first and keeps only what changes the decision: it treats your plan as a hypothesis, leads with the biggest flaw, never bluffs a version, flag or result, confirms sound work in a line without invented nitpicks, holds its view until a new fact arrives and commits to one pick. On \"/audit\", \"red-team\" or a go or no-go it gives a five-part verdict (Verdict, Strongest countercase, Weakest assumption, Tradeoff, Next step); on plans it adds a pre-mortem and kill criteria. Scripts catch flattery, unproven claims, options with no pick and a view that flips with no new fact. It stores no memory and never claims to be unbiased. Not for checking sources (use fact-checker-agent) or code diffs (use code-reviewer-agent)."
     },
     {
       "name": "outbound-automation-engineer-agent",
