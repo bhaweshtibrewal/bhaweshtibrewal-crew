@@ -4763,14 +4763,14 @@
     {
       "name": "opinion-police-agent",
       "repo": "bhaweshtibrewal/opinion-police-agent",
-      "version": "0.3.1",
-      "ref": "39c075917b7f143e891ee3f49cab0d86c7b0fcd2",
+      "version": "0.3.2",
+      "ref": "27bfa3aebe66c4f6a3834cb5ba5282d26fe697ce",
       "kind": "instructions",
-      "bundle_sha256": "3e8aaf35d545f93074bf395724e44183bbd732b26031d8d1099cf44cb4b7e678",
+      "bundle_sha256": "c1665bd99dfe0e78babb754c5347e4eb64eec9b3fe967383b25332234dc42dc3",
       "files": [
         {
           "path": "skills/opinion-police-agent/SKILL.md",
-          "sha256": "e5af24972aa505835846cf7e2e5bd570cf932b3d1df9f5cc8995781b5f0a4b4e",
+          "sha256": "00c1a7a357fb04af43676e4710f48f2f295fc22b97464235a2c03c487587d9bc",
           "bytes": 16399
         },
         {
