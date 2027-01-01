@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# Bhawesh Tibrewal's AI Crew MCP: 116 free AI agents as a local MCP server
+# Bhawesh Tibrewal's AI Crew MCP: 117 free AI agents as a local MCP server
 
 > **This is the installer, not the agents.** The 116 agents live in [ai-agents](https://github.com/bhaweshtibrewal/ai-agents) and most people
 > only need [the website](https://bhaweshtibrewal.com/ai-agents/): one click, nothing to install. This one is for developers who want them inside their AI tool.
@@ -21,7 +21,7 @@ New here? Start with the careful version: a fixed version that only reads, with 
 launch, sales, support, product and finance). In Claude Code:
 
 ```bash
-claude mcp add crew -- npx -y bhaweshtibrewal-crew@0.4.9 --read-only --pack founder
+claude mcp add crew -- npx -y bhaweshtibrewal-crew@0.4.10 --read-only --pack founder
 ```
 
 `--read-only` leaves out every tool that installs, removes, writes or sends. Happy with it? Take out `--read-only` to install agents
@@ -30,7 +30,7 @@ too (see [who says yes](#who-says-yes)), `--pack founder` for the whole crew and
 Published from GitHub Actions with npm provenance. Check it: `npm install bhaweshtibrewal-crew && npm audit signatures`.
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3B82F6?style=flat-square)](LICENSE)
-[![Version 0.4.9](https://img.shields.io/badge/version-0.4.9-8B5CF6?style=flat-square)](CHANGELOG.md)
+[![Version 0.4.10](https://img.shields.io/badge/version-0.4.10-8B5CF6?style=flat-square)](CHANGELOG.md)
 [![Protocol: MCP stdio](https://img.shields.io/badge/protocol-MCP%20stdio-F97316?style=flat-square)](https://modelcontextprotocol.io)
 [![Node 20+](https://img.shields.io/badge/node-20%2B-10B981?style=flat-square)](package.json)
 
@@ -203,7 +203,7 @@ a test compares it with this table. `CREW_OFFLINE=1` closes everything this serv
 
 ## How files are checked
 
-- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v22`, pinned to
+- The catalogue ships inside the package: a copy of the hub's `catalog/manifest.json` at tag `catalog-v23`, pinned to
   its commit in `catalog/pin.json`. The server checks the copy against the pin at start.
 - Skill files are read from `raw.githubusercontent.com` at each skill's pinned commit, never a branch.
 - Each file must match its sha256 and byte count from the manifest, or it is refused. Matching files are cached by

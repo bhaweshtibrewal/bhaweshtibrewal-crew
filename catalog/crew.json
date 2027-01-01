@@ -1429,6 +1429,25 @@
       "skill_description": "Use when you ask what you pay for, what renews in the next month, which subscriptions to cancel, want your accounts list audited for what is out of date, need the morning health check, want the monthly access review run, someone wants to sign up for a new tool or a contractor left today and must be offboarded. Point it at a bank or card export: a script finds each repeating charge, the next date, a price that rose, two charges from one vendor and a yearly plan seen once, then drafts the accounts list with the evidence. Turns every money item into one decision and can write a calendar file. Reads only by default. Not for disk space and build machine cleanup (use build-machine-steward-agent) or for incidents (use site-reliability-engineer-agent)."
     },
     {
+      "name": "opinion-police-agent",
+      "title": "Opinion Police Agent",
+      "repo": "bhaweshtibrewal/opinion-police-agent",
+      "area": "operations",
+      "tagline": "A straight Go or No-Go on any plan or AI answer, with no flattery",
+      "description": "Gives an outside, no-flattery verdict on a plan, draft, decision or another AI's answer: names the likely lean of the AI and of the asker, says Go, Conditional or No-Go with the strongest countercase and keeps Verified, Inferred and Unknown apart. Small scripts catch flattery, unproven claims and a view that flips with no new fact.",
+      "keywords": [
+        "AI second opinion",
+        "no-flattery review",
+        "AI sycophancy check",
+        "plan pre-mortem",
+        "decision review",
+        "review another AI's answer",
+        "Claude Code skill for reviews"
+      ],
+      "type": "crew",
+      "skill_description": "Use when you want an outside, no-flattery verdict on a plan, draft, answer, decision or another AI's output: it names the likely lean of the AI and of the asker, gives a straight Go, Conditional or No-Go with the strongest countercase and weakest assumption, runs a pre-mortem on plans and keeps Verified, Inferred and Unknown apart. Scripts catch flattery, unproven claims, options with no pick and a view that flips under pressure with no new fact. It cannot remove a model's training bias and never claims to be unbiased. Not for checking sources of claims (use fact-checker-agent) or reviewing code diffs (use code-reviewer-agent)."
+    },
+    {
       "name": "outbound-automation-engineer-agent",
       "title": "Outbound Automation Engineer Agent",
       "repo": "bhaweshtibrewal/outbound-automation-engineer-agent",

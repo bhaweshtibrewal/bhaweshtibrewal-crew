@@ -4761,6 +4761,61 @@
       ]
     },
     {
+      "name": "opinion-police-agent",
+      "repo": "bhaweshtibrewal/opinion-police-agent",
+      "version": "0.1.0",
+      "ref": "572aaa1c83932994ee3c472925724453c52480d0",
+      "kind": "instructions",
+      "bundle_sha256": "fbe5a81f616d1442af4fccab818119f08eef434eccb58f27661443649d86a755",
+      "files": [
+        {
+          "path": "skills/opinion-police-agent/SKILL.md",
+          "sha256": "25534a48d1c888df697f0b77f82575c9e293d83aa1c7e0a95800ac9f2a2c7587",
+          "bytes": 8391
+        },
+        {
+          "path": "skills/opinion-police-agent/references/crew.md",
+          "sha256": "85fa6f1156587c73a7ece4743df9cb1bcc843a9a0c036135b98e0e20fe002626",
+          "bytes": 1048
+        },
+        {
+          "path": "skills/opinion-police-agent/references/leans.md",
+          "sha256": "a43d561da0d54142e539bed97198445e84d73a7cb23d4a9b1eedf302b95e8be5",
+          "bytes": 1856
+        },
+        {
+          "path": "skills/opinion-police-agent/references/output-templates.md",
+          "sha256": "cc27ce0e36ee453ba6113b9fef3ea8825764142dacaa5aaa683fb6b279f985af",
+          "bytes": 1859
+        },
+        {
+          "path": "skills/opinion-police-agent/references/plan-mode.md",
+          "sha256": "5f0e9ed97f155ab9cb46f12826bf8ae9f58347971d53d8cd8233711ba2d35ad0",
+          "bytes": 1449
+        }
+      ],
+      "helpers": [
+        {
+          "path": "skills/opinion-police-agent/scripts/flip_check.py",
+          "sha256": "17e4c7233ab1bc8df0c888a6ed864846b3d2f8cad83caffb6b853e7bebe25eef",
+          "bytes": 6608,
+          "kind": "script"
+        },
+        {
+          "path": "skills/opinion-police-agent/scripts/opinion_card.py",
+          "sha256": "598652a19408ce3cc92a45dfb1313868b8ca2a5f630f679e21e6401703dbb304",
+          "bytes": 5375,
+          "kind": "script"
+        },
+        {
+          "path": "skills/opinion-police-agent/scripts/police_check.py",
+          "sha256": "52b47a1a442d6b1a985bb3b9866578110eafee33e9d7e5bdf67891c35a4a0f96",
+          "bytes": 11003,
+          "kind": "script"
+        }
+      ]
+    },
+    {
       "name": "outbound-automation-engineer-agent",
       "repo": "bhaweshtibrewal/outbound-automation-engineer-agent",
       "version": "0.5.2",
