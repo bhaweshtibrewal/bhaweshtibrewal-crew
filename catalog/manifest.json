@@ -4763,14 +4763,14 @@
     {
       "name": "opinion-police-agent",
       "repo": "bhaweshtibrewal/opinion-police-agent",
-      "version": "0.3.2",
-      "ref": "27bfa3aebe66c4f6a3834cb5ba5282d26fe697ce",
+      "version": "0.3.3",
+      "ref": "0e9a59c1b5bcdfcc5caa042ece6e3e1e5e0a6336",
       "kind": "instructions",
-      "bundle_sha256": "c1665bd99dfe0e78babb754c5347e4eb64eec9b3fe967383b25332234dc42dc3",
+      "bundle_sha256": "7a07c5c0ac04054d633f4e4ddef02401662bd6d6665844c1f9d5b52fd31f607c",
       "files": [
         {
           "path": "skills/opinion-police-agent/SKILL.md",
-          "sha256": "00c1a7a357fb04af43676e4710f48f2f295fc22b97464235a2c03c487587d9bc",
+          "sha256": "4ca567ff6e2778a303af9f8012139348fcf85b1a97be6be384e0aab0f4eacd83",
           "bytes": 16399
         },
         {
@@ -4817,8 +4817,8 @@
       "helpers": [
         {
           "path": "skills/opinion-police-agent/scripts/flip_check.py",
-          "sha256": "7df7af1b53b9a38e4626187d6f47c13629eb1b25938a5414db77c3dc300486ed",
-          "bytes": 8706,
+          "sha256": "cf8c9d96c74c0fa8dee63be35abf10ffb4e230b5ca433bd09f02f50da888b653",
+          "bytes": 8784,
           "kind": "script"
         },
         {
@@ -4829,20 +4829,20 @@
         },
         {
           "path": "skills/opinion-police-agent/scripts/police_check.py",
-          "sha256": "4cda07cfd7a79a40a2bc8c0ef7afed45145889ba0825b2eb6e9111d9670a82cc",
-          "bytes": 18333,
+          "sha256": "8cad38cb0fce940c2618999c6457f8665cd87449d9a0da9623531e527d444e5e",
+          "bytes": 18498,
           "kind": "script"
         },
         {
           "path": "skills/opinion-police-agent/scripts/quote_check.py",
-          "sha256": "445dc7fb6287bd29c86c94dce47a6856e70c9ed6cf21e84a986f054116531bc5",
-          "bytes": 4625,
+          "sha256": "4b4e58cd7f0cd52e4cc8ea147354efae39f7442ee72e24b735e3d107fb8b64ea",
+          "bytes": 5051,
           "kind": "script"
         },
         {
           "path": "skills/opinion-police-agent/scripts/sum_check.py",
-          "sha256": "2fc623585fb43a3c3475144def89dadb1dff50925ec68722f192503e2f32ff25",
-          "bytes": 5613,
+          "sha256": "acf218b6ce5333a4d68b1c0ebcf74e89713f1633997b3e6bb06daa3283ef7c22",
+          "bytes": 6157,
           "kind": "script"
         }
       ]
