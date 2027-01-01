@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HUB, bundleSha256, loadCatalog, sha256Hex } from "../dist/catalog.js";
-import { bundleLearnings, crewFrom, hubChecksVerdict, openHub, plan } from "../scripts/follow-hub.mjs";
+import { bundleLearnings, crewFrom, hubChecksVerdict, network, openHub, plan } from "../scripts/follow-hub.mjs";
 import { cleanSuggestion } from "../dist/suggest.js";
 import { tempDir } from "./helpers.mjs";
 
@@ -222,20 +222,105 @@ test("learnings only: the catalogue stays, learnings, pin and version move", asy
   await assert.rejects(w.look(), /invisible/);
 });
 
-test("hub checks: skipped same-name jobs from another workflow do not turn a green commit red; the gate fails closed", () => {
-  const gh = { slug: "github-actions" };
-  const run = (id, suite, name, conclusion, status = "completed") => ({ id, name, conclusion, status, check_suite: { id: suite }, app: gh });
-  // what catalog-v23 showed: check.yml (suite 2) green, the hourly auto-publish (suite 1) added skipped jobs with the same names
-  assert.equal(hubChecksVerdict([run(5, 2, "validate", "success"), run(6, 2, "lint", "success"), run(3, 1, "lint", "skipped"), run(4, 1, "build", "skipped")]), "green");
-  // a failing same-name job in ANY suite blocks
-  assert.equal(hubChecksVerdict([run(5, 2, "validate", "success"), run(6, 2, "lint", "success"), run(7, 3, "lint", "failure")]), "red");
-  // a re-run inside one suite replaces the flaky attempt
-  assert.equal(hubChecksVerdict([run(1, 2, "lint", "failure"), run(9, 2, "lint", "success"), run(10, 2, "validate", "success")]), "green");
-  // any unfinished run waits, even with started_at missing
-  assert.equal(hubChecksVerdict([run(6, 2, "lint", "success"), run(8, 3, "lint", null, "queued"), run(5, 2, "validate", "success")]), "waiting");
-  // only skipped runs, or nothing: waiting, never green
-  assert.equal(hubChecksVerdict([run(3, 1, "lint", "skipped"), run(4, 1, "validate", "skipped")]), "waiting");
+const job = (id, name, conclusion = "success", status = "completed") => ({ id, name, conclusion, status });
+const passing = [job(2, "lint"), job(3, "validate")];
+const attempt = (...jobs) => ({ status: "completed", conclusion: "success", jobs });
+
+test("duplicate job names cannot hide failures or unfinished jobs", () => {
+  for (const check_suite of [undefined, { id: 7 }]) {
+    for (const conclusion of ["failure", "cancelled"]) {
+      const jobs = [job(1, "lint", conclusion), ...passing].map((j) => ({ ...j, check_suite }));
+      assert.equal(hubChecksVerdict([attempt(...jobs)]), "red");
+    }
+  }
+  const queued = job(4, "lint", null, "queued");
+  assert.equal(hubChecksVerdict([attempt(...passing, queued)]), "waiting");
+  assert.equal(hubChecksVerdict([attempt(queued, job(1, "lint", "failure"))]), "red");
   assert.equal(hubChecksVerdict(undefined), "waiting");
-  // another app's run is ignored
-  assert.equal(hubChecksVerdict([{ ...run(6, 2, "lint", "success"), app: { slug: "other" } }, run(5, 2, "validate", "success")]), "waiting");
+});
+
+test("invalid job IDs fail closed even before a later failure", () => {
+  for (const id of ["x", NaN, Infinity, undefined]) {
+    const jobs = [job(id, "lint"), passing[1]];
+    assert.equal(hubChecksVerdict([attempt(...jobs)]), "waiting");
+    assert.equal(hubChecksVerdict([attempt(...jobs, job(2, "lint", "failure"))]), "red");
+  }
+});
+
+const run = { id: 7, head_sha: "abc", run_attempt: 1, status: "completed", conclusion: "success" };
+function mockActions(t, respond) {
+  t.mock.method(globalThis, "fetch", async (href) => {
+    const url = new URL(href);
+    const path = url.pathname.slice(`/repos/${HUB}/actions/`.length);
+    const key = path.endsWith("/jobs") ? "jobs" : "workflow_runs";
+    const { rows, total = rows.length, next } = respond(path, url.searchParams);
+    url.searchParams.set("page", "2");
+    return Response.json({ total_count: total, [key]: rows }, {
+      headers: next ? { link: `<${url}>; rel="next"` } : {},
+    });
+  });
+}
+
+test("only check.yml can supply the required jobs", async (t) => {
+  let runs = [], jobs = passing, hourly = passing;
+  mockActions(t, (path, params) => {
+    if (path === "workflows/check.yml/runs" && params.get("head_sha") === "abc") return { rows: runs };
+    if (path === "runs/7/jobs") return { rows: jobs };
+    return { rows: hourly };
+  });
+  assert.equal(await network.checks("abc"), "waiting");
+  runs = [run];
+  jobs = passing.map((j) => ({ ...j, conclusion: "skipped" }));
+  assert.equal(await network.checks("abc"), "waiting");
+  hourly = jobs;
+  jobs = passing;
+  assert.equal(await network.checks("abc"), "green");
+});
+
+test("a successful rerun replaces a cancelled attempt", async (t) => {
+  const current = { ...run };
+  mockActions(t, (path, params) => {
+    if (path === "workflows/check.yml/runs") return { rows: [current] };
+    if (path === "runs/7/jobs" && params.get("filter") === "latest") {
+      // After "Re-run failed jobs" the latest list keeps lint from attempt 1 and the re-run validate.
+      return { rows: current.run_attempt === 1 ? [passing[0], job(1, "validate", "cancelled")] : passing };
+    }
+    return { rows: [] };
+  });
+  current.conclusion = "cancelled";
+  assert.equal(await network.checks("abc"), "red");
+  current.run_attempt++;
+  current.conclusion = "success";
+  assert.equal(await network.checks("abc"), "green");
+});
+
+test("later pages of runs and jobs block green and missing pages wait", async (t) => {
+  const first = [...passing, ...Array.from({ length: 98 }, (_, i) => job(i + 4, "build"))];
+  let last, next = true;
+  mockActions(t, (path, params) => {
+    const second = params.get("page") === "2";
+    if (path === "workflows/check.yml/runs") {
+      return { rows: [second ? { ...run, id: 8 } : run], total: 2, next: !second };
+    }
+    if (path === "runs/7/jobs") return { rows: passing };
+    return { rows: second ? [last] : first, total: 101, next: !second && next };
+  });
+  for (const conclusion of ["failure", "cancelled"]) {
+    last = job(102, "lint", conclusion);
+    assert.equal(await network.checks("abc"), "red");
+  }
+  last = job(102, "validate", null, "in_progress");
+  assert.equal(await network.checks("abc"), "waiting");
+  last = job(102, "validate");
+  assert.equal(await network.checks("abc"), "green");
+  next = false;
+  assert.equal(await network.checks("abc"), "waiting");
+});
+
+test("a check.yml run that did not succeed is never green", () => {
+  for (const conclusion of ["failure", "cancelled", "timed_out", "startup_failure", "action_required"]) {
+    assert.equal(hubChecksVerdict([{ ...attempt(...passing), conclusion }]), "red");
+  }
+  assert.equal(hubChecksVerdict([{ ...attempt(...passing), conclusion: null }]), "waiting");
+  assert.equal(hubChecksVerdict([{ ...attempt(...passing), conclusion: "skipped" }]), "waiting");
 });

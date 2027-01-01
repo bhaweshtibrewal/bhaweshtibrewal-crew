@@ -81,21 +81,54 @@ async function get(url, headers = {}) {
     }
   }
 }
-/** green, red or waiting from a commit's check runs. Other workflows (the hourly auto-publish) add SKIPPED jobs with the
- * same names (lint, ...) to the same commit: a skipped run is not a verdict, so it is ignored. */
-export function hubChecksVerdict(checkRuns) {
-  const real = (checkRuns ?? []).filter((c) => c.app?.slug === "github-actions" && c.conclusion !== "skipped");
-  // Fail closed: per workflow run (check suite) only its newest attempt of a name counts (a re-run replaces a flaky one),
-  // but EVERY suite that ran the name must be green, any unfinished run means waiting, and none at all means waiting.
-  const state = (n) => {
-    const mine = real.filter((c) => c.name === n);
-    if (!mine.length || mine.some((c) => c.status !== "completed")) return "waiting";
-    const bySuite = new Map();
-    for (const c of mine) { const k = c.check_suite?.id ?? "none"; if (!bySuite.has(k) || Number(c.id ?? 0) > Number(bySuite.get(k).id ?? 0)) bySuite.set(k, c); }
-    return [...bySuite.values()].every((c) => c.conclusion === "success") ? "green" : "red";
-  };
-  const each = HUB_CHECKS.map(state);
-  return each.includes("red") ? "red" : each.includes("waiting") ? "waiting" : "green";
+
+const validId = (id) => Number.isSafeInteger(id) && id > 0;
+
+// Request numbered pages on the original endpoint so a Link cannot redirect our token.
+async function actionsPages(path, key, headers) {
+  const url = new URL(`https://api.github.com/repos/${HUB}/actions/${path}`);
+  url.searchParams.set("per_page", "100");
+  const rows = [], seen = new Set();
+  let total;
+  for (let page = 1; ; page++) {
+    url.searchParams.set("page", String(page));
+    const r = await get(url.href, headers);
+    if (!r.ok) return null;
+    const data = await r.json();
+    total ??= data?.total_count;
+    if (!Number.isSafeInteger(total) || total !== data.total_count || !Array.isArray(data[key])) return null;
+    for (const row of data[key]) {
+      if (seen.has(row?.id)) return null;
+      seen.add(row?.id);
+      rows.push(row);
+    }
+    if (!/rel="next"/i.test(r.headers.get("link"))) return rows.length === total ? rows : null;
+    if (!data[key].length || rows.length >= total) return null;
+  }
+}
+
+/** Latest jobs of each check.yml run. The run itself must succeed; duplicate names are independent jobs. */
+export function hubChecksVerdict(runs) {
+  if (!Array.isArray(runs) || !runs.length) return "waiting";
+  let waiting = false;
+  for (const run of runs) {
+    if (!Array.isArray(run?.jobs)) {
+      waiting = true;
+      continue;
+    }
+    if (run.status !== "completed" || !run.conclusion || run.conclusion === "skipped") waiting = true;
+    else if (run.conclusion !== "success") return "red";
+    const missing = new Set(HUB_CHECKS);
+    for (const job of run.jobs) {
+      if (!validId(job?.id)) waiting = true;
+      if (!HUB_CHECKS.includes(job?.name)) continue;
+      if (job.status !== "completed" || job.conclusion === "skipped") waiting = true;
+      else if (job.conclusion !== "success") return "red";
+      else missing.delete(job.name);
+    }
+    if (missing.size) waiting = true;
+  }
+  return waiting ? "waiting" : "green";
 }
 
 export const network = {
@@ -107,9 +140,21 @@ export const network = {
   /** green, red or waiting: what the hub's own checks say about a commit. */
   checks: async (commit) => {
     const token = process.env.GITHUB_TOKEN;
-    const r = await get(`https://api.github.com/repos/${HUB}/commits/${commit}/check-runs?per_page=100`, token ? { authorization: `Bearer ${token}` } : {});
-    if (!r.ok) return "waiting";
-    return hubChecksVerdict((await r.json()).check_runs);
+    const headers = token ? { authorization: `Bearer ${token}` } : {};
+    // Scope at the source: hourly auto-publish also creates jobs named lint and validate.
+    const runs = await actionsPages(`workflows/check.yml/runs?head_sha=${encodeURIComponent(commit)}`, "workflow_runs", headers);
+    if (!runs) return "waiting";
+    const attempts = [];
+    for (const run of runs) {
+      if (!validId(run?.id) || !validId(run.run_attempt) || run.head_sha !== commit) {
+        attempts.push(null);
+        continue;
+      }
+      // filter=latest keeps jobs that passed in an earlier attempt after "Re-run failed jobs".
+      const jobs = await actionsPages(`runs/${run.id}/jobs?filter=latest`, "jobs", headers);
+      attempts.push({ status: run.status, conclusion: run.conclusion, jobs });
+    }
+    return hubChecksVerdict(attempts);
   },
   onNpm: async (name, version) => (await get(`https://registry.npmjs.org/${name}/${version}`)).ok,
 };
