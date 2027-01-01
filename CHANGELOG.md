@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.9
+
+- New crew catalogue (`catalog-v22`): 116 agents.
+- 115 members updated.
+
 ## 0.4.8
 
 - New crew catalogue (`catalog-v20`): 116 agents.

@@ -20,7 +20,7 @@ import type { UsageLog } from "./usage.js";
 /** An area with this many members gets the "Which one?" lines. The agents page has the same number. */
 const WHICH_FROM = 10;
 
-export const VERSION = "0.4.8";
+export const VERSION = "0.4.9";
 /** How long a one-time approval code is valid. */
 export const APPROVAL_MS = 5 * 60 * 1000;
 
