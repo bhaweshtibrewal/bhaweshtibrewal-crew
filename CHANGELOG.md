@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.17
+
+- New crew catalogue (`catalog-v30`): 117 agents.
+- Updated members (1): Token Usage Analyst Agent.
+
 ## 0.4.16
 
 - New crew catalogue (`catalog-v29`): 117 agents.

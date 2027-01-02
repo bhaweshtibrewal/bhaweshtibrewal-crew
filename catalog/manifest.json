@@ -7097,15 +7097,15 @@
     {
       "name": "token-usage-analyst-agent",
       "repo": "bhaweshtibrewal/token-usage-analyst-agent",
-      "version": "0.7.3",
-      "ref": "045b8daed0100d14d3e370e92586af597eaa48a7",
+      "version": "0.7.4",
+      "ref": "a93862d9d69a991feb1cb7a4171d796068d31c66",
       "kind": "instructions",
-      "bundle_sha256": "1e68d36be889cd3fd9d30bda76739b2cf3efdef2a2b5c00bb86a38e29019f871",
+      "bundle_sha256": "cd94cbeb0e92650e65366fb258fc9e339f5c77c1b992ff968e19a2718e0592ad",
       "files": [
         {
           "path": "skills/token-usage-analyst-agent/SKILL.md",
-          "sha256": "a0e0f2f2f481de7c46d3fa317d0a3711d96ecaf94203c3a65793e8c4aa6270a1",
-          "bytes": 8716
+          "sha256": "44c9260f607bffaadd5dc7fb4a3845a72858c7fca4f8960ef251cfbacc644fdf",
+          "bytes": 8724
         },
         {
           "path": "skills/token-usage-analyst-agent/references/meter-spec.md",
