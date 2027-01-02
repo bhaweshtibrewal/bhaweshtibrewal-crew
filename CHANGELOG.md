@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.23
+
+- New crew catalogue (`catalog-v37`): 117 agents.
+- Updated members (8): Contracts Manager Agent, Customer Success Lead Agent, Finance Manager Agent, Marketing
+  Measurement Engineer Agent, Pricing Analyst Agent, Sales Engineer Agent, Social Media Manager Agent, Website
+  Strategist Agent.
+
 ## 0.4.22
 
 - New crew catalogue (`catalog-v36`): 117 agents.
