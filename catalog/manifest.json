@@ -1523,15 +1523,15 @@
     {
       "name": "code-reviewer-agent",
       "repo": "bhaweshtibrewal/code-reviewer-agent",
-      "version": "0.5.3",
-      "ref": "4154d1112bb22f16d0dc1daf0f2754db3c3e8b8e",
+      "version": "0.5.4",
+      "ref": "db8ee9b75f52efd357149ee17d48b957f5a01b32",
       "kind": "instructions",
-      "bundle_sha256": "cf26649bebbe8d4c6a49452b9493bd9a5cc5d9b2e7c24f11a29e1e219916ed51",
+      "bundle_sha256": "d1b83a79fa3a6010d498e09cdc7ec6f827b41afb4ab24db7fc33936183fb20fc",
       "files": [
         {
           "path": "skills/code-reviewer-agent/SKILL.md",
-          "sha256": "64c54fd0034cfda3029d65bc6da2ae2107bdbb56f3bbb0fa410c39ec7f10f4c6",
-          "bytes": 8684
+          "sha256": "56e3fdba5d2be70146b438738e0a0c6918034674d33a11dd42f1504034c6b352",
+          "bytes": 8709
         },
         {
           "path": "skills/code-reviewer-agent/references/findings-format.md",
@@ -1567,8 +1567,8 @@
       "helpers": [
         {
           "path": "skills/code-reviewer-agent/scripts/review_tools.py",
-          "sha256": "fd8f99cf03a51d30c1270c7e7454a7e3ae5d5497e940902eec4a2f541e486f6c",
-          "bytes": 21356,
+          "sha256": "84687c556cd8230dc7cda5faf1470a583a2315d756a54534860223af3666448d",
+          "bytes": 22419,
           "kind": "script"
         },
         {
@@ -3490,14 +3490,14 @@
     {
       "name": "go-to-market-strategist-agent",
       "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
-      "version": "0.8.1",
-      "ref": "084b9249b79853a272fd59425b673febd9e5fa10",
+      "version": "0.8.2",
+      "ref": "1b811d01291614db926f75842814ea9a6f434f6b",
       "kind": "instructions",
-      "bundle_sha256": "5666c9658e261809fdd8f9c1aaf48fe3807e75f52e641e10edece6d12eb5008b",
+      "bundle_sha256": "e603ed97e5c58feeb30d7cfd80393f1305944629b8b57f62837333b97caee27f",
       "files": [
         {
           "path": "skills/go-to-market-strategist-agent/SKILL.md",
-          "sha256": "e2622f93478129ba2fa5310b9f2032d1348e41bc351230f3c6b5cb5d8289ec1b",
+          "sha256": "f53c8815ac8747b1afe7ecb5337e1f5dbd29c4f40169e40cccb3baef83e4ba9f",
           "bytes": 9286
         },
         {
@@ -3546,14 +3546,14 @@
         },
         {
           "path": "skills/go-to-market-strategist-agent/scripts/first_customers.py",
-          "sha256": "f40870be99ccdc206066d9bc15ff7742d2828a96294be212700179e3a4c4b19b",
-          "bytes": 7793,
+          "sha256": "a2a1cfcdf59520ab689b573371906258c106a5115604ce3f1e4d3069baf116c6",
+          "bytes": 8266,
           "kind": "script"
         },
         {
           "path": "skills/go-to-market-strategist-agent/scripts/update_rates.py",
-          "sha256": "ce503cf083129c0af51c2874d36f96801b296ff50f84d035659e26f4c5ca5971",
-          "bytes": 9017,
+          "sha256": "a6a2689c03977e8f2f29c2e2efe4f32c548c52f5d0f1ea5d8543da21d733c2e5",
+          "bytes": 9180,
           "kind": "script"
         }
       ]
@@ -3954,14 +3954,14 @@
     {
       "name": "homepage-messaging-strategist-agent",
       "repo": "bhaweshtibrewal/homepage-messaging-strategist-agent",
-      "version": "0.6.2",
-      "ref": "d36a9e9c945b07bf96e52ef481734714f64f412a",
+      "version": "0.6.3",
+      "ref": "4af6972c01ea1510837e294e3bd10867fc8c0146",
       "kind": "instructions",
-      "bundle_sha256": "e3b2037b306039b5993058dbbf70c30d7e8739e4275c3699d2a8aef1a950fc61",
+      "bundle_sha256": "60448a1d9714865fa7caf32ad60df9edd36a8118608e4d56234d54dc2c7e075f",
       "files": [
         {
           "path": "skills/homepage-messaging-strategist-agent/SKILL.md",
-          "sha256": "68373db4ece7a448ecfbc6117bd14c508325e8998a3b6fdc8dfd67028fab2a34",
+          "sha256": "e1e7c005bf8db65d2d87faa93e27808ad52cd834565e65434125521781d983dd",
           "bytes": 3337
         },
         {
@@ -3999,14 +3999,14 @@
         },
         {
           "path": "skills/homepage-messaging-strategist-agent/scripts/first_screen.py",
-          "sha256": "6ce374ee550ccd7519f8ca7deceea0297edfa103fe2d65c084c8adeb75335159",
-          "bytes": 16241,
+          "sha256": "601e46426abfbb21503a92f0e334fc8c6eede448779bca565871b1ff70bc621e",
+          "bytes": 16486,
           "kind": "script"
         },
         {
           "path": "skills/homepage-messaging-strategist-agent/scripts/homepage_check.py",
-          "sha256": "5f52832d936699f2ce648ea0cbce000489d7051cdf43daeaecff0c67a7a084a4",
-          "bytes": 17839,
+          "sha256": "a37d245db96c9e6556a5dab477b9ac251de8b6b08bbde533ef1ed739a4422f07",
+          "bytes": 17867,
           "kind": "script"
         }
       ]
@@ -5483,14 +5483,14 @@
     {
       "name": "product-marketing-manager-agent",
       "repo": "bhaweshtibrewal/product-marketing-manager-agent",
-      "version": "0.5.2",
-      "ref": "5f3e69e0d502076cdfe852bf45486c4d40aa90a6",
+      "version": "0.5.3",
+      "ref": "c60c24b2926c922dc6c403431cb613f17f02a17a",
       "kind": "instructions",
-      "bundle_sha256": "3fb8f9121aa94617de1fe5d19252dcf55820c02e7845c87150b2e338ac0e7483",
+      "bundle_sha256": "d5009b1786b181642ed1e2a86dbc352b4beb38ee73e136bb1dccc16170f9c2a0",
       "files": [
         {
           "path": "skills/product-marketing-manager-agent/SKILL.md",
-          "sha256": "a49b67000706c1d8dbfa26be4e22ac6be1409ef564cacb72ebeb06ed9b703e95",
+          "sha256": "8d5047c3baba4e990923662637e1b7e23898f5a2c65b99c6d224e34039304df4",
           "bytes": 9495
         },
         {
@@ -5547,8 +5547,8 @@
       "helpers": [
         {
           "path": "skills/product-marketing-manager-agent/scripts/claims_scan.py",
-          "sha256": "2ddf731b06c99fa910487dc092f77e6fd85f6de9da91940bc5c8c34670d65b4f",
-          "bytes": 8861,
+          "sha256": "92766e21146058bbb2ec2a64d1fdd96fd0e90b566ce9de2f698634d86a0a684e",
+          "bytes": 9270,
           "kind": "script"
         },
         {
@@ -6649,14 +6649,14 @@
     {
       "name": "social-content-creator-agent",
       "repo": "bhaweshtibrewal/social-content-creator-agent",
-      "version": "0.5.2",
-      "ref": "1b8c13c73fd127182626445ec3f8c376ad87c03f",
+      "version": "0.5.3",
+      "ref": "a333763404c085a7146c3393fbd9787b7a6b3f68",
       "kind": "instructions",
-      "bundle_sha256": "5478f18dd116200ab15c7a89cfa3348db5f0ce0fd767bb59ac24a07c73043021",
+      "bundle_sha256": "f64a650054f79f3167a26a17a386a8ed43fd21f5a06bc829c2d6c96aab15b6be",
       "files": [
         {
           "path": "skills/social-content-creator-agent/SKILL.md",
-          "sha256": "644ca83c89ba644da81fd6adb309e0db24b280ab7b59284cb35a44e6eb6356d4",
+          "sha256": "a3e6dc088047a3d6863608d94c18649f5d7e5014b5622ee3526c6ed97cb5fb80",
           "bytes": 7154
         },
         {
@@ -6693,14 +6693,14 @@
       "helpers": [
         {
           "path": "skills/social-content-creator-agent/scripts/count_chars.py",
-          "sha256": "7961a328cd7da3e6fe46b7070281c69bf99858de0265b0ad2fcc064e6a9ce2ae",
-          "bytes": 7319,
+          "sha256": "56ca3e653cc508744c4f8a3362473ca3e1b634e4d0f69f200a64abcfaef4ae10",
+          "bytes": 8037,
           "kind": "script"
         },
         {
           "path": "skills/social-content-creator-agent/scripts/source_check.py",
-          "sha256": "0b6bfc9a939e9fb6d8c2ed2aeb78178e4324c15d12a44d875d5da9beaa6ce333",
-          "bytes": 6288,
+          "sha256": "1083c8a1d708e692cad955d4a2ef16a6ac19bd7e800f4c62d502afc6d28972c9",
+          "bytes": 7196,
           "kind": "script"
         }
       ]

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.20
+
+- New crew catalogue (`catalog-v34`): 117 agents.
+- Updated members (5): Code Reviewer Agent, Go-to-Market Strategist Agent, Homepage Messaging Strategist Agent,
+  Product Marketing Manager Agent, Social Content Creator Agent.
+
 ## 0.4.19
 
 - New crew catalogue (`catalog-v33`): 117 agents.
