@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.30
+
+- New crew catalogue (`catalog-v44`): 117 agents.
+- Updated members (11): Attack Surface Auditor Agent, Backend Engineer Agent, Chief Technology Officer Agent, Data
+  Analyst Agent, Developer Relations Lead Agent, Open Source Program Manager Agent, Outbound Automation Engineer
+  Agent, Platform Engineering Lead Agent, Sales Enablement Manager Agent, Supply Chain Security Analyst Agent, Talent
+  Operations Agent.
+
 ## 0.4.29
 
 - New crew catalogue (`catalog-v43`): 117 agents.
