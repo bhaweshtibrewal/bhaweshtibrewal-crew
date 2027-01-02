@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.27
+
+- New crew catalogue (`catalog-v41`): 117 agents.
+- 28 members updated.
+
 ## 0.4.26
 
 - New crew catalogue (`catalog-v40`): 117 agents.
