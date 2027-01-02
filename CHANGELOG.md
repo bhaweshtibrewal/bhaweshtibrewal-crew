@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.24
+
+- New crew catalogue (`catalog-v38`): 117 agents.
+- Updated members (7): Compliance Manager Agent, Design QA Reviewer Agent, Head of SEO Agent, QA Lead Agent,
+  Spreadsheet Automation Engineer Agent, UX Writer Agent, VP Go-to-Market Agent.
+
 ## 0.4.23
 
 - New crew catalogue (`catalog-v37`): 117 agents.
