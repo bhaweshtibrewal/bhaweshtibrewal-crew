@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.29
+
+- New crew catalogue (`catalog-v43`): 117 agents.
+- Updated members (1): Developer Relations Lead Agent.
+
 ## 0.4.28
 
 - New crew catalogue (`catalog-v42`): 117 agents.

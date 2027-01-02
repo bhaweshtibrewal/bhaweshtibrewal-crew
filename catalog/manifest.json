@@ -2845,14 +2845,14 @@
     {
       "name": "developer-relations-lead-agent",
       "repo": "bhaweshtibrewal/developer-relations-lead-agent",
-      "version": "0.6.4",
-      "ref": "3b19a3b807b38cd00ac2a32fb109249f2172d5cf",
+      "version": "0.6.8",
+      "ref": "fbc52a45dd073b29f5414fbff5c64181ac6a4c85",
       "kind": "instructions",
-      "bundle_sha256": "8f36d86365c20123528fd0a3d50b1d25c6b895062fe38551b27cd57ddad1a38a",
+      "bundle_sha256": "4da5897261682b4bc89bccad68a4a63b86a9ad09978ec974b39e0529c159c795",
       "files": [
         {
           "path": "skills/developer-relations-lead-agent/SKILL.md",
-          "sha256": "2164c35df9830c9c4056b9b2f6442b00b712b79efe2f4122d67d709092c462d7",
+          "sha256": "676f0117f0f2d1aefc294f8fbfe18c51b737b295710c7f518f3641394cb25351",
           "bytes": 9368
         },
         {
@@ -2894,14 +2894,14 @@
       "helpers": [
         {
           "path": "skills/developer-relations-lead-agent/scripts/doc_commands.py",
-          "sha256": "0f215d22a2efc64f6dff73d22b4ad3db64aeb6f2c84eec2a3257d4c0858b98c3",
-          "bytes": 6981,
+          "sha256": "a91ee2763318bf41875b5f0b13ecf98ffc060f656d416a0f90c4f78465816d4a",
+          "bytes": 31168,
           "kind": "script"
         },
         {
           "path": "skills/developer-relations-lead-agent/scripts/run_docs.py",
-          "sha256": "3ab8a10b20e8569a629ad03507ff109a3e49ce50a7548e27dad212d46f29f6df",
-          "bytes": 18446,
+          "sha256": "65dc8358be7a0bb80e73364385cae1ba91c1e23883ba4d7cf76cc0b73ff5c5b7",
+          "bytes": 57711,
           "kind": "script"
         },
         {
