@@ -4763,20 +4763,20 @@
     {
       "name": "opinion-police-agent",
       "repo": "bhaweshtibrewal/opinion-police-agent",
-      "version": "0.3.3",
-      "ref": "0e9a59c1b5bcdfcc5caa042ece6e3e1e5e0a6336",
+      "version": "0.3.4",
+      "ref": "5ed5f1a7a802dae9276e3842421ae8cf741ffe67",
       "kind": "instructions",
-      "bundle_sha256": "7a07c5c0ac04054d633f4e4ddef02401662bd6d6665844c1f9d5b52fd31f607c",
+      "bundle_sha256": "8774bec026fe1db043d1b7d16b96f4a1c020f420c13db5b44d1b850ea6562733",
       "files": [
         {
           "path": "skills/opinion-police-agent/SKILL.md",
-          "sha256": "4ca567ff6e2778a303af9f8012139348fcf85b1a97be6be384e0aab0f4eacd83",
-          "bytes": 16399
+          "sha256": "a52610efc877ab21a34d45e869a555e78d06feaad637ecdaee77542bc73a8eef",
+          "bytes": 16660
         },
         {
           "path": "skills/opinion-police-agent/references/anti-patterns.md",
-          "sha256": "7f5ca8c4778358ef4ba04056baf2caa172dcfd7d0d74288ab0380b17c7be4ba5",
-          "bytes": 2919
+          "sha256": "a7a78185cb05163306cca90b2261b9f235c847027cc9bc1a71965be306ab3c3a",
+          "bytes": 3131
         },
         {
           "path": "skills/opinion-police-agent/references/crew.md",
@@ -4790,8 +4790,8 @@
         },
         {
           "path": "skills/opinion-police-agent/references/formatting.md",
-          "sha256": "e4d955e62ff2334b85575596993b169c40ece81f186d1b939e246b5c248930f8",
-          "bytes": 1743
+          "sha256": "06faf4e644bcd84d9886ec579ef23ef8c0c7ae533d5b09a975ed4cee8e923046",
+          "bytes": 940
         },
         {
           "path": "skills/opinion-police-agent/references/leans.md",
@@ -4805,38 +4805,38 @@
         },
         {
           "path": "skills/opinion-police-agent/references/plan-mode.md",
-          "sha256": "8118c38ceb3f7e3bd539618fe875111bf054fb2d52d838577fc87c47de94079d",
-          "bytes": 2181
+          "sha256": "9dd11317bcc5920fc47587e035f2d75e5aa5c9308467ab0a05c7ed932d55e91e",
+          "bytes": 2316
         },
         {
           "path": "skills/opinion-police-agent/references/third-angle-merge-map.md",
-          "sha256": "b8c5b764ad74168a7a06d3c93b7f79f0c64efadefdd6cc78121fc126344d2df2",
-          "bytes": 14285
+          "sha256": "7eb30e84a4600f8002c30ba72c1136fad93dadc477ae4e75847b9a7e0debd803",
+          "bytes": 14544
         }
       ],
       "helpers": [
         {
           "path": "skills/opinion-police-agent/scripts/flip_check.py",
-          "sha256": "cf8c9d96c74c0fa8dee63be35abf10ffb4e230b5ca433bd09f02f50da888b653",
-          "bytes": 8784,
+          "sha256": "67ab54478abf3c1020a5af3e0511cda5b68be9db78f7003f6555fdfe5de14103",
+          "bytes": 10973,
           "kind": "script"
         },
         {
           "path": "skills/opinion-police-agent/scripts/opinion_card.py",
-          "sha256": "5d53830a39426b38236b8a576e3467cc73be0583211700627432178b16b00bae",
-          "bytes": 5817,
+          "sha256": "e68ccc2fe883a3059289a9a38fb950233f1ad05180545f33d1b0740d716da7ff",
+          "bytes": 5836,
           "kind": "script"
         },
         {
           "path": "skills/opinion-police-agent/scripts/police_check.py",
-          "sha256": "8cad38cb0fce940c2618999c6457f8665cd87449d9a0da9623531e527d444e5e",
-          "bytes": 18498,
+          "sha256": "5e1bfc00825551c4c69d861492947c0f0856c2beb7cdaa83032750103693e777",
+          "bytes": 18999,
           "kind": "script"
         },
         {
           "path": "skills/opinion-police-agent/scripts/quote_check.py",
-          "sha256": "4b4e58cd7f0cd52e4cc8ea147354efae39f7442ee72e24b735e3d107fb8b64ea",
-          "bytes": 5051,
+          "sha256": "298d544b7340b1db29242e44af62b751b454bb04d15fabb8c0e0ee72576f19ae",
+          "bytes": 5490,
           "kind": "script"
         },
         {
