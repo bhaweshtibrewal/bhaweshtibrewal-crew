@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.25
+
+- New crew catalogue (`catalog-v39`): 117 agents.
+- Updated members (4): Backend Engineer Agent, Content Writer Agent, Research Coordinator Agent, UI Engineer Agent.
+
 ## 0.4.24
 
 - New crew catalogue (`catalog-v38`): 117 agents.
