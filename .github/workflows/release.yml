@@ -150,10 +150,14 @@ jobs:
           done
           tar xzf "bhaweshtibrewal-crew-$VERSION.tgz"
       - id: commit
-        name: The commit npm says this version was built from
+        name: The commit npm says this version was built from (up to ten minutes)
         run: |
-          sha=$(curl -fsS --retry 5 --retry-all-errors "https://registry.npmjs.org/-/npm/v1/attestations/bhaweshtibrewal-crew@$VERSION" |
-            jq -r '.attestations[] | select(.predicateType == "https://slsa.dev/provenance/v1") | .bundle.dsseEnvelope.payload | @base64d | fromjson | .predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit')
+          for i in $(seq 1 40); do  # npm shows the package minutes before its proof
+            sha=$(curl -fsS "https://registry.npmjs.org/-/npm/v1/attestations/bhaweshtibrewal-crew@$VERSION" 2> /dev/null |
+              jq -r '.attestations[] | select(.predicateType == "https://slsa.dev/provenance/v1") | .bundle.dsseEnvelope.payload | @base64d | fromjson | .predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit') || sha=
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] && break
+            sleep 15
+          done
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "npm names no commit for $VERSION"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - run: node scripts/build-mcpb.mjs package "$VERSION"
