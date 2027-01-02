@@ -1063,15 +1063,15 @@
     {
       "name": "chief-of-staff-agent",
       "repo": "bhaweshtibrewal/chief-of-staff-agent",
-      "version": "0.5.1",
-      "ref": "db48e21e1eb6e30e6b9bceae24bfe51c7bedee9c",
+      "version": "0.5.2",
+      "ref": "118952dce293bbc3a61ae8a94832cb8281097942",
       "kind": "instructions",
-      "bundle_sha256": "d0cf39d2ed01c88d77400267a3437ad4488eb72249915a64b6fc80e7d7935585",
+      "bundle_sha256": "e044ebced655e8db995a0d4438722441f37f24bc82e8fca5f40738659f7f073d",
       "files": [
         {
           "path": "skills/chief-of-staff-agent/SKILL.md",
-          "sha256": "4b20ba7ba5a41f009957d8b013282fdcdeb2d0b98e1a126551e677d94a8c1254",
-          "bytes": 8657
+          "sha256": "47c604b7fd784268c69bec39f677b12736901c5a430190ffda7f6eb6b54beeba",
+          "bytes": 8682
         },
         {
           "path": "skills/chief-of-staff-agent/references/fit-the-week.md",
@@ -1127,8 +1127,8 @@
       "helpers": [
         {
           "path": "skills/chief-of-staff-agent/scripts/fits.py",
-          "sha256": "25955e46cb8d5d50687c390f5ca80bccf23872ba52d4dd4b88a3912a2c1d3389",
-          "bytes": 12037,
+          "sha256": "5490a5485fd399bb6d7cf764afc8dae078ce917b56375cc2b3181c84feb9602e",
+          "bytes": 13022,
           "kind": "script"
         }
       ]
@@ -3125,14 +3125,14 @@
     {
       "name": "fact-checker-agent",
       "repo": "bhaweshtibrewal/fact-checker-agent",
-      "version": "0.5.1",
-      "ref": "feac75ba75b56fa77c882861d189509aa9c0a96c",
+      "version": "0.5.2",
+      "ref": "5046cb7e7cfc448587689d57782e72ff74dac17a",
       "kind": "instructions",
-      "bundle_sha256": "ca5426729cc69b865c61f03c96d8c98c7c1282ef058d2cf272d22bc4406161c6",
+      "bundle_sha256": "07db4c348957ee9ca64e42084d5c44b78372930a0576a5075eaf7922193ebb05",
       "files": [
         {
           "path": "skills/fact-checker-agent/SKILL.md",
-          "sha256": "2c2f1b8bd5a7c7594a2090cdea7b9694c9bbe95a73c43224beed9c269d5658d8",
+          "sha256": "263abc22c96c7b82c90bd6f41bbe57eb59835fb90a7d996b3168228e923c6241",
           "bytes": 3150
         },
         {
@@ -3170,8 +3170,8 @@
         },
         {
           "path": "skills/fact-checker-agent/scripts/claim_ledger.py",
-          "sha256": "b5f56a05afb8aca8a55eaf75948910686374592d850f8cfff9afd0f557d3b4c6",
-          "bytes": 16822,
+          "sha256": "ee4a0a336f4a72d4990558be21cf5eb31bd488cd6424d69974ede3b128d8f8a9",
+          "bytes": 18088,
           "kind": "script"
         }
       ]
@@ -3431,15 +3431,15 @@
     {
       "name": "generative-image-director-agent",
       "repo": "bhaweshtibrewal/generative-image-director-agent",
-      "version": "0.5.1",
-      "ref": "b7cf533f2c70fcd3d80a94b470d2180d693231a4",
+      "version": "0.5.2",
+      "ref": "27b2722466e77784431db2c71c0ea6105ea1cdf0",
       "kind": "instructions",
-      "bundle_sha256": "51bbe5db489291dc102ab0a4138db85ac7059264bd2a9f51bc61f744fbc05863",
+      "bundle_sha256": "a647f47720030d1b7d797500f099e478be7f96c715be685ac3713ff3d52af858",
       "files": [
         {
           "path": "skills/generative-image-director-agent/SKILL.md",
-          "sha256": "b7730657225b5186ce1ea0ad60813df23eaf21e5385f4581949f6199923576b1",
-          "bytes": 8693
+          "sha256": "e6a7ec0c4063414d162799a16ea87fd76e679511b10a505551bb50c6e4f49e1e",
+          "bytes": 8728
         },
         {
           "path": "skills/generative-image-director-agent/references/3d-realism-stack.md",
@@ -3475,14 +3475,14 @@
       "helpers": [
         {
           "path": "skills/generative-image-director-agent/scripts/prompt_lint.py",
-          "sha256": "550add37d7111173299f299c6b66f1552d6067fdd7c92cc2532e1880dea255d8",
-          "bytes": 5183,
+          "sha256": "ca11f605f3f2cac965285bb0a923933996bb2668d0f271a28ee1201819f31167",
+          "bytes": 6142,
           "kind": "script"
         },
         {
           "path": "skills/generative-image-director-agent/scripts/render_check.py",
-          "sha256": "de38bfc795005b259dff7a2a6e8abe13d483242b9dd316d6b6c2b748e3981fc5",
-          "bytes": 14760,
+          "sha256": "969d9eb104ac5a465a2b68cdf7679e2290de258dea59607ee38bf89cf7fe4c0b",
+          "bytes": 14830,
           "kind": "script"
         }
       ]
@@ -4304,15 +4304,15 @@
     {
       "name": "launch-video-agent",
       "repo": "bhaweshtibrewal/launch-video-agent",
-      "version": "2.3.2",
-      "ref": "49ec38bac964a2686527a36ce3cedd5668157028",
+      "version": "2.3.3",
+      "ref": "3194de554f7c7543d4d56cc2cec63cc0c80307d0",
       "kind": "instructions",
-      "bundle_sha256": "c1ca53c889f0bbac8619e8920cea2a97e989f4a00a8701d6c753153d7fdec2e5",
+      "bundle_sha256": "c45904ef5701ec05ea5334360066ed1376b311e69a6ec4a96d02e965389ec85c",
       "files": [
         {
           "path": "skills/launch-video-agent/SKILL.md",
-          "sha256": "a5057daf0ffe97289973c6db6f4980981691cefcef1141b61707f4f002c53a9e",
-          "bytes": 17950
+          "sha256": "535d54df82e8723be0a82f449e03fb7112ffdd8e1c68402b5c2064d0e8cf5cda",
+          "bytes": 17975
         },
         {
           "path": "skills/launch-video-agent/references/camera-and-framing.md",
@@ -5185,15 +5185,15 @@
     {
       "name": "presentation-designer-agent",
       "repo": "bhaweshtibrewal/presentation-designer-agent",
-      "version": "0.6.2",
-      "ref": "23613fe1cfa0d1bc55616e08ef424d85fe7c9c99",
+      "version": "0.6.3",
+      "ref": "1bdc9c3a68ff65e6cfebe63d53ae1b9d50731904",
       "kind": "instructions",
-      "bundle_sha256": "4131da433522582890ab484df093921c1ebe65e1d0566d8189e7a5227b979848",
+      "bundle_sha256": "68d6cecfa11623bb3d8262cd99263b97dd30a0fe4a56d9a26e65694d33622e21",
       "files": [
         {
           "path": "skills/presentation-designer-agent/SKILL.md",
-          "sha256": "752a6485ecb36fdca1077800718d3985743f7408821beeb1fe8ce48fec89655f",
-          "bytes": 7748
+          "sha256": "e946345d750f495fe92801c749461d8d29c036834c58fa61ec1664b37f74195d",
+          "bytes": 7773
         },
         {
           "path": "skills/presentation-designer-agent/references/brand-kit.md",
@@ -5247,14 +5247,14 @@
         },
         {
           "path": "skills/presentation-designer-agent/scripts/build_deck.py",
-          "sha256": "21cadc4a611dfbdc9e6109703d73d5a72e2345dd699b6f2c760a1f91592b4b01",
-          "bytes": 48506,
+          "sha256": "db68b1f24e937fbe2f945c13148873074fb0e73b37705d7984cd54616dc82d4a",
+          "bytes": 48600,
           "kind": "script"
         },
         {
           "path": "skills/presentation-designer-agent/scripts/deck_check.py",
-          "sha256": "4ce272b15f2eee6cb0de108ff24ebc5baf7ba5bd3d66f3282e4f26d98bfadd5e",
-          "bytes": 19270,
+          "sha256": "5248d6c6be19382ffd256900f2e70262705b2dd93cc5df2dbed3c6ac82d8d011",
+          "bytes": 20936,
           "kind": "script"
         }
       ]

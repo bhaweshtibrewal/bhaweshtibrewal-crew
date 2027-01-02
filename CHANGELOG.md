@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.19
+
+- New crew catalogue (`catalog-v33`): 117 agents.
+- Updated members (5): Chief of Staff Agent, Fact Checker Agent, Generative Image Director Agent, Launch Video
+  Producer Agent, Presentation Designer Agent.
+
 ## 0.4.18
 
 - New crew catalogue (`catalog-v32`): 117 agents.
