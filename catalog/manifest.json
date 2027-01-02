@@ -7237,14 +7237,14 @@
     {
       "name": "ui-engineer-agent",
       "repo": "bhaweshtibrewal/ui-engineer-agent",
-      "version": "0.5.3",
-      "ref": "9ba21f7ec322dae958e288d72aab2abd8afdc38b",
+      "version": "0.5.4",
+      "ref": "420626e8a7038475149c57f99c765dfc782f76b0",
       "kind": "instructions",
-      "bundle_sha256": "f3b5d7289f83a3547e070191a9e9efcd8e33e24c3ca340fc18b037e56559008c",
+      "bundle_sha256": "8a8dea1168ae1928830f3d0cdf6b62610d155e2737dc75692f53bb0b4d319149",
       "files": [
         {
           "path": "skills/ui-engineer-agent/SKILL.md",
-          "sha256": "9659e53ce61b1301b349654c36455d806f244a027cb222cd1655a465f6bd2fcf",
+          "sha256": "88185521bb09d675aa035b37160f8631b1380d76c896a007c3324d0f8c3038b5",
           "bytes": 8884
         },
         {
@@ -7292,8 +7292,8 @@
         },
         {
           "path": "skills/ui-engineer-agent/scripts/literal_colours.py",
-          "sha256": "02447a499a5d469d03ee0331f05e07066e5d7e1f30e4877efa8545f06dd25b7e",
-          "bytes": 10526,
+          "sha256": "c9eae62ee799eead6a5f0430e4c4a767898b5c59c2ac0c4a4933d9acbef86681",
+          "bytes": 12535,
           "kind": "script"
         },
         {
