@@ -1,6 +1,6 @@
 {
   "name": "bhaweshtibrewal-crew",
-  "version": "0.4.21",
+  "version": "0.4.22",
   "description": "Free, open-source local MCP server for Bhawesh Tibrewal's AI Crew: 117 AI agents, each one the lead for its own job, that your AI tool can list, search, load and install, checked by sha256, with a private usage dashboard on your own machine.",
   "license": "Apache-2.0",
   "author": {

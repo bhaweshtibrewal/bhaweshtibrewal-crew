@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.22
+
+- New crew catalogue (`catalog-v36`): 117 agents.
+- Updated members (3): AI Performance Coach Agent, AI Search Strategist Agent, AI Visibility Analyst Agent.
+
 ## 0.4.21
 
 - New crew catalogue (`catalog-v35`): 117 agents.

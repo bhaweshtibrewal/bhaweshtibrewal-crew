@@ -263,14 +263,14 @@
     {
       "name": "ai-performance-coach-agent",
       "repo": "bhaweshtibrewal/ai-performance-coach-agent",
-      "version": "0.5.2",
-      "ref": "4d1ca34aea893ed1e1ee4bbbfb1f180fd6dcff6a",
+      "version": "0.5.3",
+      "ref": "a915d3e6120b9b347fafc185c9db17b09115e24d",
       "kind": "instructions",
-      "bundle_sha256": "12ebb180378f87002a9a7d8330ba298d35c185bdf4f7de422b15c5380dcd78b2",
+      "bundle_sha256": "c410705249c8965e9b9bc05a4a52d219723846a60d35385bbb69437fd6e46255",
       "files": [
         {
           "path": "skills/ai-performance-coach-agent/SKILL.md",
-          "sha256": "d70e900c5d813b549df851431aef958b219ac783cdd606ea51a00f87b02aac65",
+          "sha256": "6dd67fd1e4d0555bb85813f9da513d167f27016211542a42e73e9080bdd81577",
           "bytes": 9103
         },
         {
@@ -297,8 +297,8 @@
       "helpers": [
         {
           "path": "skills/ai-performance-coach-agent/scripts/find_corrections.py",
-          "sha256": "5bc5fcb202b1dfaf56dd408a7caba494f2d85ce64523492f6443bc6f504097a0",
-          "bytes": 14425,
+          "sha256": "ed639ee7c2e02a728164902335b9faf8c8c511b0580e543051faba1722dc37b2",
+          "bytes": 14562,
           "kind": "script"
         },
         {
@@ -312,14 +312,14 @@
     {
       "name": "ai-search-strategist-agent",
       "repo": "bhaweshtibrewal/ai-search-strategist-agent",
-      "version": "0.5.3",
-      "ref": "e13429030d4901d4adcba84b32b5a3764759418e",
+      "version": "0.5.4",
+      "ref": "f388e36e8ea7f4c175393b63da5c6827827126c8",
       "kind": "instructions",
-      "bundle_sha256": "85d3ac199c1b6234e7eca2ccc39a1de56d7858259472dcae13cc46d55e0452ff",
+      "bundle_sha256": "1ee44de50ce91c71979dd3cf30a1f89a5a8da183094f02eede6ac3e6b3c5d322",
       "files": [
         {
           "path": "skills/ai-search-strategist-agent/SKILL.md",
-          "sha256": "277ae70c68e6adefd66c3e08743d02fa92632572e7e57c9e43f5af3ebd934611",
+          "sha256": "140e816f60fb3ea7168b06a489cf2f4f37dd6660191343fd1e6b2ae87b6a6393",
           "bytes": 8567
         },
         {
@@ -361,14 +361,14 @@
       "helpers": [
         {
           "path": "skills/ai-search-strategist-agent/scripts/answer_sources.py",
-          "sha256": "762d8ee73941abca3a4d67f3ceaeaa2c9417f4c56440b192cd9fbb39bfe5d140",
-          "bytes": 10227,
+          "sha256": "80b3582168966cdd71a0b6fc487ee090a320907f35ed387724927f0f1a84e0c4",
+          "bytes": 10231,
           "kind": "script"
         },
         {
           "path": "skills/ai-search-strategist-agent/scripts/page_lint.py",
-          "sha256": "b9423c6aae0ad4b71497bd9d440954de91ac90a37765fce2b7bf8f7a70172e6d",
-          "bytes": 10446,
+          "sha256": "a66f411465ac44b0bf1b2de28ac71c3c7a67bb2a8f4331a7b170caa541111425",
+          "bytes": 10562,
           "kind": "script"
         }
       ]
@@ -376,14 +376,14 @@
     {
       "name": "ai-visibility-analyst-agent",
       "repo": "bhaweshtibrewal/ai-visibility-analyst-agent",
-      "version": "0.6.3",
-      "ref": "0a7a4860e691f01fbf248907aae1944b81aab464",
+      "version": "0.6.4",
+      "ref": "f960c6ddf1c772a0705e6923d1b417489e9883fb",
       "kind": "instructions",
-      "bundle_sha256": "93a888708cb79686fc249448d328315f070d1c0c0c5df4db926d3e248f3b5597",
+      "bundle_sha256": "5b68e8b885b588a305af0fbffc345d932977370c9e18b4a0e5635505531e1c3c",
       "files": [
         {
           "path": "skills/ai-visibility-analyst-agent/SKILL.md",
-          "sha256": "f3d485f9ff01a45fdadc6e3652e2fa5cb75c380ff10ce712fc243173918f182b",
+          "sha256": "7a76de6119c5152a146e8fd3acf4f22a80e897ededc4bb0e44d4984996ccc5ef",
           "bytes": 9052
         },
         {
@@ -415,8 +415,8 @@
       "helpers": [
         {
           "path": "skills/ai-visibility-analyst-agent/scripts/answer_check.py",
-          "sha256": "f145a3463df9d04a880e391d4b84df2f9a2515a9f63098d0e6b5aba9f52dfbdd",
-          "bytes": 26814,
+          "sha256": "1051ef744dfe88cad8bc1c2f6b2a2de85ddf3abdbbf9b35c5058ea4aeacf4a0f",
+          "bytes": 27009,
           "kind": "script"
         }
       ]
