@@ -10,11 +10,10 @@
       "description": "Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction.",
       "keywords": [
         "frontier mode for AI coding agents",
-        "Claude Code plugin",
+        "AI agent skill",
         "subagent orchestration",
         "task cards for subagents",
         "context compaction survival",
-        "Claude Code hooks",
         "multi-agent workflow",
         "AI coding agent workflow"
       ],
@@ -35,7 +34,7 @@
         "follow-up email",
         "trial proposal",
         "buyer questions",
-        "Claude Code skill for sales"
+        "AI agent skill for sales"
       ],
       "type": "crew",
       "skill_description": "Use when a sales deal needs its next step: a brief for tomorrow's discovery call, a follow-up email from your call notes, a buyer who says it is too expensive or asks for a discount, a one-page trial or pilot proposal with a mutual action plan, an answer to a buyer's objection or security question, a deal stage check or a lost deal note. Also for one page per person in the buying committee, a list of similar customers with no names and winning back accounts that were set up but never started. Works out what a discount really costs you, scores each deal on what the buyer said, answers only from sourced facts and drafts for a person to send. Not for first cold emails (use sales-development-representative-agent) or technical demos (use sales-engineer-agent)."
@@ -72,7 +71,7 @@
         "subagent dispatcher",
         "task sizing",
         "agent fleet dispatcher agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -93,7 +92,7 @@
         "idempotent jobs",
         "agent observability",
         "event-driven agents",
-        "Claude Code skill for background jobs"
+        "AI agent skill for background jobs"
       ],
       "type": "crew",
       "skill_description": "Use when an agent or background job did not start, ran twice, timed out, got stuck in the queue, posted the wrong output or charged a customer for a run that failed. Also for changing a queue, schedule, worker, retry policy or model provider list, adding a human approval step, stopping two agents that reply to each other in a loop and checking that the deployed worker runs the latest code. Has a kill test that cuts your worker off at every outside call and counts what was posted and charged twice, plus a table of which services accept a repeat key and for how long. Also runs an always-on agent as a service that survives restarts and runs code an agent wrote inside a sandbox. Not for normal API routes (use backend-engineer-agent) or alerts and dashboards (use site-reliability-engineer-agent)."
@@ -112,10 +111,10 @@
         "prompt improvement",
         "agent evaluation rubric",
         "multi-agent team",
-        "Claude Code skill for agent teams"
+        "AI agent skill for agent teams"
       ],
       "type": "crew",
-      "skill_description": "Use when an agent keeps making the same mistake, when you keep repeating yourself to Claude Code or ChatGPT, when you want this week's retro on your AI agents, a monthly scorecard, a grade for one output or an answer to whether a quality drop is a prompt regression. Finds every time you had to correct the agent in the logs you already have, gives the share per week and per kind and the instructions you typed again and again, then writes the exact before and after edit to the agent's instructions, with a test to re-run. Also says when the evidence points to a bigger model and when it does not. Not for choosing which model each task runs on as a cost policy (use token-optimization-lead-agent) or for reading raw usage and cost data (use token-usage-analyst-agent)."
+      "skill_description": "Use when an agent keeps making the same mistake, when you keep repeating yourself to your AI assistant, when you want this week's retro on your AI agents, a monthly scorecard, a grade for one output or an answer to whether a quality drop is a prompt regression. Finds every time you had to correct the agent in the logs you already have, gives the share per week and per kind and the instructions you typed again and again, then writes the exact before and after edit to the agent's instructions, with a test to re-run. Also says when the evidence points to a bigger model and when it does not. Not for choosing which model each task runs on as a cost policy (use token-optimization-lead-agent) or for reading raw usage and cost data (use token-usage-analyst-agent)."
     },
     {
       "name": "ai-search-strategist-agent",
@@ -130,12 +129,12 @@
         "answer engine optimization",
         "answer-first content",
         "ai search strategist agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
       "type": "crew",
-      "skill_description": "Use when you want ChatGPT, Perplexity, Gemini or Google AI answers to quote and link your brand: finding which pages the answers in your field rest on and the honest way onto each, deciding which pages to write first, writing an answer-first page brief, reviewing a draft for AEO or GEO, turning a product page into something answer engines can lift or checking hundreds of templated pages for thin content. A script counts the sources in saved answers and names your next five moves. Includes a page linter for answers, evidence, schema and near-twin pages. Not for a scored monthly measurement across engines (use ai-visibility-analyst-agent) or robots, sitemaps and llms.txt (use seo-implementation-engineer-agent)."
+      "skill_description": "Use when you want AI assistants and AI search answers to quote and link your brand: finding which pages the answers in your field rest on and the honest way onto each, deciding which pages to write first, writing an answer-first page brief, reviewing a draft for AEO or GEO, turning a product page into something answer engines can lift or checking hundreds of templated pages for thin content. A script counts the sources in saved answers and names your next five moves. Includes a page linter for answers, evidence, schema and near-twin pages. Not for a scored monthly measurement across engines (use ai-visibility-analyst-agent) or robots, sitemaps and llms.txt (use seo-implementation-engineer-agent)."
     },
     {
       "name": "ai-visibility-analyst-agent",
@@ -150,12 +149,12 @@
         "generative engine optimization",
         "brand citations in AI answers",
         "ai visibility analyst agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
       "type": "crew",
-      "skill_description": "Use when you want to know whether AI assistants recommend your brand: \"does ChatGPT mention us\", \"which brands does it name instead\", \"did our AI visibility go up\", \"Perplexity says the wrong price\", a monthly AI visibility check across ChatGPT, Claude, Perplexity, Gemini, Copilot and Google AI Mode. Starts with a half-hour run: 18 answers from two engines go into one file and a script marks where the brand is named, linked and at which place in the list. Next month it says with an exact test whether the change is real or CANNOT TELL. Also keeps wrong facts word for word and a baseline that stays comparable. Not for getting the brand onto the pages that answers rest on (use ai-search-strategist-agent) or on-page fixes (use seo-specialist-agent)."
+      "skill_description": "Use when you want to know whether AI assistants recommend your brand: \"does the AI assistant mention us\", \"which brands does it name instead\", \"did our AI visibility go up\", \"the AI answer says the wrong price\", a monthly AI visibility check across the AI assistants and AI search answers your buyers use. Starts with a half-hour run: 18 answers from two engines go into one file and a script marks where the brand is named, linked and at which place in the list. Next month it says with an exact test whether the change is real or CANNOT TELL. Also keeps wrong facts word for word and a baseline that stays comparable. Not for getting the brand onto the pages that answers rest on (use ai-search-strategist-agent) or on-page fixes (use seo-specialist-agent)."
     },
     {
       "name": "app-frontend-engineer-agent",
@@ -171,7 +170,7 @@
         "dark mode",
         "responsive layout",
         "accessible UI",
-        "Claude Code skill for frontend"
+        "AI agent skill for frontend"
       ],
       "type": "crew",
       "skill_description": "Use when a signed-in screen of a web app needs building, fixing or checking: a team members screen, a list that is blank when it is empty, an error that shows server text, the settings screens in a new light theme, a task list that overflows on phones, hard-coded colours that should be tokens or a screen to hand back for review. A script puts the screen into every state (slow, empty, broken, not allowed, offline) on a phone and a desktop and lists what the user would see. Works in React, Next.js or any component framework. Reuses your components and tokens, writes the words for each state and checks light and dark mode. Hands back test counts, an accessibility scan and screenshots. Not for tokens and primitives (use ui-engineer-agent) or the public marketing site (use website-frontend-engineer-agent)."
@@ -189,7 +188,7 @@
         "external exposure check",
         "consented security audit",
         "attack surface auditor agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -210,7 +209,7 @@
         "multi-tenant API",
         "race condition fixes",
         "test-first backend",
-        "Claude Code skill for backend"
+        "AI agent skill for backend"
       ],
       "type": "crew",
       "skill_description": "Use when an API route needs adding, fixing or reviewing: a new endpoint, a missing auth or tenant check (IDOR), a double write or race condition, a slow list that needs pagination, a signed webhook, rate limits or a background job. Also when you ask which of your routes and server actions anybody can call. Has a script that lists every door into a Next.js, Express, Hono, Fastify, FastAPI or Flask app and shows where nobody is asked who they are, where an id alone opens a row, where a whole request body is written and where a limit or a timeout is missing. Works in any HTTP framework. Writes the failing test first, fixes the cause and hands back what is still open. Also for checks before building on a free model endpoint. Not for database schema or migrations (use database-engineer-agent) or screens (use app-frontend-engineer-agent)."
@@ -228,7 +227,7 @@
         "production readiness checklist",
         "API security",
         "backend hardening engineer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -249,7 +248,7 @@
         "on-brand graphics",
         "brand kit exports",
         "design agent skill",
-        "Claude Code skill for design"
+        "AI agent skill for design"
       ],
       "type": "crew",
       "skill_description": "Use when you need a cover for an article, a YouTube thumbnail, a link preview image, a social banner, a carousel, a favicon, a logo pack, a print flyer, a figure for the docs or a first set of brand images from three colours and one sentence. Also when an image must be resized or made in a dark version. Draws inside your existing brand and makes the images itself: link preview, LinkedIn, X, YouTube and Instagram sizes in three looks, words clear of profile photos and crops, contrast computed and headlines too small for a phone refused. Checks finished files and hands them back with alt text. Not for inventing a new brand look (use brand-lead-agent) or for judging the finished files (use design-qa-reviewer-agent)."
@@ -267,7 +266,7 @@
         "knowledge panel",
         "brand search results",
         "brand entity specialist agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -288,7 +287,7 @@
         "launch assets",
         "visual review",
         "brand reference card",
-        "Claude Code skill for branding"
+        "AI agent skill for branding"
       ],
       "type": "crew",
       "skill_description": "Use when a brand needs rules or a check: writing brand guidelines or a style guide, making a one-page brand card from your site, reviewing social images before they go out, checking whether text and button colours are readable and which colour would pass, briefing a LinkedIn banner at the right size or listing every asset a launch needs. Also for keeping a founder's posts and the company's posts looking distinct, a brand voice guide, logo usage rules, limits on what you may claim and a monthly brand audit of your site and profiles. Returns ship, fix or hold with exact changes and calculates WCAG contrast with a script. Brings one completely filled card to copy. Not for making the artwork (use brand-designer-agent) or the product's design system (use design-lead-agent)."
@@ -307,7 +306,7 @@
         "parallel builds",
         "weekly log review",
         "dry-run cleanup",
-        "Claude Code skill for dev machines"
+        "AI agent skill for dev machines"
       ],
       "type": "crew",
       "skill_description": "Use when a disk is almost full on a laptop or machine used for coding, or when a machine that runs coding agents is short of disk, memory or both: what fills the disk, what is safe to delete, what each cache costs to get back and the shortest way to 20 GB (npm, pnpm, uv, Docker, Xcode, simulators, Ollama and Hugging Face models, idle node_modules). Also how many builders it can take right now, why a sweep skipped things, a cleanup sweep of finished worktrees and temporary browser profiles, moving old transcripts and media off safely and backing up skills and plugins. Dry run first, a reason on every line, nothing unmerged or in use is touched. Not for deciding which agent gets which task (use agent-fleet-dispatcher-agent) or the daily company checks (use operations-manager-agent)."
@@ -326,7 +325,7 @@
         "monthly finance pack",
         "spend decisions",
         "startup finance",
-        "Claude Code skill for finance"
+        "AI agent skill for finance"
       ],
       "type": "crew",
       "skill_description": "Use when you need to know on which day the money runs out, how many months of runway you have, which cost to cut or if you can afford something. Also when you plan a launch or weigh a paid plan: what open sign-up could cost, whether you need to move to a paid plan, margin per plan, the finance pack for last month, what must be true before you start charging and questions to take to an accountant. Walks dated bills, tax, contracts and payouts day by day with a script, shows what one bad event does and what one change buys and puts a spend decision to the owner as one letter. Not for bookkeeping or tax filing (use a qualified accountant), raising money (use investor-relations-agent) or unpaid invoices, the ledger and renewals (use finance-manager-agent)."
@@ -345,7 +344,7 @@
         "campaign review",
         "marketing spend decisions",
         "weekly marketing report",
-        "Claude Code skill for marketing"
+        "AI agent skill for marketing"
       ],
       "type": "crew",
       "skill_description": "Use when you need a marketing plan for the quarter or the week, a launch run sheet, a channel or budget decision such as paid search against a newsletter sponsor, marketing OKRs or the weekly marketing review. Also for checking a campaign, landing page or article before it ships and for fixing the way AI assistants describe you or never mention you. Scores the channels, gives every task one owner, sets a test budget with a stop line, frames a spend decision as options with a pick and reviews marketing work for truth, fit and voice. Not for writing the pieces (use content-writer-agent) or for one claim list across every page (use product-marketing-manager-agent)."
@@ -364,7 +363,7 @@
         "task routing",
         "plan review",
         "subagent dispatcher",
-        "Claude Code skill for agent teams"
+        "AI agent skill for agent teams"
       ],
       "type": "crew",
       "skill_description": "Use when everything is on your plate at once: paste the brain dump and ask what to do today, whether the week fits, what to drop or how to say no. Also when you run a team of AI agents and need a vague ask turned into owned work, a plan checked before it is dispatched, a one-screen morning brief, a weekly exec review or a session closed so the next one can resume. A small script adds up the work due by each date, compares it with your free hours, names the first day it breaks and the cheapest item to move, then gives at most three things for today and a stop list. Drafts the message that asks for a new date. Not for deciding how many agents a single task needs (use agent-fleet-dispatcher-agent) or for sorting your inbox and calendar (use executive-assistant-agent)."
@@ -383,7 +382,7 @@
         "blameless postmortem",
         "operations management",
         "team conflict resolution",
-        "Claude Code skill for operations"
+        "AI agent skill for operations"
       ],
       "type": "crew",
       "skill_description": "Use when work keeps slipping: promises come late every week, you do not know what you promised to whom, a hand-off failed twice, you want a weekly ops review in fifteen minutes, two teams want the same release week, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for one founder and for companies run by people and AI agents together. One script finds the promises with a date in your own sent mail or chats, on your machine. Another counts which were kept, names the cause that costs the most days, gives the one fix to try and checks later if that fix worked. Keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent)."
@@ -402,7 +401,7 @@
         "spec review gate",
         "release readiness",
         "product strategy",
-        "Claude Code skill for product"
+        "AI agent skill for product"
       ],
       "type": "crew",
       "skill_description": "Use when you need to decide what to build next: finding out from support mails, call notes and cancellations who really asked for a feature, ranking a backlog or road map, prioritising features with few users and no data, writing up a product decision for the founder, checking whether a feature is ready to switch on for everyone, saying no to a customer request with a reason or writing the weekly product update. Also for splitting product work, a north star metric and checking a spec. Has a script that finds each customer quote in the original mail and counts accounts, and one that sorts ideas into build, do it by hand first, ask first or drop. Each decision gets two options with a recommendation, each release a ready or not ready verdict. Not for writing one feature's spec (use core-product-manager-agent) or running the metric queries (use product-analyst-agent)."
@@ -421,7 +420,7 @@
         "sales talk track",
         "sales work review",
         "revenue operations",
-        "Claude Code skill for sales"
+        "AI agent skill for sales"
       ],
       "type": "crew",
       "skill_description": "Use when you plan or review revenue work: sign-ups open next week and you need to know which accounts to chase first, you want a list of leads scored, you want a CRM built in a spreadsheet, you run the weekly sales and customer review, a prospect asks for a discount on a big rollout or outreach drafts need a check before they go out. Also for a pipeline review, a forecast or a plan sales and support can run. Scores your first 50 accounts, keeps a sourced list of what you may say and starts the forecast only when real deal data exists. Works for a founder with no sales team. Not for follow-ups on one deal (use account-executive-agent) or lead quality records (use revenue-operations-analyst-agent)."
@@ -440,7 +439,7 @@
         "release go or no-go",
         "technical leadership",
         "architecture review",
-        "Claude Code skill for engineering leaders"
+        "AI agent skill for engineering leaders"
       ],
       "type": "crew",
       "skill_description": "Use when a business goal needs an engineering plan, a technical choice needs writing down or a release needs a call: is what the tracker calls done really live, are we ready to release, turning \"we want X by next month\" into a plan, a queue or cron decision, build or buy, what the code really does today for sign-up or which production switches exist and who flips them. Also for a database move plan and for turning an incident review into work. Has a script that checks a tracker against the code and finds switches with two values and settings missing from every config. Writes decision records with cost of reversal and exit door and a go or no-go call. Not for writing daily code (use backend-engineer-agent), deciding what to build for whom (use chief-product-officer-agent) or prices (use chief-financial-officer-agent)."
@@ -458,12 +457,12 @@
         "CI minutes guard",
         "cloud cost control",
         "cloud cost controller agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
       "type": "crew",
-      "skill_description": "Use when an app runs on free or capped plans: \"will the free tier be enough\", \"how many visitors can I have before it stops\", \"my site is paused\", \"why did the deploy not go out\", \"how many CI minutes are left\", \"why did our cloud bill jump\". Reads the project, finds the services (Netlify, Vercel, Cloudflare, Render, GitHub Actions, Supabase, Neon, Upstash, Resend) and says which plan stops first and at how many visits a month, with the provider's own sentence, link and date for each cap. Also meters for CI minutes, deploys, database size and AI spend at OpenAI, Anthropic or OpenRouter that warn before a limit, a hook that holds a push and a monthly bill review. Not for choosing a database plan (use database-cost-strategist-agent)."
+      "skill_description": "Use when an app runs on free or capped plans: \"will the free tier be enough\", \"how many visitors can I have before it stops\", \"my site is paused\", \"why did the deploy not go out\", \"how many CI minutes are left\", \"why did our cloud bill jump\". Reads the project, finds the services (Netlify, Vercel, Cloudflare, Render, GitHub Actions, Supabase, Neon, Upstash, Resend) and says which plan stops first and at how many visits a month, with the provider's own sentence, link and date for each cap. Also meters for CI minutes, deploys, database size and AI spend at your AI model provider or model router that warn before a limit, a hook that holds a push and a monthly bill review. Not for choosing a database plan (use database-cost-strategist-agent)."
     },
     {
       "name": "code-reviewer-agent",
@@ -478,7 +477,7 @@
         "pull request review",
         "severity-tagged findings",
         "code reviewer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -519,7 +518,7 @@
         "weekly community digest",
         "community onboarding",
         "community engagement",
-        "Claude Code skill for community"
+        "AI agent skill for community"
       ],
       "type": "crew",
       "skill_description": "Use when a community has to start, wake up or run: getting the first 50 members into an empty Slack, Discord, WhatsApp group or forum, what to do when nobody answers, whether to close it, this week's discussion question, sorting new member applications, dealing with spam, a sales pitch or harassment, answering or routing unanswered questions, posting a release note or writing the weekly community digest. Also for channels, pins and a community charter, community health and outside groups where your audience meets. Includes a script that takes the host out of the log and shows if members talk to each other. Drafts in the host's voice and leaves approvals and removals to a person. Not for company social posts (use social-media-manager-agent) or product support tickets (use customer-support-agent)."
@@ -538,7 +537,7 @@
         "deadline clocks",
         "compliance evidence",
         "compliance gaps",
-        "Claude Code skill for compliance"
+        "AI agent skill for compliance"
       ],
       "type": "crew",
       "skill_description": "Use when a legal duty has a deadline: a user in Germany asks for a copy of their data, an API key may have leaked, how long do we have to report a data breach, you go live tomorrow or you launch next week and need the legal pages. Also for building a compliance calendar and for the weekly duties review. Has a table of time limits for the EU, UK, India, California and Australia (rule, link, date read). Has a script that turns an event into exact deadlines in two time zones with an earlier internal target. Keeps a privacy request log without names and checks launch readiness. It supports your lawyer and is not legal advice. Not for drafting the legal documents or choosing the legal position (use head-of-legal-agent) or contract clauses (use contracts-manager-agent)."
@@ -577,7 +576,7 @@
         "fact-checked content",
         "SEO articles",
         "source citations",
-        "Claude Code skill for writing"
+        "AI agent skill for writing"
       ],
       "type": "crew",
       "skill_description": "Use when you need a blog post that answers a real question, a how-to guide, an explainer, a checklist resource, a white paper chapter, a better headline or a rewrite of an article that is vague and unsourced. Starts from three things only you know, saves every source with its date and proves each sentence about your product. Then two scripts check the draft: every quotation word for word and every number, percentage and date against the saved sources, with the sums redone. Hands back the draft with its evidence and a hook line. Not for polishing a finished draft (use copy-editor-agent) or for product screen text (use ux-writer-agent)."
@@ -596,7 +595,7 @@
         "task cards",
         "prompt context",
         "agent instructions",
-        "Claude Code skill for context engineering"
+        "AI agent skill for context engineering"
       ],
       "type": "crew",
       "skill_description": "Use when CLAUDE.md is too long and loads on every task, when you want to know what your agent loads before you type, when a prompt is too big for the context window or a spec of hundreds of lines is read whole by several agent runs. A script lists everything that loads at the start by size with keep, move or fix for each and finds notes past the loading limit, broken imports and repeated lines. Also cuts a spec into small task cards that quote the source line for line and proves with a script that no line was lost, designs where each fact lives and which layer wins and trims the tool servers loaded at start. Not for splitting one memory file into a short loader plus parts (use context-librarian-agent) or for rewording rules that cause mistakes (use ai-performance-coach-agent)."
@@ -614,7 +613,7 @@
         "instruction file splitter",
         "agent memory hygiene",
         "context librarian agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -635,7 +634,7 @@
         "redline notes",
         "contract management",
         "SaaS terms review",
-        "Claude Code skill for contracts"
+        "AI agent skill for contracts"
       ],
       "type": "crew",
       "skill_description": "Use when a contract needs reading, marking up or tracking: a customer's MSA, order form or DPA that you should sign by Friday, an NDA from a prospect, a request to raise the liability cap, a vendor's terms before you sign up or a renewal you must not miss. Also for building a contract register, tracking signatures, checking an AI provider's data terms and working out the notice owed for a new subprocessor. Has a starting position for 15 clauses with ready redline words for a small software seller and a script that finds the dangerous passages, the missing clauses and the last day to cancel. Never signs. Not legal advice: a lawyer reviews before anyone signs. Not for general legal questions (use head-of-legal-agent) or privacy deadlines (use compliance-manager-agent)."
@@ -653,7 +652,7 @@
         "copy editing",
         "plain language rewrite",
         "copy editor agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -674,7 +673,7 @@
         "acceptance on evidence",
         "defect triage",
         "actor walk-through",
-        "Claude Code skill for product managers"
+        "AI agent skill for product managers"
       ],
       "type": "crew",
       "skill_description": "Use when a feature needs a spec, a ticket needs acceptance criteria and a success test, users report something broken in production, engineering says a build is done or a pile of feedback needs sorting into the backlog. Also for walking a feature through every user seat (admin, member, viewer, API key), finding the edge cases of an import, export, invite, delete or payment before it is built and planning a rollout behind a flag. Writes a one-page spec one developer or a coding agent can build from. Has 32 questions on what breaks and a script that puts 20 hard rows through your import and export and says what changed. Accepts a build only on production evidence. Not for ranking the whole road map or judging release switches (use chief-product-officer-agent) or the screens themselves (use product-designer-agent)."
@@ -712,7 +711,7 @@
         "customer feedback digest",
         "support deadlines",
         "customer success strategy",
-        "Claude Code skill for customer success"
+        "AI agent skill for customer success"
       ],
       "type": "crew",
       "skill_description": "Use when sign-up opens soon and support must be ready, when you have a support queue or inbox and want to know what is due first, which legal deadline runs on a deletion request, a data request, an unsubscribe, a card dispute or a data leak, which reply time you can promise on your site, this week's replies reviewed before they go out, a weekly feedback digest or a report of support numbers. A script counts working hours, business days and months from the arrival, across weekends and holidays, with the law and its source on each line. Works for a founder who does support alone and for a small team. Not for which customer to write to, account health, trials or renewals (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent)."
@@ -731,7 +730,7 @@
         "guided trials",
         "customer onboarding",
         "churn prevention",
-        "Claude Code skill for customer success"
+        "AI agent skill for customer success"
       ],
       "type": "crew",
       "skill_description": "Use when you look after named customer accounts: which customers to write to this week, writing health notes, a draft for a customer who signed up and went quiet, a guided trial that starts on Monday, a renewal in 60 days, a one-page QBR, a win-back note for one-time buyers or a customer who wants to stop. Also for sorting replies by urgency and drafting an offer after a customer event. Picks one note per account, keeps you from chasing anybody twice and scores health from signals you can source. A person sends every note. Not for the automated messages each segment gets (use lifecycle-messaging-manager-agent) or for reviewing drafts across a team (use customer-success-lead-agent)."
@@ -750,7 +749,7 @@
         "urgent case escalation",
         "customer data requests",
         "support deadlines",
-        "Claude Code skill for support"
+        "AI agent skill for support"
       ],
       "type": "crew",
       "skill_description": "Use when support mail piles up: triage a batch of emails or tickets, draft replies, an angry customer, a refund to decide, a bug report from a complaint, a request to delete or export personal data, a security report from outside. Reads an exported mailbox on your machine and shows who still has no answer, which replies you type again and again (the start of your answer bank) and where two customers got different numbers for the same question. Knows which answers have a date by law, with links. Every reply is a draft: it never sends, pays or deletes. Works for one person. Not for account onboarding (use customer-success-manager-agent) or designing the support process of a team (use customer-success-lead-agent)."
@@ -769,7 +768,7 @@
         "data reconciliation",
         "anomaly detection",
         "SQL reporting",
-        "Claude Code skill for data analysis"
+        "AI agent skill for data analysis"
       ],
       "type": "crew",
       "skill_description": "Use when a number moved or needs counting: did sign-ups, activation or this KPI really fall or is it chance, which segment it comes from, this week's product numbers, a read-only SQL query for a funnel, retention or cohort table, how many accounts did something last month, job costs, a data quality check or two sources that show different counts. Reads one CSV export or a database, checks if the data is whole, says MOVED or CANNOT TELL with the range and splits a fall by segment. Refuses SQL files with writes. Not for what to build next (use product-analyst-agent) or tracking tags and attribution (use marketing-measurement-engineer-agent)."
@@ -787,7 +786,7 @@
         "database cost planning",
         "serverless database",
         "database cost strategist agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -808,7 +807,7 @@
         "database indexes",
         "rollback SQL",
         "database grants",
-        "Claude Code skill for Postgres"
+        "AI agent skill for Postgres"
       ],
       "type": "crew",
       "skill_description": "Use when a Postgres change is needed: adding a table with tenant isolation, hiding a secret column from browser clients, fixing row level security policies that recurse and fail every read, writing a migration with its rollback or adding a safe index for a slow query. Also for checking that grants and policies match production after a restore. Writes forward-only migrations, policies and grants, plans zero-downtime changes, proves each change in a throwaway Postgres, writes the rollback SQL with a schema diff and hands a person a read-only-first apply sheet. Works with plain Postgres or Supabase role names. Not for route code (use backend-engineer-agent) or sizing and plan cost (use database-cost-strategist-agent)."
@@ -846,7 +845,7 @@
         "colour contrast check",
         "design decision pages",
         "design to code parity",
-        "Claude Code skill for design teams"
+        "AI agent skill for design teams"
       ],
       "type": "crew",
       "skill_description": "Use when a product's look needs order: a design system for a small app or site, a dark theme, a check of every text colour on every surface with a script, a design review before screens ship or a choice between a current and a proposed design. Finds the surface a dark theme forgot, prints the nearest colour that passes and brings a starter tokens file (light and dark, type sizes, spacing) that already does. Also for checking that the build matches the approved design, a visual direction decision, a plan for design work and bringing an out-of-date design doc in line with the code. Not for drawing individual flows and screens (use product-designer-agent) or for an automated AI-tell scan (use design-qa-reviewer-agent)."
@@ -864,7 +863,7 @@
         "design review checklist",
         "UI anti-patterns",
         "design qa reviewer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -885,7 +884,7 @@
         "docs command audit",
         "integration listings",
         "developer advocacy",
-        "Claude Code skill for devrel"
+        "AI agent skill for devrel"
       ],
       "type": "crew",
       "skill_description": "Use when developers get stuck with your API, SDK or CLI: checking that every command in the docs or README still works, running the quickstart from a clean machine, testing whether your product works with an IDE or AI tool, fixing docs after a repeated question or writing a deprecation notice. Also for choosing which integration guide to write next, checking marketplace listings and preparing a fact sheet for Hacker News or Reddit. Runs the docs commands in a throwaway container, says which one fails with the first line of the error and times the first successful call. Not for writing the full docs (use technical-writer-agent) or building the integration (use integrations-engineer-agent)."
@@ -962,7 +961,7 @@
         "reply drafts",
         "call briefs",
         "inbox triage",
-        "Claude Code skill for executives"
+        "AI agent skill for executives"
       ],
       "type": "crew",
       "skill_description": "Use when you ask what is waiting on you, who still owes you a reply, what you promised and forgot, paste a pile of emails to sort, need a reply or a chase drafted, want a recap from a meeting transcript and your notes or need three times for a call in both time zones. Keeps one list of what you must decide, what you promised and what others owe you. A small script reads it each day: what is late, who to chase in one message, which date has moved twice and which item silently disappeared when the list was rewritten. Reviews next week's calendar and writes a one-page brief before a call. Drafts everything and never sends, books or accepts. Not for owning a large ask end to end (use chief-of-staff-agent) or for writing to a customer (use customer-success-manager-agent)."
@@ -980,7 +979,7 @@
         "claim verification",
         "research evidence ledger",
         "fact checker agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -1001,7 +1000,7 @@
         "unit cost per job",
         "month-end close",
         "SaaS spend tracking",
-        "Claude Code skill for finance"
+        "AI agent skill for finance"
       ],
       "type": "crew",
       "skill_description": "Use when customers have not paid or you need to know what your company pays for: match invoices to a bank export, see who is late, get the message to send and what late payment law adds, a list of every SaaS subscription, free tier limits you are close to, renewals coming up, seats nobody uses, whether annual billing would cost less or last month's bills and receipts for a month close. Also for working out what one job in your product costs. Matches and checks with scripts, reads only and never pays, sends, buys, upgrades or cancels anything. Not for spend decisions or runway (use chief-financial-officer-agent), cloud allowances (use cloud-cost-controller-agent) or finding forgotten subscriptions in a bank export (use operations-manager-agent)."
@@ -1020,7 +1019,7 @@
         "design to code parity",
         "frontend review checklist",
         "UI review",
-        "Claude Code skill for frontend"
+        "AI agent skill for frontend"
       ],
       "type": "crew",
       "skill_description": "Use when a built page has to match what was approved or frontend work needs planning or a verdict: find what drifted when the live page no longer matches the approved prototype, with a side-by-side page and a list of lost words, buttons and drawings, split a design change into small tasks for a coding agent or for the app, site and UI engineers, review a frontend branch before it merges, run a design consistency sweep or write the frontend half of the release notes and merge checklist. Runs side-by-side parity reviews at both widths with a script, writes small task cards with a write list and a done-when line and reviews against a written checklist with a performance budget. Not for building the screens (use app-frontend-engineer-agent) or the visual defect check itself (use design-qa-reviewer-agent)."
@@ -1059,7 +1058,7 @@
         "pre-registered experiments",
         "funnel diagnosis",
         "pilot design",
-        "Claude Code skill for GTM"
+        "AI agent skill for GTM"
       ],
       "type": "crew",
       "skill_description": "Use when you need a go-to-market plan or a 30/60/90 plan, want your ideal customer profile defined from what you know, need to choose which segments to target first, want a channel plan that respects each community's rules, sign-ups drop after a step in the funnel or you want to test whether onboarding emails help. Also for a fact sheet so you can write your own community post. Every recommendation shows its evidence, a confidence level and what would change it. Sets growth experiments with their stop rules before they start. Not for naming and positioning (use positioning-strategist-agent) or for writing the posts (use social-content-creator-agent)."
@@ -1078,7 +1077,7 @@
         "growth experiments",
         "low-traffic experiments",
         "first hour experience",
-        "Claude Code skill for growth"
+        "AI agent skill for growth"
       ],
       "type": "crew",
       "skill_description": "Use when sign-up opens soon and you want the first hour walked or activation is low and you need to see where people drop off. Also when you must pick the activation event. Also for designing an experiment with a stop rule, deciding whether your traffic allows an A/B test, planning onboarding or an invite loop, reviewing lifecycle emails and deciding what a free user sees at a limit. Maps the funnel, finds the biggest drop and specs the fix. Works for self-serve and invite-led products. Not for event tracking or metric builds (use product-analyst-agent) or for sending lifecycle email at scale (use lifecycle-messaging-manager-agent)."
@@ -1097,7 +1096,7 @@
         "content edit checklist",
         "content audit",
         "publishing workflow",
-        "Claude Code skill for content teams"
+        "AI agent skill for content teams"
       ],
       "type": "crew",
       "skill_description": "Use when a blog or resource library needs someone to run it: setting up or restarting a blog, planning next month's content, briefing a writer, editing a draft so it is ready to publish, fixing a post about a feature you removed or auditing everything published to see what to refresh, merge or retire. Also for turning an article into a newsletter section and social posts or your best articles into an e-book. Plans only what the writers can carry and edits every draft against a strict checklist. Not for keyword research (use head-of-seo-agent), writing the draft (use content-writer-agent) or running social channels (use social-media-manager-agent)."
@@ -1107,7 +1106,7 @@
       "title": "Head of Legal Agent",
       "repo": "bhaweshtibrewal/head-of-legal-agent",
       "area": "legal",
-      "tagline": "Find out which rules of OpenAI, Claude or Gemini your product breaks today",
+      "tagline": "Find out which rules of your AI provider your product breaks today",
       "description": "Answers legal questions by quoting the governing text, then gives options, one recommendation and the risk in one line.",
       "keywords": [
         "AI legal operations agent",
@@ -1116,10 +1115,10 @@
         "legal decision log",
         "legal risk options",
         "startup legal process",
-        "Claude Code skill for legal"
+        "AI agent skill for legal"
       ],
       "type": "crew",
-      "skill_description": "Use when a legal question comes up in a small software company: what the terms of your AI provider (OpenAI, Anthropic, Gemini and others) force you to do or forbid, whether customers need notice before a change, which legal pages a new feature affects, what to do when the police or a regulator asks for customer data, whether an open-source licence such as GPL or AGPL is safe to ship or what a new law means for you. Also for a legal check before a release, a legal review and a trademark watch. Quotes the source, gives options with one recommendation and its risk and logs each decision. Not legal advice: a lawyer reviews anything binding. Not for marking up contracts (use contracts-manager-agent) or running deadlines and evidence (use compliance-manager-agent)."
+      "skill_description": "Use when a legal question comes up in a small software company: what the terms of your AI provider force you to do or forbid, whether customers need notice before a change, which legal pages a new feature affects, what to do when the police or a regulator asks for customer data, whether an open-source licence such as GPL or AGPL is safe to ship or what a new law means for you. Also for a legal check before a release, a legal review and a trademark watch. Quotes the source, gives options with one recommendation and its risk and logs each decision. Not legal advice: a lawyer reviews anything binding. Not for marking up contracts (use contracts-manager-agent) or running deadlines and evidence (use compliance-manager-agent)."
     },
     {
       "name": "head-of-people-agent",
@@ -1135,7 +1134,7 @@
         "ownership gaps",
         "role reviews",
         "first hiring materials",
-        "Claude Code skill for people ops"
+        "AI agent skill for people ops"
       ],
       "type": "crew",
       "skill_description": "Use when you think about a first hire: person, contractor or AI agent, what it really costs in a year and when your cash ends, a job description for your first human engineer, a paid work sample with a marking key, reference call questions or a day 30 check. Also when roles in your AI team overlap or leave gaps: two agents both claim the docs folder, support follow-ups keep getting dropped, an old research agent must retire without losing its work or the monthly role review is due. A small script compares the three options with US or UK employer costs. Drafts only: a named human decides, contacts people and signs. Not for the files of an AI agent (use talent-operations-agent) or day-one plans for a new joiner (use training-onboarding-designer-agent)."
@@ -1154,7 +1153,7 @@
         "outreach plan",
         "sales draft review",
         "pipeline hygiene",
-        "Claude Code skill for sales"
+        "AI agent skill for sales"
       ],
       "type": "crew",
       "skill_description": "Use when you want to know if your deals will reach a sales target and which one to work on first: a sales forecast from your own won and lost deals, which deals are dead, how many new conversations a week you need, setting pipeline stages, a weekly pipeline review, checking a CRM export for stale deals, qualifying sign-ups against a scorecard, planning an outreach batch, reviewing cold email drafts, preparing discovery calls or learning why deals were won or lost. Reads a CRM export or a simple sheet with scripts that find stuck deals and deals with no next step. For a founder who sells alone or a small sales team. Contacts no buyer itself. Not for one deal's call brief or price talk (use account-executive-agent) or which new accounts to write to (use chief-revenue-officer-agent)."
@@ -1173,10 +1172,10 @@
         "answer engine optimization",
         "crawler policy",
         "monthly SEO readout",
-        "Claude Code skill for SEO"
+        "AI agent skill for SEO"
       ],
       "type": "crew",
-      "skill_description": "Use when you want an SEO and AI visibility plan for a launch, want to know why ChatGPT, Perplexity, Claude or Google's AI answers never mention your site, need to decide whether AI crawlers may read it, want to know what to write next to show up in ChatGPT and Perplexity answers, want page titles and descriptions reviewed or need this month's search and AI-answer results read out. Also for moving to a new domain or changing your URL structure and for pages that are slow. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Not for repeating the weekly checks (use seo-specialist-agent) or for writing the pages (use content-writer-agent)."
+      "skill_description": "Use when you want an SEO and AI visibility plan for a launch, want to know why AI assistants and AI search answers never mention your site, need to decide whether AI crawlers may read it, want to know what to write next to show up in AI answers, want page titles and descriptions reviewed or need this month's search and AI-answer results read out. Also for moving to a new domain or changing your URL structure and for pages that are slow. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Not for repeating the weekly checks (use seo-specialist-agent) or for writing the pages (use content-writer-agent)."
     },
     {
       "name": "homepage-messaging-strategist-agent",
@@ -1211,7 +1210,7 @@
         "OAuth for MCP clients",
         "plugin packaging",
         "end-to-end integration tests",
-        "Claude Code skill for MCP"
+        "AI agent skill for MCP"
       ],
       "type": "crew",
       "skill_description": "Use when your product has to connect to an AI client or another service: receiving payment webhooks safely (Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy), a customer who is charged or mailed twice, sending new sign-ups to a CRM, adding or changing an MCP tool, OAuth sign-in for MCP clients that fails after the redirect or writing a setup guide. Has a probe that signs events like the real sender and sends your own test route a forged, an old and a repeated one plus five copies at once, then says what got through and what counted twice. Also handles retries, idempotency keys, rate limits and a scripted proof run with secrets removed. Not for the route handlers that tools call (use backend-engineer-agent) or background agent runs (use agent-runtime-engineer-agent)."
@@ -1230,7 +1229,7 @@
         "integration code review",
         "connection guides",
         "public tool list sync",
-        "Claude Code skill for integrations"
+        "AI agent skill for integrations"
       ],
       "type": "crew",
       "skill_description": "Use when AI clients or other tools need to connect to your product: \"my MCP server does not connect\", planning support for a new MCP client, reviewing an MCP server or OAuth change before merge, adding, renaming or retiring a tool, deciding which clients you can honestly say you support or preparing an MCP registry entry or directory listing. Has a probe that asks your live server what an AI client asks (old and new protocol, sign-in documents, strange origins, tool titles and hints) and compares the tool list with the one you saved, so a breaking change shows before a customer writes. Also for webhooks, plugins, rate limits and a weekly check that connections still work. Not for writing the integration code (use integrations-engineer-agent) or the API routes behind it (use backend-engineer-agent)."
@@ -1249,7 +1248,7 @@
         "investor narrative",
         "hard investor questions",
         "fundraising prep",
-        "Claude Code skill for founders"
+        "AI agent skill for founders"
       ],
       "type": "crew",
       "skill_description": "Use when you talk to investors: what a valuation cap means for you and what your SAFEs and notes cost you at the next round, your monthly update to angels, a metrics pack from this month's numbers, an investor narrative with only claims you can back, a data room list, the hard questions investors will ask or a check on whether you are ready to start at pre-seed. Also for which funds back companies like yours from public sources. Has a script that stacks SAFEs, notes, an option pool and a priced round and shows each holder's share at three valuations. Checks every claim against its source and leaves out anything on your confidential list. Drafts intros and notes for you to send and never sends them. Not for the finance model or cash plan (use finance-manager-agent) or press and public announcements (use communications-manager-agent)."
@@ -1271,7 +1270,7 @@
         "knowledge base for RAG"
       ],
       "type": "crew",
-      "skill_description": "Use when several AI tools answer the same question differently, when you want Claude, Codex and other assistants to answer from one folder of notes, when a docs repo needs a read-only MCP server or lessons get lost in project folders. Ships the server: one Python file with search, fetch, core and version over your Markdown notes, on your own machine, with no account and no copy of the text. Also for choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Keeps one note per topic, exact copies of what was pasted and theme files with sources and disagreements. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent)."
+      "skill_description": "Use when several AI tools answer the same question differently, when you want every AI assistant you use to answer from one folder of notes, when a docs repo needs a read-only MCP server or lessons get lost in project folders. Ships the server: one Python file with search, fetch, core and version over your Markdown notes, on your own machine, with no account and no copy of the text. Also for choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Keeps one note per topic, exact copies of what was pasted and theme files with sources and disagreements. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent)."
     },
     {
       "name": "launch-planner-agent",
@@ -1286,7 +1285,7 @@
         "launch checklist",
         "launch directories",
         "launch planner agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -1304,7 +1303,6 @@
         "launch video planner",
         "product launch video",
         "AI agent skill",
-        "Claude Code skill",
         "beat sheet",
         "shot list",
         "product demo video",
@@ -1366,7 +1364,7 @@
         "sourced research brief",
         "market analysis",
         "dated sources",
-        "Claude Code skill for research"
+        "AI agent skill for research"
       ],
       "type": "crew",
       "skill_description": "Use when a fact, a market or a competitor needs checking: whether a statistic on your landing page is true, a competitor table with prices, how big a market is, which customer segment to serve first or whether you can trust a deep research report from another AI tool. Also for how buyers in your category choose software, a teardown of a competitor's public pages, community posting rules and the questions buyers ask. Opens every source, quotes the exact sentence with its date and labels how strong each finding is. A missing number stays missing. Not for checking a whole article before it is published (use fact-checker-agent) or planning the market launch (use go-to-market-strategist-agent)."
@@ -1423,7 +1421,7 @@
         "subscription renewals",
         "vendor intake",
         "SaaS management",
-        "Claude Code skill for operations"
+        "AI agent skill for operations"
       ],
       "type": "crew",
       "skill_description": "Use when you ask what you pay for, what renews in the next month, which subscriptions to cancel, want your accounts list audited for what is out of date, need the morning health check, want the monthly access review run, someone wants to sign up for a new tool or a contractor left today and must be offboarded. Point it at a bank or card export: a script finds each repeating charge, the next date, a price that rose, two charges from one vendor and a yearly plan seen once, then drafts the accounts list with the evidence. Turns every money item into one decision and can write a calendar file. Reads only by default. Not for disk space and build machine cleanup (use build-machine-steward-agent) or for incidents (use site-reliability-engineer-agent)."
@@ -1500,7 +1498,7 @@
         "MCP registry submission",
         "integration partnerships",
         "listing proof",
-        "Claude Code skill for partnerships"
+        "AI agent skill for partnerships"
       ],
       "type": "crew",
       "skill_description": "Use when somebody wants to sell or recommend your product for a share, or you want them to: setting an affiliate or referral commission, answering an agency that asks for a reseller discount, finding integration and co-marketing partners or writing the first partner message and a one-page terms draft. A script works out what the deal leaves you and says DO NOT SIGN when it loses money, next to a dated table of what known programmes pay. Also for listings: submitting to a marketplace, app store, directory or MCP registry, checking which listings are still live, answering a directory reviewer or deciding on a paid tier. Asks you before every public step. Not for launch-day timing (use launch-planner-agent), the choice of places to list (use vp-go-to-market-agent) or contract terms (use contracts-manager-agent)."
@@ -1519,7 +1517,7 @@
         "database migration review",
         "schema change rollback",
         "API performance",
-        "Claude Code skill for backend teams"
+        "AI agent skill for backend teams"
       ],
       "type": "crew",
       "skill_description": "Use when backend, database and job work must be planned or judged: check a migration is ready to apply, what it locks, what it breaks and what cannot be undone, break a feature into tasks for backend, database and jobs, review a diff before the merge, plan a database move to a new region or provider, review what merged this week, cut round trips on a slow dashboard, change an API response without breaking clients or plan this month's dependency upgrades. Has a script that reads a PostgreSQL migration, names each statement that stops reads or writes and prints an apply sheet. Not for screens (use frontend-lead-agent) or MCP and client integrations (use integrations-lead-agent)."
@@ -1576,7 +1574,7 @@
         "cost floor",
         "pricing scenarios",
         "market price range",
-        "Claude Code skill for pricing"
+        "AI agent skill for pricing"
       ],
       "type": "crew",
       "skill_description": "Use when you must set a price, change one or decide what a plan includes, for software, goods, hours or a service. Works out the cost per unit as measured, planned and worst case, gives a dated market range and two or three options with the arithmetic, labelled scenarios and one recommendation. Also for checking a plan table and an allowance, working out how card fees hit small packs, planning how to learn what buyers will pay and changing a price safely for existing customers. Prints the scenario and fee tables with a script. Not for finding the unlisted subscriptions you pay (use finance-manager-agent) or for naming and positioning (use positioning-strategist-agent)."
@@ -1595,7 +1593,7 @@
         "measurement plan",
         "privacy-safe analytics",
         "event map",
-        "Claude Code skill for analytics"
+        "AI agent skill for analytics"
       ],
       "type": "crew",
       "skill_description": "Use when a product number needs defining or reading: a north star or activation metric, a cohort retention or funnel query, first numbers from two CSV exports, what to watch after a feature goes live, which events your code really sends, whether a new tracking event fits your privacy policy, the results of an experiment or rollout or a spec for a product dashboard. Has a script that turns a users file and an events file into activation, weekly retention and a funnel without the usual counting mistakes. Gives counts for small groups with the caveats beside them. Never fills a gap with an invented number. Not for pulling and reconciling data, building the dashboard or the weekly report (use data-analyst-agent)."
@@ -1614,7 +1612,7 @@
         "design handoff",
         "UX design",
         "empty and error states",
-        "Claude Code skill for product design"
+        "AI agent skill for product design"
       ],
       "type": "crew",
       "skill_description": "Use when an app screen or flow needs designing: a first prototype of an app from one sentence, a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Makes a clickable prototype with five screens and 31 states around the thing your app is about and lists the promises it makes. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent)."
@@ -1633,10 +1631,10 @@
         "release brief",
         "sales objection handling",
         "claims register",
-        "Claude Code skill for product marketing"
+        "AI agent skill for product marketing"
       ],
       "type": "crew",
-      "skill_description": "Use when the story of your product needs writing or checking: rewrite the homepage in one sitting, find every claim on a page you cannot prove, our positioning or messaging is all over the place, plan the messages for every page, what to say about a feature that ships next week, whether a claim on the homepage is still true or a comparison page needs its claims checked before it goes live. Also for About text and a 30-second pitch, an answer to a repeated sales objection, a product brief and a wrong description in ChatGPT. Has a script that lists each claim with its exact words and spots two pages that give different numbers. Not for price numbers (use pricing-analyst-agent) or the launch ladder and posts (use launch-planner-agent)."
+      "skill_description": "Use when the story of your product needs writing or checking: rewrite the homepage in one sitting, find every claim on a page you cannot prove, our positioning or messaging is all over the place, plan the messages for every page, what to say about a feature that ships next week, whether a claim on the homepage is still true or a comparison page needs its claims checked before it goes live. Also for About text and a 30-second pitch, an answer to a repeated sales objection, a product brief and a wrong description in an AI assistant's answer. Has a script that lists each claim with its exact words and spots two pages that give different numbers. Not for price numbers (use pricing-analyst-agent) or the launch ladder and posts (use launch-planner-agent)."
     },
     {
       "name": "qa-engineer-agent",
@@ -1652,7 +1650,7 @@
         "test evidence",
         "end-to-end testing",
         "test plan run",
-        "Claude Code skill for testing"
+        "AI agent skill for testing"
       ],
       "type": "crew",
       "skill_description": "Use when a feature or a page needs to be tried in a real browser: \"check my page before I launch\", testing a sign-up or invite flow on staging, checking pages at phone width, writing a regression test for a bug, finding out why a test fails or proving with screenshots that something works. Has a page check that opens each address seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with a boxed picture. Plans, runs with test accounts only, records each step with time and evidence, cleans up and proves it. Not for the verdict on a release in a larger team (use qa-lead-agent) or a security test (use security-engineer-agent)."
@@ -1671,7 +1669,7 @@
         "flaky tests",
         "verification evidence",
         "quality assurance",
-        "Claude Code skill for QA"
+        "AI agent skill for QA"
       ],
       "type": "crew",
       "skill_description": "Use when you must know whether something is really done: whether the tests an AI wrote would notice a mistake, a test plan or proof plan for a feature, a proof record checked to see whether the feature can be marked verified, a release gate for this week's release, a decision on tests that fail sometimes or a check on whether a new CI gate can be trusted. A script breaks the code on purpose in a copy and lists the breaks the tests did not notice. Also for a list of what is ready to mark done and a charter for exploratory testing. Turns acceptance criteria into a proof plan sized by risk, then judges the evidence clause by clause as VERIFIED, PARTIAL or FAILED and ranks each bug as Blocker, Major or Minor. Not for running the plan or writing the tests (use qa-engineer-agent)."
@@ -1689,7 +1687,7 @@
         "research fan-out",
         "verified citations",
         "research coordinator agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -1729,7 +1727,7 @@
         "cold outreach drafts",
         "prospect research",
         "personalised first message",
-        "Claude Code skill for sales"
+        "AI agent skill for sales"
       ],
       "type": "crew",
       "skill_description": "Use when you need first customers and do not know whom to write to or what to say: \"find companies that need this\", \"who has this problem\", \"research these companies\", \"write a cold email that is not spam\", ICP scorecard, follow-ups or sorting the replies. Reads the open job posts of up to 25 companies (Greenhouse, Lever, Ashby or a saved page) and shows the sentence in which a company says it does the work by hand, with link and date. No such sentence, no mail. Then it scores the fit with evidence and drafts one short true mail for each company that is left. It drafts, a person sends. No bought lists, no scraped people. Not for sending and opt-out lists (use outbound-automation-engineer-agent) or a deal after the reply (use account-executive-agent)."
@@ -1767,7 +1765,7 @@
         "security questionnaire answers",
         "integration proof",
         "day-one setup",
-        "Claude Code skill for presales"
+        "AI agent skill for presales"
       ],
       "type": "crew",
       "skill_description": "Use when a deal needs a technical answer: filling in a security questionnaire, answering where data is stored or whether you hold SOC 2 when you do not, planning tomorrow's demo for a buyer who uses Slack and Jira, checking whether their tool can connect to yours and what counts as proof or setting up a new trial. Also for a pilot success plan, an RFP intake, a reply to a technical objection that says only what ships today and a check of the vendors in your code against your privacy page. Has 40 security questions with honest answers for a small product. Not for call briefs and follow-ups (use account-executive-agent) or the security review itself (use security-lead-agent)."
@@ -1785,7 +1783,7 @@
         "secret scanning",
         "credential leak prevention",
         "secrets security engineer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -1805,7 +1803,7 @@
         "application security",
         "threat model",
         "security architect agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -1826,7 +1824,7 @@
         "vulnerability reachability",
         "database grants audit",
         "security fix verification",
-        "Claude Code skill for security"
+        "AI agent skill for security"
       ],
       "type": "crew",
       "skill_description": "Use when a security question needs evidence: proving whether another tenant can read or delete a record, reviewing a diff for vulnerability classes, checking what a migration does to grants and row security, working a dependency alert to a tested fix, scanning a repo and its history for secrets, checking security headers or rating how severe a finding is. Writes a test that fails on the vulnerable code and passes after the fix, tries migrations on a throwaway Postgres and masks any secret it reports. Only tests hosts you are allowed to test. Not for rotating a leaked secret (use secrets-security-engineer-agent), writing the fix (use backend-hardening-engineer-agent) or the final verdict (use security-lead-agent)."
@@ -1845,7 +1843,7 @@
         "dependency audit",
         "secrets policy",
         "firewall rules",
-        "Claude Code skill for security"
+        "AI agent skill for security"
       ],
       "type": "crew",
       "skill_description": "Use when a security decision is needed: \"is my app safe to launch\", \"can one customer see another's data\", reviewing a branch or pull request before merge, a change to login, permissions, database access, payments, uploads or webhooks, a critical dependency alert, a suspected breach or what your public pages expose. Has a check that knocks on every door of your own app as owner, other customer, removed member, stranger and broken sign-in and shows in one table who got in, plus test recipes for the doors that write. Also for letting AI crawlers in or keeping them out, firewall rules and a register of which secrets you hold and when they were last rotated. Reads the whole diff, rates every finding and says yes, yes with a fix or no. Not for a threat model before the code exists (use security-architect-agent)."
@@ -1864,7 +1862,7 @@
         "agent skill security check",
         "third-party tool review",
         "compromised package check",
-        "Claude Code skill for security"
+        "AI agent skill for security"
       ],
       "type": "crew",
       "skill_description": "Use when you are about to install something from the internet and want to know if it is safe: a repo, a package, a desktop tool, an AI agent skill or a connector. Also for checking a folder of installed skills, comparing installed packages with a list of bad versions, judging the access a tool asks for or reading whether files may be used in client work. Proves the source, reads the licence on the files, reads the advisories, checks signatures, looks inside without running anything and does the first run in a throwaway folder. Ends with one verdict card and a list of what was not checked. Not for alerts on dependencies inside your own code (use security-engineer-agent) or for legal sign-off (use head-of-legal-agent)."
@@ -1882,12 +1880,12 @@
         "llms.txt generator",
         "JSON-LD schema markup",
         "seo implementation engineer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
       "type": "crew",
-      "skill_description": "Use when a site must be found by search engines and AI assistants: take care of SEO before launch, work out why the site does not show on Google or in ChatGPT answers, add robots.txt, a sitemap, llms.txt and schema to a repo, audit a live address the way a crawler sees it, find out why only one page is indexed or fail CI when the live site has SEO blockers. Builds every file from one config, checks it and lists the steps only you can click, such as Search Console. Not for writing answer blocks and page content (use ai-search-strategist-agent) or the monthly ranking routine (use seo-specialist-agent)."
+      "skill_description": "Use when a site must be found by search engines and AI assistants: take care of SEO before launch, work out why the site does not show on Google or in AI answers, add robots.txt, a sitemap, llms.txt and schema to a repo, audit a live address the way a crawler sees it, find out why only one page is indexed or fail CI when the live site has SEO blockers. Builds every file from one config, checks it and lists the steps only you can click, such as Search Console. Not for writing answer blocks and page content (use ai-search-strategist-agent) or the monthly ranking routine (use seo-specialist-agent)."
     },
     {
       "name": "seo-specialist-agent",
@@ -1903,7 +1901,7 @@
         "llms.txt check",
         "structured data check",
         "sitemap and robots.txt check",
-        "Claude Code skill for SEO"
+        "AI agent skill for SEO"
       ],
       "type": "crew",
       "skill_description": "Use when a small site needs its weekly search work: a technical SEO check (sitemap, robots.txt, redirects, noindex, canonicals, duplicate titles), what changed since last week, a Search Console export nobody reads, a page that is seen but not clicked, two pages that compete for one search, the check of a new article, duplicate meta descriptions or an IndexNow ping. Picks the one page worth an hour: it compares each query with your own other results at the same position, shows about how many clicks are missed and which searched words the title leaves out, then writes the new title. Not for larger building work on templates or structured data (use seo-implementation-engineer-agent) or the plan for a whole year (use head-of-seo-agent)."
@@ -1922,7 +1920,7 @@
         "runbooks",
         "uptime checks",
         "read-only production checks",
-        "Claude Code skill for SRE"
+        "AI agent skill for SRE"
       ],
       "type": "crew",
       "skill_description": "Use when the site is down or you have an outage and you are alone with it, you want today's health check, you pushed and want the deploy watched until it is live on every host, you need the postmortem for last night's incident or the change card for a settings change. Also for rolling back on Vercel, Netlify, Cloudflare, Render, Railway, Fly.io or Heroku, for setting SLOs with alerts, for an on-call that gets too many alerts and for a call from your own worker that gets a 403 the app never logged. Says in seconds which layer broke (domain, server, certificate, host, app or page) and what to do next. Reads only: you run every change. Not for the code behind an agent job (use agent-runtime-engineer-agent) or for a full security review (use security-lead-agent)."
@@ -1941,7 +1939,7 @@
         "backup testing",
         "deploy monitoring",
         "incident response",
-        "Claude Code skill for SRE"
+        "AI agent skill for SRE"
       ],
       "type": "crew",
       "skill_description": "Use when production needs care: \"do I really have a backup\", \"are our backups working\", a restore test, \"we just pushed, is it live and healthy\", setting up push-to-deploy, a change card with a rollback for a risky change such as rotating a database password, an outage or a leak right now, launch day, moving a database or setting a few alerts. Has a check that opens a database backup and says if it is whole, what is missing from it, how many hours you would lose and whether anybody could still sign in, restores it on your own machine and counts again, plus a table of what each host keeps on its free and paid plans. Not for day-to-day dashboards and tracing (use site-reliability-engineer-agent) or cutting the cloud bill (use cloud-cost-controller-agent)."
@@ -1960,7 +1958,7 @@
         "Instagram caption writer",
         "social media hooks",
         "sourced social posts",
-        "Claude Code skill for content"
+        "AI agent skill for content"
       ],
       "type": "crew",
       "skill_description": "Use when someone asks for social copy: a LinkedIn post with its first comment, an X thread from a blog article, an Instagram caption, a stronger first line, a post that sounds like the person and not like a machine, a LinkedIn carousel, a reel or short video script, a reshare caption for a founder or captions for Threads, Bluesky, Shorts and TikTok. Also for a Reddit fact sheet, alt text or checking the numbers in tomorrow's post. With no brief it asks five short questions first. A script names numbers, names and quotes in a draft that the notes do not have, another counts characters. Never adds facts and never posts. Not for planning the week, replies or posting (use social-media-manager-agent) or for making the image (use brand-designer-agent)."
@@ -1979,7 +1977,7 @@
         "post briefs",
         "social media reporting",
         "reply drafts",
-        "Claude Code skill for social media"
+        "AI agent skill for social media"
       ],
       "type": "crew",
       "skill_description": "Use when a founder or small company needs social media planned, written or checked: next week's posts for LinkedIn, X and Instagram from what shipped and what customers asked, what to post about next without repeating yourself, a content calendar, a review of a draft before it goes out, replies to comments, angry replies to a post, which post series to drop or how the channels did this month. Remembers every post: which subjects earned replies, which rest and which customer questions still wait. Also for launch week on social, checking UTM tracking tags and alt text. Checks every fact and link, drafts replies and leaves posting to a person. Not for turning one article or brief into a version for every platform (use social-content-creator-agent) or running a community (use community-manager-agent)."
@@ -2017,10 +2015,10 @@
         "agent roster",
         "subagent creation",
         "role validation",
-        "Claude Code skill for agent teams"
+        "AI agent skill for agent teams"
       ],
       "type": "crew",
-      "skill_description": "Use when you want to know which of your Claude Code agents earn their place, two agents do the same job, the wrong agent gets picked, an agent has more tools than it needs, an agent that reads mail or web pages may also run commands, you want a new agent file written or an old agent retired. Also when you have no agents yet and hand the same job to a general agent again and again. A small script checks any .claude/agents folder against what really ran on your machine, then writes one diff with a tools line made from the tools each agent used and the exact lines to park the rest. Changes no agent file by itself: a person applies the diff. Not for deciding which roles a company needs (use head-of-people-agent), reviewing how well an agent performs (use ai-performance-coach-agent) or routing work (use agent-fleet-dispatcher-agent)."
+      "skill_description": "Use when you want to know which of your AI agents earn their place, two agents do the same job, the wrong agent gets picked, an agent has more tools than it needs, an agent that reads mail or web pages may also run commands, you want a new agent file written or an old agent retired. Also when you have no agents yet and hand the same job to a general agent again and again. A small script checks any .claude/agents folder against what really ran on your machine, then writes one diff with a tools line made from the tools each agent used and the exact lines to park the rest. Changes no agent file by itself: a person applies the diff. Not for deciding which roles a company needs (use head-of-people-agent), reviewing how well an agent performs (use ai-performance-coach-agent) or routing work (use agent-fleet-dispatcher-agent)."
     },
     {
       "name": "task-brief-writer-agent",
@@ -2035,7 +2033,7 @@
         "prompt brief template",
         "task card",
         "task brief writer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -2056,7 +2054,7 @@
         "API documentation",
         "docs audit",
         "developer docs",
-        "Claude Code skill for documentation"
+        "AI agent skill for documentation"
       ],
       "type": "crew",
       "skill_description": "Use when a release needs docs or release notes, an endpoint needs a reference entry, you need a quickstart, a docs page is wrong or your docs need an audit against the code. A script lists the routes, flags, variables and error codes that are in the code and not in the docs, those the docs promise and the code no longer has and the defaults that differ. Writes concepts, how-to pages, API references and integration guides from the code and tests, checks links and runnable samples and guards a shared online copy so a publish never overwrites a person's edits. Not for the words inside the app (use ux-writer-agent) or for marketing pages (use content-writer-agent)."
@@ -2074,11 +2072,10 @@
         "token budget",
         "model routing",
         "agent spend limits",
-        "Claude Code cost",
-        "Claude Code skill for token usage"
+        "AI agent skill for token usage"
       ],
       "type": "crew",
-      "skill_description": "Use when your AI agents, Claude Code sessions or AI API bill use too many tokens: what are the biggest wastes, where should I start again, which agents can run on a smaller model, a run that blew past its context limit, checkpoint and hard-stop limits or checking whether your optimisations save anything. Reads your session logs or a usage CSV, ranks five wastes by what they cost at list price and names the change for each. Covers prompt caching, trimmed tool output, reads by helper agents, model routing with a quality check, restart rules and output caps. Changes one limit at a time and counts savings only by fixed methods. Not for one dear run in detail (use usage-metering-engineer-agent), the weekly report itself (use token-usage-analyst-agent) or rewriting briefs and context (use context-engineer-agent)."
+      "skill_description": "Use when your AI agents, coding agent sessions or AI API bill use too many tokens: what are the biggest wastes, where should I start again, which agents can run on a smaller model, a run that blew past its context limit, checkpoint and hard-stop limits or checking whether your optimisations save anything. Reads your session logs or a usage CSV, ranks five wastes by what they cost at list price and names the change for each. Covers prompt caching, trimmed tool output, reads by helper agents, model routing with a quality check, restart rules and output caps. Changes one limit at a time and counts savings only by fixed methods. Not for one dear run in detail (use usage-metering-engineer-agent), the weekly report itself (use token-usage-analyst-agent) or rewriting briefs and context (use context-engineer-agent)."
     },
     {
       "name": "token-usage-analyst-agent",
@@ -2086,15 +2083,14 @@
       "repo": "bhaweshtibrewal/token-usage-analyst-agent",
       "area": "operations",
       "tagline": "See why this week of AI agent work cost more than the last, in causes that add up",
-      "description": "Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.",
+      "description": "Measures how a team of AI agents spends tokens, for AI coding agent usage logs.",
       "keywords": [
         "AI token usage tracker",
-        "Claude Code token usage",
         "token meter",
         "LLM usage report",
         "agent cost tracking",
         "token analytics",
-        "Claude Code skill for token usage"
+        "AI agent skill for token usage"
       ],
       "type": "crew",
       "skill_description": "Use when you want to know why this week of AI agent work cost more than the last and where the tokens go: a week-over-week comparison or weekly token report for Claude Code or a similar agent tool, what one run or feature cost, how good the cache hits are, which runs came close to the context window limit or which files many runs keep reading. Also for setting up a usage meter over JSONL transcripts and grouping runs by task tag. A read-only script splits the difference between two weeks into causes that add up to it, says whether it was one session or a habit and never prints the text of a conversation. It keeps fresh input, cache writes, cache reads and output apart. Not for ranking what to save in dollars (use token-optimization-lead-agent) or taking one dear run apart (use usage-metering-engineer-agent)."
@@ -2133,7 +2129,7 @@
         "theme switch",
         "dark mode",
         "icon system",
-        "Claude Code skill for design systems"
+        "AI agent skill for design systems"
       ],
       "type": "crew",
       "skill_description": "Use when a design system needs a change or screens have drifted from it: finding every colour written straight into a screen and the token it should be, adding or changing a token, a new tone for Button and Badge, a primitive that must work in every state, a new icon, a light and dark theme switch or a guard that keeps literal colours out of screens. Also for keyboard and focus rules on primitives, touch and overflow rules, motion tokens and a specimen page for each primitive. Computes contrast for every text and surface pair in both themes with a script, prints a colour that passes and hands back the files, the contrast table and the guard counts. Not for building the pages made from the system (use website-frontend-engineer-agent) or the brand rules themselves (use brand-lead-agent)."
@@ -2151,7 +2147,7 @@
         "context window usage",
         "agent session logs",
         "usage metering engineer agent skill",
-        "Claude Code skill",
+        "AI agent skill",
         "AI crew member",
         "open-source AI agent"
       ],
@@ -2172,7 +2168,7 @@
         "error messages",
         "product terminology",
         "content design",
-        "Claude Code skill for UX writing"
+        "AI agent skill for UX writing"
       ],
       "type": "crew",
       "skill_description": "Use when the words inside a product need writing or fixing: an error message, an empty or loading state, a button or confirmation dialog, an onboarding checklist, a usage-limit notice, a welcome or password reset email or the errors an API returns to AI agents. Also for alt text and accessible names and for checking en.json against other locales before translation. Checks each line against the code, keeps one word per idea in a glossary and offers options with a pick. Includes a string linter for length, glossary words, stock phrases and placeholders. Not for marketing pages (use content-writer-agent) or translation pipelines (use localization-engineer-agent)."
@@ -2191,7 +2187,7 @@
         "GTM metrics",
         "launch listings",
         "GTM review",
-        "Claude Code skill for go-to-market"
+        "AI agent skill for go-to-market"
       ],
       "type": "crew",
       "skill_description": "Use when you plan how buyers will find and try your product, sequence a launch month, pick the directories and marketplaces to list in or ask whether to be product-led or sales-led. Also for turning a growth goal into tasks, defining the funnel metrics, splitting a quarter's budget across channels, checking a channel list before it reaches the founder or writing the weekly GTM review and the monthly report. Brings one clear decision list with a recommendation. Not for researching competitors (use market-research-analyst-agent) or for running one channel's daily work (use demand-generation-manager-agent)."
@@ -2210,7 +2206,7 @@
         "SEO metadata",
         "accessible animation",
         "whole-site audit",
-        "Claude Code skill for websites"
+        "AI agent skill for websites"
       ],
       "type": "crew",
       "skill_description": "Use when a marketing site page needs building or checking: a redesign or a rebuilt site that is about to go live, a new homepage section from a design, a prototype page ported into your site, dark leftovers in a light theme, a lead form, share images and structured data for blog posts or a whole-site audit for contrast, overflow and console errors before launch. Compares the new site with the live one and lists what you would lose: pages, prices, legal text, forms, Google. Builds from your components in light and dark. Not for screens inside an app (use app-frontend-engineer-agent), robots, sitemap and llms.txt (use seo-implementation-engineer-agent) or moving a site to a new platform (use website-migration-specialist-agent)."
