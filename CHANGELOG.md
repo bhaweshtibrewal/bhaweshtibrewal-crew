@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.18
+
+- New crew catalogue (`catalog-v32`): 117 agents.
+- Updated members (6): Brand Designer Agent, Event Highlight Editor Agent, Frontier Mode, Product Designer Agent, SEO
+  Specialist Agent, Usage Metering Engineer Agent.
+
 ## 0.4.17
 
 - New crew catalogue (`catalog-v30`): 117 agents.
