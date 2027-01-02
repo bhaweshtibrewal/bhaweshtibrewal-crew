@@ -69,14 +69,14 @@
     {
       "name": "agency-work-reviewer-agent",
       "repo": "bhaweshtibrewal/agency-work-reviewer-agent",
-      "version": "0.5.3",
-      "ref": "8bcd94ec361ef2f2c14ea32c6173a959c0c0db20",
+      "version": "0.5.4",
+      "ref": "6bec9c7d9547ba66304fab353837a175bd826c49",
       "kind": "instructions",
-      "bundle_sha256": "12e4fe427b637e4c3096c0325499a8d80c5947ecdcf7cc23bc107b892c7e5422",
+      "bundle_sha256": "df85857adf8baa9ec45635a4d7f0e509cc8bf8e8532dd27c1b27abf0134d8ae0",
       "files": [
         {
           "path": "skills/agency-work-reviewer-agent/SKILL.md",
-          "sha256": "74d7b7fb247c730e709c0033c4c1ba155618c8db20d9b0774a1aee5c7cf4fff5",
+          "sha256": "efaf0171ed0f7816cc7ee32f0131adfc7b71e86b840792b295912397f15fb504",
           "bytes": 8676
         },
         {
@@ -119,8 +119,8 @@
         },
         {
           "path": "skills/agency-work-reviewer-agent/scripts/ad_check.py",
-          "sha256": "9679341e564d8facb2b5fd0e9c8cc5a0b240d2d8191eebfbb1770d3305773a0e",
-          "bytes": 16775,
+          "sha256": "19b9a81b6aeb78d8516b48e22e0a26916b9b378e4ca98c9cd1664c7d260624a9",
+          "bytes": 16957,
           "kind": "script"
         },
         {
@@ -134,14 +134,14 @@
     {
       "name": "agent-fleet-dispatcher-agent",
       "repo": "bhaweshtibrewal/agent-fleet-dispatcher-agent",
-      "version": "0.5.3",
-      "ref": "cc46b400a7250c925692ecff52af74bef74b9c01",
+      "version": "0.5.4",
+      "ref": "6ce63bc9a2a8533c9877a8a568fa2dcb4596ebf1",
       "kind": "instructions",
-      "bundle_sha256": "48d66bd22c5ba6d031527bd4ec34af07a5f8d1b81a2cd697e052d6307f507e70",
+      "bundle_sha256": "bfaf27ad6c49b0c3aa0cb04ec230ad517d6b38ed1ad7941b61401d83f7f1d72a",
       "files": [
         {
           "path": "skills/agent-fleet-dispatcher-agent/SKILL.md",
-          "sha256": "cf4424f2988c261f33623220d6d5637bd38acd138e9997e30e3c3372f433b5b1",
+          "sha256": "2206f3304333ac811068b4282686e61040187afc5c246a402178e3b19fc0d388",
           "bytes": 10003
         },
         {
@@ -174,8 +174,8 @@
         },
         {
           "path": "skills/agent-fleet-dispatcher-agent/scripts/plan_check.py",
-          "sha256": "5c1378959cb1d60a1730b43ce74f47b9154bcc2151d3476da9213344a6cb0508",
-          "bytes": 10787,
+          "sha256": "4a4bdbe9f6071a17e42a6c6c8489ecf97cbb695e4d0189fb7f83a0a89d6a17dc",
+          "bytes": 10979,
           "kind": "script"
         }
       ]
@@ -3300,20 +3300,20 @@
     {
       "name": "frontier-mode",
       "repo": "bhaweshtibrewal/frontier-mode",
-      "version": "0.6.0",
-      "ref": "dabb5630a009374a2a98c52d4140e19c6e3aaa71",
+      "version": "0.6.1",
+      "ref": "56b0759363d6f20d82b99900b515b9e81d11a4a0",
       "kind": "plugin-with-hooks",
-      "bundle_sha256": "9d19459c59b6568973222153e4df342e51fdcb529b20c3e114c15aae003a5a27",
+      "bundle_sha256": "1039ae5de1926e7067dd37b1986e993b13c92a1d1a60d1720d8de88c5f4af506",
       "files": [
         {
           "path": "skills/frontier-mode/SKILL.md",
-          "sha256": "ecd770e7e426b545d21e1a255951c457a1a7bcd41ee2cd8eb4e331fcbb29b345",
+          "sha256": "14b8c32a53cb778e4d046a70483f61884d4f1baa52a67eb3e3913237814da87d",
           "bytes": 17615
         },
         {
           "path": "skills/frontier-mode/references/away-mode.md",
-          "sha256": "3757f58e3066e2b49531dcc3402484c9de1bc8ef7b88430b64e205c1397dac02",
-          "bytes": 5598
+          "sha256": "46b4394f1db7983ae0bf5d2f15f5746bef089e3e22d3c69ce2f57e753b45e975",
+          "bytes": 5956
         },
         {
           "path": "skills/frontier-mode/references/communication.md",
@@ -3342,8 +3342,8 @@
         },
         {
           "path": "skills/frontier-mode/references/hooks.md",
-          "sha256": "540756410a17480fb915f49e2dc90981f2f341561886ff8b84fa368dc070af36",
-          "bytes": 2682
+          "sha256": "f869d08fc87d93ca457556223dc609d83c754253a192fdddcdff9e4ed571fad2",
+          "bytes": 2737
         },
         {
           "path": "skills/frontier-mode/references/landing.md",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.21
+
+- New crew catalogue (`catalog-v35`): 117 agents.
+- Updated members (3): Agency Work Reviewer Agent, Agent Fleet Dispatcher Agent, Frontier Mode.
+
 ## 0.4.20
 
 - New crew catalogue (`catalog-v34`): 117 agents.
