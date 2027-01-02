@@ -6120,14 +6120,14 @@
     {
       "name": "secrets-security-engineer-agent",
       "repo": "bhaweshtibrewal/secrets-security-engineer-agent",
-      "version": "0.4.6",
-      "ref": "18a40e088f709a494be37a52803f682e8c405d02",
+      "version": "0.4.7",
+      "ref": "efd88fc8c24cf903b3d61eaf14431b01d5647f2a",
       "kind": "instructions",
-      "bundle_sha256": "f67233978e82f6c9be0d1b43b8342f3bc20acb5a065345227998b7f7d68757df",
+      "bundle_sha256": "ca08787046987853a6ba011dbabf2144be6f7af20c82874de7a27c0fb5b66092",
       "files": [
         {
           "path": "skills/secrets-security-engineer-agent/SKILL.md",
-          "sha256": "693f8bce5e0489fa7971035a6a121e4d9be42f17b9aa9490683bfe1cfdefa36c",
+          "sha256": "55b8b8bd0f8d36a78601436875e160ce8d143fbe6cf36142130f919d8b7d51e9",
           "bytes": 15096
         },
         {
@@ -6142,8 +6142,8 @@
         },
         {
           "path": "skills/secrets-security-engineer-agent/references/rule-table.md",
-          "sha256": "52389dd26bd63d2fb47d5f34d9fb5693d200a6f49d3197b622e2f01d68950f15",
-          "bytes": 2698
+          "sha256": "838b07d0f1155c2bb14a5566e3488f82d17999baabd54fdfece49659f1671445",
+          "bytes": 3442
         },
         {
           "path": "skills/secrets-security-engineer-agent/references/worked-example.md",
@@ -6154,8 +6154,8 @@
       "helpers": [
         {
           "path": "skills/secrets-security-engineer-agent/scripts/secret_gate.py",
-          "sha256": "26fbc2972850ff4b4c3d64372f1cd1cd25ed310cb8eee90a7650489c2548adc5",
-          "bytes": 23006,
+          "sha256": "60c175cc99690f2bcf5c84dd7f9b73b29cdfb643cefcfff86d4a59bcca494d9e",
+          "bytes": 26171,
           "kind": "script"
         }
       ]

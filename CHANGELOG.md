@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.31
+
+- New crew catalogue (`catalog-v45`): 117 agents.
+- Updated members (1): Secrets Security Engineer Agent.
+
 ## 0.4.30
 
 - New crew catalogue (`catalog-v44`): 117 agents.
